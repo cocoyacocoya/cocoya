@@ -1,19 +1,22 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-  <!-- Version: test 4.17 (test_4.16.html) -->
+  <!-- Version: test 6.3 (index.html 기준, 버전 재시작) -->
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>test 4.17 - 우리들의 하루 전시회</title>
+  <title>test 6.3 - 우리들의 하루 전시회</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Dongle:wght@400;700&family=Gaegu:wght@400;700&family=Gowun+Batang:wght@400;700&family=Gowun+Dodum&family=Nanum+Myeongjo:wght@400;700&family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --wall-bg: #f8f8f8;
+      --wall-bg: #f7f4ee;
+      --wall-bg2: #e9e2d4;
       --header-title: #18181b;
       --header-sub: #71717a;
-      --card-bg: #ffffff;
+      --card-bg: rgba(255,253,248,0.94);
+      --card-text: #292524;
+      --card-sub: #8a7f70;
       --card-border: rgba(0, 0, 0, 0.08);
       --accent: #18181b;
       --accent-text: #ffffff;
@@ -48,8 +51,8 @@
     /* Fixed top-right version badge */
     #versionBadge {
       position: absolute;
-      top: -15px;
-      left: 14px;
+      top: -22px;
+      right: 10px;
       z-index: 2147483647;
       background: rgba(24, 24, 27, 0.82);
       color: #f4f4f5;
@@ -74,7 +77,7 @@
       width: 100%;
       max-width: 430px;
       height: 100dvh;
-      background-color: var(--wall-bg);
+      background: linear-gradient(180deg, var(--wall-bg) 0%, var(--wall-bg) 30%, var(--wall-bg2) 78%, var(--wall-bg2) 100%);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -94,6 +97,102 @@
       transition: opacity 0.35s ease, background 0.35s ease;
       mix-blend-mode: normal;
     }
+
+    .shop-preview-wide { width:100%; margin-top:6px; }
+    .char-list { gap:5px !important; }
+    .char-item { padding:3px 9px !important; }
+    .char-item-left svg { width:30px !important; height:32px !important; }
+    /* test 6.3 additions */
+    .bottom-hint { font-size: 11.5px; line-height: 1.45; padding: 0 10px; }
+    #todayChecklist { position:absolute; right:2px; top:50%; transform:translateY(-50%); }
+    .check-chip { font-size:10.5px; font-weight:800; padding:3px 8px; border-radius:999px; background:rgba(127,127,127,0.14); color:var(--header-sub); border:1px solid rgba(127,127,127,0.25); }
+    .check-chip.done { background:#18181b; color:#fde68a; border-color:#18181b; }
+    .streak-chip { background:#fff7ed; color:#c2410c; border-color:#fdba74; }
+    .reaction-row { display:flex; gap:6px; margin-top:6px; } .caption-card { padding-top:8px !important; padding-bottom:9px !important; margin-top:18px !important; } .visitors-floor { margin-top:6px !important; } .dots-indicator { margin-top:4px !important; } .art-desc { min-height:15px !important; margin-bottom:3px !important; } .art-title { margin-top:-4px; } .visitors-row { margin-bottom:2px !important; }
+    .reaction-btn { flex:1; border:1px solid #e4e4e7; background:#fafafa; border-radius:999px; padding:4px 0; font-size:12.5px; font-weight:800; cursor:pointer; font-family:var(--sans-font); }
+    .reaction-btn.mine { background:#fff1f2; border-color:#fda4af; }
+    .reaction-btn:active { transform:scale(0.94); }
+    .my-badge-dot { position:absolute; top:-4px; right:-4px; background:#e11d48; color:#fff; font-size:9px; font-weight:800; min-width:16px; height:16px; border-radius:999px; display:none; align-items:center; justify-content:center; padding:0 4px; z-index:5; }
+    .tag-chip-row { display:flex; gap:6px; flex-wrap:wrap; margin:2px 0 4px; }
+    .tag-chip { border:1px solid #d4d4d8; background:#fff; border-radius:999px; padding:6px 11px; font-size:12px; font-weight:800; cursor:pointer; font-family:var(--sans-font); }
+    .tag-chip.selected { background:#18181b; color:#fff; border-color:#18181b; }
+    .preset-row { display:flex; gap:6px; margin-top:8px; }
+    .preset-btn { flex:1; border:1px solid rgba(255,255,255,0.2); background:rgba(255,255,255,0.08); color:#e7e5e4; border-radius:11px; padding:8px 0; font-size:12px; font-weight:800; cursor:pointer; font-family:var(--sans-font); }
+    .my-extra-row { display:flex; gap:6px; margin-top:10px; }
+    .my-extra-row button { flex:1; border:1px solid #d4d4d8; background:#fff; border-radius:11px; padding:9px 0; font-size:12px; font-weight:800; cursor:pointer; font-family:var(--sans-font); }
+    #weeklyOverlay { position:fixed; inset:0; z-index:12500; display:none; align-items:center; justify-content:center; background:rgba(20,16,12,0.55); padding:20px; }
+    #onboardOverlay { position:fixed; inset:0; z-index:12600; display:none; align-items:center; justify-content:center; background:#000; padding:20px; }
+    /* test 6.3: exhibition doors that open to both sides */
+    #introDoors { position:fixed; inset:0; z-index:12550; display:none; overflow:hidden; background:transparent; perspective:900px; pointer-events:none; }
+    #introDoors.show { display:block; }
+    .intro-door { position:absolute; top:0; bottom:0; width:50.5%; transition:transform 1.7s cubic-bezier(.6,.02,.22,1); backface-visibility:hidden; will-change:transform;
+      background:linear-gradient(90deg,#3a2c1e,#57432c 18%,#6b543a 50%,#57432c 82%,#3a2c1e);
+      box-shadow:inset 0 0 0 3px rgba(0,0,0,0.35), inset 0 0 60px rgba(0,0,0,0.55); }
+    .intro-door::before { content:''; position:absolute; inset:7% 12%; border:3px solid rgba(0,0,0,0.4); border-radius:6px;
+      box-shadow:inset 0 0 0 2px rgba(255,226,180,0.14), inset 0 0 40px rgba(0,0,0,0.4); }
+    .intro-door::after { content:''; position:absolute; inset:52% 12% 7%; border:3px solid rgba(0,0,0,0.4); border-radius:6px;
+      box-shadow:inset 0 0 0 2px rgba(255,226,180,0.12), inset 0 0 40px rgba(0,0,0,0.4); }
+    .intro-door.left { left:0; transform-origin:left center; } .intro-door.right { right:0; transform-origin:right center; }
+    .intro-handle { position:absolute; top:47%; width:9px; height:74px; border-radius:6px;
+      background:linear-gradient(90deg,#8a6d3f,#e8c98a,#8a6d3f); box-shadow:0 2px 8px rgba(0,0,0,0.6); }
+    .intro-door.left .intro-handle { right:16px; } .intro-door.right .intro-handle { left:16px; }
+    /* pulled toward the viewer: free edges swing out past the camera */
+    #introDoors.open .intro-door.left { transform:rotateY(-114deg); }
+    #introDoors.open .intro-door.right { transform:rotateY(114deg); }
+    .intro-sign { position:absolute; left:50%; top:16%; transform:translateX(-50%); z-index:2; text-align:center;
+      color:#f3e5c8; font-family:var(--serif-font); letter-spacing:0.14em; transition:opacity 0.5s ease;
+      text-shadow:0 2px 14px rgba(0,0,0,0.8); pointer-events:none; width:92%; }
+    .intro-sign .big { font-size:26px; font-weight:800; }
+    .intro-sign .small { font-size:11px; opacity:0.85; margin-top:6px; letter-spacing:0.3em; }
+    #introDoors.open .intro-sign { opacity:0; }
+    body.intro-lock #app { pointer-events:none; filter:brightness(0.12); }
+    body.intro-brighten #app { filter:brightness(1); transition:filter 2.4s ease-in-out; }
+    #onboardOverlay.open, #weeklyOverlay.open { display:flex; }
+    .onboard-step { display:flex; gap:12px; text-align:left; margin:12px 0; font-size:14px; line-height:1.5; color:#27272a; }
+    #onboardOverlay .worn-preview-card { background:#ffffff; color:#18181b; }
+    .onboard-num { flex-shrink:0; width:28px; height:28px; border-radius:50%; background:#18181b; color:#fde68a; font-weight:800; display:flex; align-items:center; justify-content:center; }
+    .weekly-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:6px; margin:10px 0; }
+    .weekly-grid img, .weekly-empty { width:100%; aspect-ratio:1; object-fit:cover; border-radius:10px; background:#f4f4f5; }
+    .weekly-empty { display:flex; align-items:center; justify-content:center; color:#a1a1aa; font-size:10px; }
+    /* test 6.3: frame-inner glow spotlight */
+    /* test 6.3: warm light spilling from behind the frame edges,
+       bright right at the edge and softening outward, like the photo */
+    body.frame-glow-on .artwork-frame {
+      position: relative; z-index: 0;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.16),
+        0 0 10px 2px rgba(255,238,205,0.95),
+        0 0 26px 8px rgba(255,224,170,0.62),
+        0 0 54px 18px rgba(255,208,135,0.34),
+        0 0 96px 34px rgba(255,196,110,0.16);
+    }
+    body.frame-glow-on .artwork-frame::before {
+      content: ''; position: absolute; inset: -5px; z-index: -1; pointer-events: none;
+      border-radius: 6px;
+      background: rgba(255,232,190,0.92);
+      filter: blur(13px);
+    }
+    /* test 6.3: upload sheet must not flicker — fixed preview box,
+       reserved recommend space, no transitions while it settles */
+    #uploadModal * { transition: none !important; animation: none !important; }
+    #uploadModal { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+    #uploadPreviewFrame { contain: paint; transform: translateZ(0); }
+    #uploadPreviewImg { transform: translateZ(0); }
+    #uploadPreviewWrap { min-height: 190px; }
+    #recommendPanel { min-height: 0; }
+    #recommendPanel.show { min-height: 128px; }
+    /* test 6.3: MY sheet fits without scroll */
+    #myModal .modal-sheet { max-height: 94dvh; overflow: hidden; padding: 16px 18px 18px; }
+    #myModal .my-point-row { padding: 5px 0; }
+    /* test 6.3: shop worn-preview */
+    .shop-preview-btn { flex: 1; background: #fff7ed; border: 1px solid #fdba74; color: #9a3412; font-family: var(--sans-font); font-size: 12px; font-weight: 800; padding: 7px 4px; border-radius: 10px; cursor: pointer; }
+    .shop-preview-btn:active { transform: scale(0.96); }
+    #wornPreviewOverlay { position: fixed; inset: 0; z-index: 12000; display: none; align-items: center; justify-content: center; background: rgba(20,16,12,0.55); padding: 20px; }
+    #wornPreviewOverlay.open { display: flex; }
+    .worn-preview-card { background: #fffdf8; border-radius: 24px; padding: 20px; width: 100%; max-width: 320px; text-align: center; box-shadow: 0 24px 48px rgba(0,0,0,0.3); }
+    .worn-preview-stage { width: 190px; height: 190px; margin: 6px auto 10px; display: flex; align-items: center; justify-content: center; background: radial-gradient(circle at 50% 42%, #fff3d6, #fde8ec 72%); border-radius: 20px; }
+    .worn-preview-stage svg { width: 160px; height: 160px; }
+    .worn-preview-name { font-size: 16px; font-weight: 800; color: #18181b; }
+    .worn-preview-sub { font-size: 12px; color: #78716c; margin: 4px 0 14px; }
 
     #foregroundSpotlight {
       position: absolute;
@@ -337,7 +436,7 @@
       transition: color 0.3s ease;
     }
 
-    .date-nav {
+    .date-nav { position:relative; width:100%; justify-content:center;
       display: inline-flex;
       align-items: center;
       gap: 6px;
@@ -618,11 +717,11 @@
       text-align: center;
     }
 
-    .art-title { font-family: var(--exhibition-font); font-size: 14px; font-weight: 700; color: #18181b; margin: 0; }
-    .art-desc { font-family: var(--exhibition-font); font-size: 11px; color: #52525b; margin: 2px 0 6px; line-height: 1.35; }
+    .art-title { font-family: var(--exhibition-font); font-size: 14px; font-weight: 700; color: var(--card-text); margin: 0; }
+    .art-desc { font-family: var(--exhibition-font); font-size: 11px; color: var(--card-sub); margin: 2px 0 6px; line-height: 1.35; }
     .art-divider { height: 1px; background: rgba(0, 0, 0, 0.07); margin: 0 6px 5px; }
     .art-meta-row { display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap; }
-    .art-meta { font-family: var(--sans-font); font-size: 10px; color: #71717a; font-weight: 500; }
+    .art-meta { font-family: var(--sans-font); font-size: 10px; color: var(--card-sub); font-weight: 500; }
 
     /* "오늘의 픽 ♥" Heart Toggle Button + Past-date locked/disabled state */
     .pick-heart-btn {
@@ -866,16 +965,31 @@
       display: grid;
       grid-template-columns: 64px minmax(0, 1fr);
       gap: 10px;
-      align-items: start;
-      min-height: 240px;
+      align-items: stretch;
+      height: min(48dvh, 440px);
+      min-height: 260px;
     }
     .shop-sidebar {
       display: flex;
       flex-direction: column;
       gap: 6px;
-      position: sticky;
-      top: 0;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      -webkit-overflow-scrolling: touch;
+      padding-right: 2px;
+      scrollbar-width: none;
     }
+    .shop-sidebar::-webkit-scrollbar { display: none; }
+    .shop-split-layout .shop-grid {
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      -webkit-overflow-scrolling: touch;
+      align-content: start;
+      grid-auto-rows: max-content;
+      padding-right: 2px;
+      scrollbar-width: none;
+    }
+    .shop-split-layout .shop-grid::-webkit-scrollbar { display: none; }
     .shop-cat-btn {
       width: 100%;
       padding: 10px 6px;
@@ -1167,7 +1281,7 @@
     .equip-slot-row { display: flex; gap: 8px; }
     .equip-slot-row .equip-slot-card { flex: 1; }
 
-    /* test 4.17: character windows fit one phone screen */
+    /* test 6.3: character windows fit one phone screen */
     .equip-stage { padding: 8px; gap: 7px; margin-bottom: 8px; }
     .equip-slot-col { gap: 6px; }
     .equip-slot-card { min-height: 52px; padding: 4px 4px; border-radius: 11px; }
@@ -1208,7 +1322,7 @@
   <!-- 2. Exhibition Header -->
   <header class="gallery-header">
     <div class="header-left-action">
-      <button class="icon-btn my-btn" id="myBtn" title="내 개인 창" aria-label="내 개인 창">MY</button>
+      <button class="icon-btn my-btn" id="myBtn" title="내 개인 창" aria-label="내 개인 창" style="position:relative;">MY<span class="my-badge-dot" id="myBadgeDot"></span></button>
       <button class="icon-btn lang-btn" id="langBtn" title="언어 / 言語" aria-label="언어 선택">🌐</button>
     </div>
 
@@ -1232,11 +1346,7 @@
         <span class="readonly-badge" id="readonlyBadge" style="display:none;">읽기 전용</span>
       </div>
       <button class="date-arrow" id="nextDateBtn" aria-label="다음 날짜">›</button>
-    </div>
-    <div class="theme-banner" id="themeBanner" style="display:none;">
-      <span class="theme-label" id="themeLabel">오늘의 주제</span>
-      <span id="themeText"></span>
-      <span class="complete-badge" id="completeBadge" style="display:none;">★ 전시 완성</span>
+      <div id="todayChecklist" aria-label="연속 출석"></div>
     </div>
   </header>
 
@@ -1258,6 +1368,7 @@
           <span class="art-meta" id="artMeta">친구1 · 오후 12:34</span>
           <button type="button" class="pick-heart-btn" id="plaquePickBtn" data-artwork-id="" data-pick-state="empty">오늘의 픽 ♡</button>
         </div>
+        
       </div>
       <div class="dots-indicator" id="dotsIndicator"></div>
     </section>
@@ -1265,7 +1376,7 @@
 
   <!-- 5. Compact Bottom Bar -->
   <footer class="bottom-bar">
-    <div id="versionBadge" title="테스트">test 4.17</div>
+    <div id="versionBadge" title="테스트">test 6.3</div>
     <button class="upload-btn" id="openUploadBtn">+ 오늘의 작품 출품하기</button>
     <div class="bottom-hint" id="bottomHintText">'관리자'님, 작품을 눌러 크게 감상하고, 내 캐릭터는 한줄평, 친구 캐릭터는 방 놀러 가기예요.</div>
   </footer>
@@ -1321,6 +1432,12 @@
       <div class="my-point-head">
         <span class="my-point-title">포인트 현황</span>
         <span class="my-point-total" id="myPointVal">보유 포인트: 100 P</span>
+      </div>
+      <div class="my-extra-row">
+        <button type="button" id="weeklyCardBtn">🗓 주간 결산</button>
+        <button type="button" id="myBackupExportBtn">⬇ 백업</button>
+        <button type="button" id="myBackupImportBtn">⬆ 가져오기</button>
+        <input type="file" id="myBackupFileInput" accept=".json,application/json" style="display:none;" />
       </div>
       <div class="my-point-list">
         <div class="my-point-row"><span>출석체크 (+10P)</span><span class="ready-badge" id="pointBadgeAttend">오늘 가능</span></div>
@@ -1470,6 +1587,8 @@
         <button type="button" class="room-chip" data-furn-id="chair">🪑 의자</button>
         <button type="button" class="room-chip" data-furn-id="plant">🪴 화분</button>
         <button type="button" class="room-chip" data-furn-id="rug">🟫 러그</button>
+        <button type="button" class="room-chip" data-furn-id="lamp">💡 조명</button>
+        <button type="button" class="room-chip" data-furn-id="shelf">📚 책장</button>
       </div>
       <div class="room-controls-row">
         <div class="room-hint">가구를 선택·드래그하고 회전 버튼으로 방향을 바꿔보세요.</div>
@@ -1498,7 +1617,7 @@
       <div class="admin-header-row">
         <span class="admin-badge">ADMIN</span>
         <div>
-          <h3 class="modal-title">전시회 관리자 설정 <span style="font-size:11px; color:#71717a; font-weight:500;">test 4.17</span></h3>
+          <h3 class="modal-title">전시회 관리자 설정 <span style="font-size:11px; color:#71717a; font-weight:500;">test 6.3</span></h3>
           <div class="modal-sub">프레임·핀조명·글꼴·BGM은 <span id="adminModalDateText" style="text-decoration:underline;"></span> 당일에만 적용됩니다</div>
         </div>
       </div>
@@ -1583,6 +1702,14 @@
         <span class="recommend-tags" id="recommendTags"></span>
         <button type="button" class="recommend-refresh" id="refreshRecommendBtn">↻ 다른 추천</button>
       </div>
+      <div style="font-size:12px;font-weight:800;color:#52525b;margin-bottom:6px;">이 사진은 뭐예요? 눌러주면 제목이 딱 맞게 바뀌어요</div>
+      <div class="tag-chip-row" id="recommendTagChips">
+        <button type="button" class="tag-chip" data-photo-tag="food">🍚 음식</button>
+        <button type="button" class="tag-chip" data-photo-tag="landscape">🏞 풍경</button>
+        <button type="button" class="tag-chip" data-photo-tag="person">🧑 사람</button>
+        <button type="button" class="tag-chip" data-photo-tag="animal">🐾 동물</button>
+        <button type="button" class="tag-chip" data-photo-tag="daily">🏠 일상</button>
+      </div>
       <div id="recommendCards"></div>
     </div>
     <label class="form-label" for="uploadTitleInput">작품 제목</label>
@@ -1611,6 +1738,38 @@
   </div>
 </div>
 
+<div id="wornPreviewOverlay" role="dialog" aria-label="착용 미리보기">
+  <div class="worn-preview-card">
+    <div class="worn-preview-name" id="wornPreviewName"></div>
+    <div class="worn-preview-stage" id="wornPreviewStage"></div>
+    <div class="worn-preview-sub">지금 장비에 이 아이템을 착용한 모습이에요</div>
+    <button type="button" class="primary-btn" id="wornPreviewClose">닫기</button>
+  </div>
+</div>
+<div id="onboardOverlay" role="dialog" aria-label="처음 안내">
+  <div class="worn-preview-card">
+    <div class="worn-preview-name">우리들의 하루 전시회에 오신 걸 환영해요</div>
+    <div class="onboard-step"><span class="onboard-num">1</span><span>작품을 출품해보세요.</span></div>
+    <div class="onboard-step"><span class="onboard-num">2</span><span>슬라이드해서 다른 작품을 감상해보세요.</span></div>
+    <div class="onboard-step"><span class="onboard-num">3</span><span>설정에서 이것저것 만져보세요.</span></div>
+    <div class="onboard-step"><span class="onboard-num">4</span><span>MY를 눌러 방꾸미기를 해보세요.</span></div>
+    <button type="button" class="primary-btn" id="onboardClose">확인</button>
+  </div>
+</div>
+<div id="introDoors" aria-hidden="true">
+  <div class="intro-door left"><div class="intro-handle"></div></div>
+  <div class="intro-door right"><div class="intro-handle"></div></div>
+  <div class="intro-sign"><div class="big">우리들의 하루 전시회</div><div class="small">PRIVATE DAILY ARCHIVE</div></div>
+</div>
+<div id="weeklyOverlay" role="dialog" aria-label="주간 결산">
+  <div class="worn-preview-card" style="max-width:360px;">
+    <div class="worn-preview-name">🗓 이번 주 전시 결산</div>
+    <div class="worn-preview-sub" id="weeklySummary"></div>
+    <div class="weekly-grid" id="weeklyGrid"></div>
+    <button type="button" class="primary-btn" id="weeklyDownload">카드 이미지 저장</button>
+    <button type="button" class="primary-btn" id="weeklyClose" style="margin-top:8px;background:#f4f4f5;color:#18181b;">닫기</button>
+  </div>
+</div>
 <script>
   const ANIMAL_POOL = [
     { id: 'rat', label: '쥐' }, { id: 'ox', label: '소' }, { id: 'tiger', label: '호랑이' },
@@ -1698,17 +1857,17 @@
       case 'legs_slacks':
         return `<path d="M17.2 44.6 Q30 46.8 42.8 44.6 Q44.4 50.2 42.7 55.9 L32.6 55.9 Q31.0 52.6 30 51.0 Q29.0 52.6 27.4 55.9 L17.3 55.9 Q15.6 50.2 17.2 44.6 Z" fill="#52525b" stroke="#27272a" stroke-width="0.95" stroke-linejoin="round"/><path d="M23.2 47.0 Q22.6 51.4 23.0 55.7 M36.8 47.0 Q37.4 51.4 37.0 55.7" stroke="#3f3f46" stroke-width="0.9" fill="none"/><path d="M19.6 47.7 Q22.8 48.4 23.5 50.8 L20.0 51.0 Q19.3 49.2 19.6 47.7 Z M40.4 47.7 Q37.2 48.4 36.5 50.8 L40.0 51.0 Q40.7 49.2 40.4 47.7 Z" fill="#45454d" stroke="#71717a" stroke-width="0.55"/><path d="M17.4 46.9 Q30 49.0 42.6 46.9" stroke="#27272a" stroke-width="1.0" fill="none"/>`;
       case 'shoes_sneakers':
-        return `<ellipse cx="22.5" cy="57.2" rx="6.2" ry="3.2" fill="#dc2626" stroke="#991b1b" stroke-width="0.9"/><rect x="16.8" y="58.4" width="11.4" height="1.8" rx="0.9" fill="#e0f2fe" stroke="#38bdf8" stroke-width="0.4"/><ellipse cx="37.5" cy="57.2" rx="6.2" ry="3.2" fill="#dc2626" stroke="#991b1b" stroke-width="0.9"/><rect x="31.8" y="58.4" width="11.4" height="1.8" rx="0.9" fill="#e0f2fe" stroke="#38bdf8" stroke-width="0.4"/>`;
+        return `<path d="M17.2 62.8 L17.2 58.6 Q17.2 55.6 20.4 55.4 L25.6 55.4 Q28.8 55.6 28.8 58.6 L28.8 62.8 Z" fill="#dc2626" stroke="#991b1b" stroke-width="0.9" stroke-linejoin="round"/><path d="M20.2 57.2 L25.8 57.2 M20.2 59.2 L25.8 59.2" stroke="#ffffff" stroke-width="1.1" stroke-linecap="round"/><rect x="16.6" y="61.4" width="12.8" height="2.0" rx="1.0" fill="#ffffff" stroke="#d4d4d8" stroke-width="0.5"/><path d="M31.2 62.8 L31.2 58.6 Q31.2 55.6 34.4 55.4 L39.6 55.4 Q42.8 55.6 42.8 58.6 L42.8 62.8 Z" fill="#dc2626" stroke="#991b1b" stroke-width="0.9" stroke-linejoin="round"/><path d="M34.2 57.2 L39.8 57.2 M34.2 59.2 L39.8 59.2" stroke="#ffffff" stroke-width="1.1" stroke-linecap="round"/><rect x="30.6" y="61.4" width="12.8" height="2.0" rx="1.0" fill="#ffffff" stroke="#d4d4d8" stroke-width="0.5"/>`;
       case 'shoes_boots':
-        return `<path d="M18.0 52.8 L27.0 52.8 L27.4 57.6 Q27.6 59.8 25.0 59.8 L17.6 59.8 Q16.2 59.8 16.5 57.6 Z" fill="#5c3415" stroke="#292524" stroke-width="0.9" stroke-linejoin="round"/><rect x="16.6" y="58.6" width="10.6" height="1.5" rx="0.6" fill="#292524"/><path d="M33.0 52.8 L42.0 52.8 L43.5 57.6 Q43.8 59.8 42.4 59.8 L35.0 59.8 Q32.4 59.8 32.6 57.6 Z" fill="#5c3415" stroke="#292524" stroke-width="0.9" stroke-linejoin="round"/><rect x="32.8" y="58.6" width="10.6" height="1.5" rx="0.6" fill="#292524"/>`;
+        return `<path d="M17.4 62.8 L17.4 52.6 L28.6 52.6 L28.6 62.8 Z" fill="#5c3415" stroke="#292524" stroke-width="0.9" stroke-linejoin="round"/><rect x="17.4" y="52.6" width="11.2" height="2.2" fill="#74451f"/><rect x="16.8" y="61.2" width="12.4" height="1.9" rx="0.7" fill="#292524"/><path d="M31.4 62.8 L31.4 52.6 L42.6 52.6 L42.6 62.8 Z" fill="#5c3415" stroke="#292524" stroke-width="0.9" stroke-linejoin="round"/><rect x="31.4" y="52.6" width="11.2" height="2.2" fill="#74451f"/><rect x="30.8" y="61.2" width="12.4" height="1.9" rx="0.7" fill="#292524"/>`;
       case 'shoes_rainboots':
-        return `<path d="M18.0 52.4 L26.8 52.4 L27.2 57.8 Q27.4 59.8 24.8 59.8 L17.5 59.8 Q16.2 59.8 16.4 57.8 Z" fill="#facc15" stroke="#a16207" stroke-width="0.9" stroke-linejoin="round"/><rect x="16.6" y="58.6" width="10.4" height="1.4" rx="0.5" fill="#78350f"/><path d="M33.2 52.4 L42.0 52.4 L43.4 57.8 Q43.6 59.8 42.2 59.8 L35.0 59.8 Q32.6 59.8 32.8 57.8 Z" fill="#facc15" stroke="#a16207" stroke-width="0.9" stroke-linejoin="round"/><rect x="33.0" y="58.6" width="10.4" height="1.4" rx="0.5" fill="#78350f"/>`;
+        return `<path d="M17.4 62.8 L17.4 52.2 L28.6 52.2 L28.6 62.8 Z" fill="#facc15" stroke="#a16207" stroke-width="0.9" stroke-linejoin="round"/><rect x="17.4" y="52.2" width="11.2" height="2.2" fill="#fde047"/><rect x="16.8" y="61.2" width="12.4" height="1.9" rx="0.7" fill="#78350f"/><path d="M31.4 62.8 L31.4 52.2 L42.6 52.2 L42.6 62.8 Z" fill="#facc15" stroke="#a16207" stroke-width="0.9" stroke-linejoin="round"/><rect x="31.4" y="52.2" width="11.2" height="2.2" fill="#fde047"/><rect x="30.8" y="61.2" width="12.4" height="1.9" rx="0.7" fill="#78350f"/>`;
       case 'shoes_slippers':
-        return `<ellipse cx="22.5" cy="57.8" rx="6.0" ry="2.4" fill="#38bdf8" stroke="#0284c7" stroke-width="0.85"/><path d="M18.2 56.6 Q22.5 54.4 26.8 56.6" stroke="#bae6fd" stroke-width="1.8" fill="none" stroke-linecap="round"/><ellipse cx="37.5" cy="57.8" rx="6.0" ry="2.4" fill="#38bdf8" stroke="#0284c7" stroke-width="0.85"/><path d="M33.2 56.6 Q37.5 54.4 41.8 56.6" stroke="#bae6fd" stroke-width="1.8" fill="none" stroke-linecap="round"/>`;
+        return `<path d="M16.8 62.8 Q16.8 58.8 23 58.8 Q29.2 58.8 29.2 62.8 Z" fill="#38bdf8" stroke="#0284c7" stroke-width="0.9" stroke-linejoin="round"/><path d="M18.6 60.4 Q23 58.2 27.4 60.4" stroke="#e0f2fe" stroke-width="2.0" fill="none" stroke-linecap="round"/><rect x="16.6" y="61.6" width="12.8" height="1.7" rx="0.85" fill="#e0f2fe"/><path d="M30.8 62.8 Q30.8 58.8 37 58.8 Q43.2 58.8 43.2 62.8 Z" fill="#38bdf8" stroke="#0284c7" stroke-width="0.9" stroke-linejoin="round"/><path d="M32.6 60.4 Q37 58.2 41.4 60.4" stroke="#e0f2fe" stroke-width="2.0" fill="none" stroke-linecap="round"/><rect x="30.6" y="61.6" width="12.8" height="1.7" rx="0.85" fill="#e0f2fe"/>`;
       case 'shoes_converse':
-        return `<ellipse cx="22.5" cy="57.2" rx="6.2" ry="3.1" fill="#18181b" stroke="#09090b" stroke-width="0.9"/><rect x="16.8" y="58.4" width="11.4" height="1.8" rx="0.9" fill="#ffffff" stroke="#a1a1aa" stroke-width="0.4"/><line x1="20.5" y1="55.6" x2="24.5" y2="55.6" stroke="#ffffff" stroke-width="0.9"/><ellipse cx="37.5" cy="57.2" rx="6.2" ry="3.1" fill="#18181b" stroke="#09090b" stroke-width="0.9"/><rect x="31.8" y="58.4" width="11.4" height="1.8" rx="0.9" fill="#ffffff" stroke="#a1a1aa" stroke-width="0.4"/><line x1="35.5" y1="55.6" x2="39.5" y2="55.6" stroke="#ffffff" stroke-width="0.9"/>`;
+        return `<path d="M17.2 62.8 L17.2 58.4 Q17.2 55.4 20.4 55.2 L25.6 55.2 Q28.8 55.4 28.8 58.4 L28.8 62.8 Z" fill="#18181b" stroke="#09090b" stroke-width="0.9" stroke-linejoin="round"/><path d="M20.2 57.0 L25.8 57.0 M20.2 59.0 L25.8 59.0" stroke="#ffffff" stroke-width="1.0" stroke-linecap="round"/><rect x="16.6" y="61.4" width="12.8" height="2.0" rx="1.0" fill="#ffffff" stroke="#a1a1aa" stroke-width="0.5"/><path d="M31.2 62.8 L31.2 58.4 Q31.2 55.4 34.4 55.2 L39.6 55.2 Q42.8 55.4 42.8 58.4 L42.8 62.8 Z" fill="#18181b" stroke="#09090b" stroke-width="0.9" stroke-linejoin="round"/><path d="M34.2 57.0 L39.8 57.0 M34.2 59.0 L39.8 59.0" stroke="#ffffff" stroke-width="1.0" stroke-linecap="round"/><rect x="30.6" y="61.4" width="12.8" height="2.0" rx="1.0" fill="#ffffff" stroke="#a1a1aa" stroke-width="0.5"/>`;
       case 'shoes_dress':
-        return `<ellipse cx="22.5" cy="57.5" rx="6.2" ry="2.8" fill="#1e293b" stroke="#020617" stroke-width="0.9"/><path d="M18.2 56.8 L26.2 56.8" stroke="#94a3b8" stroke-width="0.65" opacity="0.7"/><ellipse cx="37.5" cy="57.5" rx="6.2" ry="2.8" fill="#1e293b" stroke="#020617" stroke-width="0.9"/><path d="M33.8 56.8 L41.8 56.8" stroke="#94a3b8" stroke-width="0.65" opacity="0.7"/>`;
+        return `<path d="M17.0 62.8 Q17.0 57.8 20.6 57.2 L25.4 57.2 Q29.0 57.8 29.0 62.8 Z" fill="#1e293b" stroke="#020617" stroke-width="0.9" stroke-linejoin="round"/><path d="M18.6 59.4 Q23 58.4 27.4 59.4" stroke="#94a3b8" stroke-width="0.8" fill="none" opacity="0.8"/><rect x="16.8" y="61.8" width="12.4" height="1.5" rx="0.7" fill="#0f172a"/><path d="M31.0 62.8 Q31.0 57.8 34.6 57.2 L39.4 57.2 Q43.0 57.8 43.0 62.8 Z" fill="#1e293b" stroke="#020617" stroke-width="0.9" stroke-linejoin="round"/><path d="M32.6 59.4 Q37 58.4 41.4 59.4" stroke="#94a3b8" stroke-width="0.8" fill="none" opacity="0.8"/><rect x="30.8" y="61.8" width="12.4" height="1.5" rx="0.7" fill="#0f172a"/>`;
 
       case 'acc_star':
         return `<polygon points="40,14 41.3,17.2 44.8,17.5 42.1,19.7 43,23.2 40,21.3 37,23.2 37.9,19.7 35.2,17.5 38.7,17.2" fill="#fde047" stroke="#ca8a04" stroke-width="0.8" stroke-linejoin="round"/>`;
@@ -1722,7 +1881,7 @@
       case 'acc_headphones':
         return `<path d="M16.2 24 Q16.2 11.2 30 11.2 Q43.8 11.2 43.8 24" stroke="#27272a" stroke-width="2.2" fill="none" stroke-linecap="round"/><rect x="13.5" y="21.5" width="4.4" height="7.6" rx="2" fill="#ec4899" stroke="#831843" stroke-width="0.8"/><rect x="42.1" y="21.5" width="4.4" height="7.6" rx="2" fill="#ec4899" stroke="#831843" stroke-width="0.8"/>`;
       case 'acc_wings':
-        return `<path d="M19 37 Q5 28 6.5 42 Q11 40.5 9.5 49 Q15 47 19.5 52 Q17 44 19 37 Z" fill="#e0f2fe" stroke="#38bdf8" stroke-width="0.95" stroke-linejoin="round"/><path d="M41 37 Q55 28 53.5 42 Q49 40.5 50.5 49 Q45 47 40.5 52 Q43 44 41 37 Z" fill="#e0f2fe" stroke="#38bdf8" stroke-width="0.95" stroke-linejoin="round"/><path d="M17.5 40 Q12 37 9 38 M42.5 40 Q48 37 51 38" stroke="#7dd3fc" stroke-width="1.1" fill="none"/>`;
+        return `<path d="M21 36 Q8 14 2.5 16 Q7 22 5 28 Q10 27 8.5 34 Q13 32 12.5 40 Q16.5 37 17.5 44 Q20 40 21.5 42 Q19.5 39 21 36 Z" fill="#ffffff" stroke="#c3cedd" stroke-width="0.9" stroke-linejoin="round"/><path d="M39 36 Q52 14 57.5 16 Q53 22 55 28 Q50 27 51.5 34 Q47 32 47.5 40 Q43.5 37 42.5 44 Q40 40 38.5 42 Q40.5 39 39 36 Z" fill="#ffffff" stroke="#c3cedd" stroke-width="0.9" stroke-linejoin="round"/><path d="M20 34 Q12 24 6.5 20.5 M19.5 38 Q12.5 31 8 29.5 M19 41.5 Q14 37 10.5 36" stroke="#dbe4f0" stroke-width="1.3" fill="none" stroke-linecap="round"/><path d="M40 34 Q48 24 53.5 20.5 M40.5 38 Q47.5 31 52 29.5 M41 41.5 Q46 37 49.5 36" stroke="#dbe4f0" stroke-width="1.3" fill="none" stroke-linecap="round"/><path d="M21 35 Q15 26 10 23 Q16 28 18.5 34 Z" fill="#f4f8fd"/><path d="M39 35 Q45 26 50 23 Q44 28 41.5 34 Z" fill="#f4f8fd"/>`;
       case 'acc_tail_ribbon':
         return `<polygon points="52,33 46.8,29.2 46.8,36.8" fill="#f472b6" stroke="#be185d" stroke-width="0.8" stroke-linejoin="round"/><polygon points="52,33 57.2,29.2 57.2,36.8" fill="#ec4899" stroke="#be185d" stroke-width="0.8" stroke-linejoin="round"/><circle cx="52" cy="33" r="2.0" fill="#fce7f3" stroke="#be185d" stroke-width="0.7"/><path d="M50.6 34.8 Q49.4 38.4 48.2 39.8 M53.4 34.8 Q54.6 38.4 55.8 39.8" stroke="#f472b6" stroke-width="1.5" fill="none" stroke-linecap="round"/>`;
       case 'acc_balloon':
@@ -1812,6 +1971,7 @@
     mural_wave: { uid: 'ROOM_MURAL_003', id: 'mural_wave', category: 'mural', name: '가나가와 해변의 큰 파도', desc: '호쿠사이 · 발톱 같은 파도와 후지산 도트 명화', price: 170, icon: '🌊', swatch: 'linear-gradient(135deg, #1d4ed8 0%, #bae6fd 100%)' },
     mural_moonsea: { uid: 'ROOM_MURAL_004', id: 'mural_moonsea', category: 'mural', name: '모나리자', desc: '다 빈치 · 신비로운 미소의 도트 명화', price: 180, icon: '🖼️', swatch: 'linear-gradient(135deg, #3f4a2a 0%, #d9b48a 100%)' },
     mural_sunset: { uid: 'ROOM_MURAL_005', id: 'mural_sunset', category: 'mural', name: '해바라기', desc: '고흐 · 노란 꽃병 가득 해바라기 도트 명화', price: 165, icon: '🌻', swatch: 'linear-gradient(135deg, #f59e0b 0%, #fde68a 100%)' },
+    mural_myphoto: { uid: 'ROOM_MURAL_007', id: 'mural_myphoto', category: 'mural', name: '내 사진 액자', desc: '내가 출품한 최신 사진이 방 액자에 걸려요', price: 0, icon: '🖼️', swatch: 'linear-gradient(135deg, #fde68a 0%, #f9a8d4 100%)' },
     mural_cabin: { uid: 'ROOM_MURAL_006', id: 'mural_cabin', category: 'mural', name: '절규', desc: '뭉크 · 붉은 하늘 아래 절규 도트 명화', price: 175, icon: '😱', swatch: 'linear-gradient(135deg, #ea580c 0%, #1e40af 100%)' }
   };
 
@@ -2090,9 +2250,9 @@
   }
 
   const USER_STATE_KEY = 'daily_exhibition_user_state_v37';
-  const ROOM_STORAGE_KEY = 'daily_exhibition_room_layout_v37';
+  const ROOM_STORAGE_KEY = 'daily_exhibition_room_layout_v56'; /* test 6.3: new default layout */
 
-  const DEFAULT_OWNED_ROOM_ITEMS = ['room_teal', 'mural_starry', 'bed_wood', 'desk_wood', 'chair_wood', 'rug_beige', 'plant_monstera', 'room_size_1'];
+  const DEFAULT_OWNED_ROOM_ITEMS = ['room_teal', 'mural_starry', 'mural_myphoto', 'bed_wood', 'desk_wood', 'chair_wood', 'rug_beige', 'plant_monstera', 'room_size_1'];
   const DEFAULT_ROOM_EQUIPPED = { wall: 'room_teal', mural: 'mural_starry', bed: 'bed_wood', desk: 'desk_wood', chair: 'chair_wood', rug: 'rug_beige', plant: 'plant_monstera', expand: 'room_size_1', special: null, garden_flower: null, garden_bench: null, garden_fence: null, garden_lamp: null, garden_fountain: null };
 
   const MEMBERS = [
@@ -2228,14 +2388,14 @@
   }
   assignRandomAnimals();
 
+  /* test 6.3: wall palettes curated so every pin light harmonises.
+     bg = upper wall, bg2 = lower wall/floor falloff, card = caption card,
+     vig = vignette tint (never pure black), warm = colour temperature -1..1 */
   const WALL_THEMES = [
-    { id: 'white', name: '화이트 갤러리', bg: '#f8f8f8', title: '#18181b', sub: '#71717a' },
-    { id: 'dark', name: '다크 뮤지엄', bg: '#1e1e20', title: '#f4f4f5', sub: '#a1a1aa' },
-    { id: 'warm', name: '웜 베이지', bg: '#ede6d9', title: '#292524', sub: '#78716c' },
-    { id: 'concrete', name: '콘크리트 그레이', bg: '#3f3f46', title: '#fafafa', sub: '#d4d4d8' },
-    { id: 'sage', name: '세이지 그린', bg: '#2f3d35', title: '#f0fdf4', sub: '#bbf7d0' },
-    { id: 'navy', name: '미드나잇 네이비', bg: '#1d273b', title: '#f8fafc', sub: '#94a3b8' }
+    { id: 'white', name: '화이트 테마', bg: '#f7f4ee', bg2: '#e9e2d4', title: '#292524', sub: '#8a7f70', card: 'rgba(255,253,248,0.94)', vig: [120, 104, 84], warm: 0.25 },
+    { id: 'dark',  name: '다크 테마',   bg: '#232326', bg2: '#141416', title: '#f5f0e8', sub: '#b8b0a2', card: 'rgba(38,36,34,0.94)',   vig: [8, 8, 10],      warm: 0.1 }
   ];
+  const WALL_MIGRATE = { warm: 'white', concrete: 'dark', sage: 'dark', navy: 'dark' };
 
   const FRAME_STYLES = [
     { id: 'frame-modern-black', name: '모던 블랙' },
@@ -2248,12 +2408,11 @@
 
   const SPOTLIGHTS = [
     { id: 'off', name: '끄기', sub: '조명 없음' },
-    { id: 'warm', name: '웜 화이트', sub: '따뜻한 기본 갤러리 조명' },
-    { id: 'neutral', name: '내추럴 화이트', sub: '자연스러운 백색' },
-    { id: 'dramatic', name: '드라마틱 앰버', sub: '깊고 은은한 호박색 집중' },
-    { id: 'ivory', name: '소프트 아이보리', sub: '부드러운 미색 조명' },
-    { id: 'moon', name: '문라이트 블루', sub: '차분한 새벽빛 푸른 조명' }
+    { id: 'dramatic', name: '드라마틱 앰버', sub: '위에서 호박색 빛이 쏟아져요' },
+    { id: 'moon', name: '문라이트 블루', sub: '위에서 차분한 푸른 빛이 쏟아져요' },
+    { id: 'frameglow', name: '프레임 글로우', sub: '프레임 뒤 상하좌우에서 은은한 빛' }
   ];
+  const SPOT_MIGRATE = { warm: 'dramatic', neutral: 'dramatic', ivory: 'frameglow' };
 
   const FONTS = [
     { id: "'Gowun Batang', serif", name: '고운 바탕', sub: '클래식 전시체' },
@@ -2669,6 +2828,8 @@
   }
 
   function computeFittedFrameSize(natW, natH, maxW, maxH, isFrameless) {
+    /* test 6.3: portrait frames keep a minimum width (mat) so the
+       neighbouring slide always peeks in from the side */
     const padBorder = isFrameless ? 0 : 32;
     const innerMaxW = Math.max(80, maxW - padBorder);
     const innerMaxH = Math.max(80, maxH - padBorder);
@@ -2676,46 +2837,72 @@
     let innerW, innerH;
     if (ratio >= innerMaxW / innerMaxH) { innerW = innerMaxW; innerH = Math.round(innerW / ratio); }
     else { innerH = innerMaxH; innerW = Math.round(innerH * ratio); }
-    return { width: innerW + padBorder, height: innerH + padBorder };
+    return { width: innerW + padBorder, height: innerH + padBorder }; /* frame hugs the photo exactly */
   }
 
   function applyThemeAndLighting(override = {}) {
     const ex = getCurEx();
-    const wallId = override.wall || ex.wall;
-    const spotlightId = override.spotlight || ex.spotlight;
+    let wallId = override.wall || ex.wall;
+    wallId = WALL_MIGRATE[wallId] || wallId;
+    let spotlightId = override.spotlight || ex.spotlight;
+    spotlightId = SPOT_MIGRATE[spotlightId] || spotlightId;
     const fontVal = override.font || ex.font;
     const wall = WALL_THEMES.find(w => w.id === wallId) || WALL_THEMES[0];
     const root = document.documentElement;
     root.style.setProperty('--wall-bg', wall.bg);
+    root.style.setProperty('--wall-bg2', wall.bg2 || wall.bg);
     root.style.setProperty('--header-title', wall.title);
     root.style.setProperty('--header-sub', wall.sub);
+    root.style.setProperty('--card-bg', wall.card || '#ffffff');
+    root.style.setProperty('--card-text', wall.title);
+    root.style.setProperty('--card-sub', wall.sub);
     root.style.setProperty('--exhibition-font', fontVal);
 
     const backLight = document.getElementById('spotlightLayer');
     const foreLight = document.getElementById('foregroundSpotlight');
+    document.body.classList.toggle('frame-glow-on', spotlightId === 'frameglow');
 
-    if (spotlightId === 'off') { backLight.style.opacity = '0'; foreLight.style.opacity = '0'; }
-    else if (spotlightId === 'warm') {
-      backLight.style.background = 'radial-gradient(ellipse 84% 92% at 50% 6%, rgba(255, 240, 200, 0.72) 0%, rgba(255, 224, 168, 0.34) 42%, rgba(255, 210, 145, 0.12) 68%, rgba(0, 0, 0, 0.18) 100%)';
-      foreLight.style.background = 'radial-gradient(ellipse 72% 60% at 50% 38%, rgba(255, 246, 216, 0.36) 0%, rgba(255, 232, 182, 0.16) 54%, rgba(255, 220, 165, 0) 100%)';
-      backLight.style.opacity = '1'; foreLight.style.opacity = '1';
-    } else if (spotlightId === 'neutral') {
-      backLight.style.background = 'radial-gradient(ellipse 86% 92% at 50% 6%, rgba(255, 255, 255, 0.72) 0%, rgba(242, 245, 252, 0.32) 44%, rgba(220, 228, 240, 0.10) 70%, rgba(0, 0, 0, 0.20) 100%)';
-      foreLight.style.background = 'radial-gradient(ellipse 74% 60% at 50% 38%, rgba(255, 255, 255, 0.35) 0%, rgba(245, 248, 255, 0.14) 55%, rgba(255, 255, 255, 0) 100%)';
-      backLight.style.opacity = '1'; foreLight.style.opacity = '1';
-    } else if (spotlightId === 'dramatic') {
-      backLight.style.background = 'radial-gradient(ellipse 68% 84% at 50% 4%, rgba(255, 220, 152, 0.84) 0%, rgba(245, 178, 86, 0.34) 36%, rgba(0, 0, 0, 0.40) 72%, rgba(0, 0, 0, 0.60) 100%)';
-      foreLight.style.background = 'radial-gradient(ellipse 60% 54% at 50% 38%, rgba(255, 226, 162, 0.44) 0%, rgba(245, 185, 96, 0.18) 54%, rgba(245, 185, 96, 0) 100%)';
-      backLight.style.opacity = '1'; foreLight.style.opacity = '1';
-    } else if (spotlightId === 'ivory') {
-      backLight.style.background = 'radial-gradient(ellipse 88% 94% at 50% 8%, rgba(255, 251, 236, 0.78) 0%, rgba(250, 242, 214, 0.34) 44%, rgba(240, 230, 198, 0.12) 70%, rgba(0, 0, 0, 0.15) 100%)';
-      foreLight.style.background = 'radial-gradient(ellipse 74% 62% at 50% 38%, rgba(255, 252, 238, 0.38) 0%, rgba(248, 240, 212, 0.16) 54%, rgba(248, 240, 212, 0) 100%)';
-      backLight.style.opacity = '1'; foreLight.style.opacity = '1';
-    } else if (spotlightId === 'moon') {
-      backLight.style.background = 'radial-gradient(ellipse 78% 88% at 50% 5%, rgba(196, 220, 255, 0.68) 0%, rgba(132, 168, 232, 0.28) 42%, rgba(28, 42, 74, 0.22) 72%, rgba(12, 18, 36, 0.42) 100%)';
-      foreLight.style.background = 'radial-gradient(ellipse 68% 58% at 50% 38%, rgba(208, 228, 255, 0.34) 0%, rgba(154, 186, 242, 0.14) 55%, rgba(154, 186, 242, 0) 100%)';
-      backLight.style.opacity = '1'; foreLight.style.opacity = '1';
+    /* test 6.3: every wall x pin-light combination is colour-graded
+       together. The light tint is pulled toward the wall's temperature,
+       its strength follows wall luminance, and the vignette uses the
+       wall's own shadow tint instead of black, so no pairing clashes. */
+    const hex = wall.bg.replace('#', '');
+    const wr = parseInt(hex.slice(0, 2), 16), wg = parseInt(hex.slice(2, 4), 16), wb = parseInt(hex.slice(4, 6), 16);
+    const wallLum = (0.299 * wr + 0.587 * wg + 0.114 * wb) / 255;
+    const LIGHTS = {
+      dramatic:  { tone: [255, 206, 130], strength: 1.25, vigK: 1.5 },
+      moon:      { tone: [190, 214, 252], strength: 1.15, vigK: 1.1 },
+      frameglow: { tone: [255, 220, 150], strength: 0.5,  vigK: 0.5 }
+    };
+    const L = LIGHTS[spotlightId];
+    if (spotlightId === 'off' || !L) { backLight.style.opacity = '0'; foreLight.style.opacity = '0'; return; }
+    const warmShift = (wall.warm || 0) * 10;
+    let [tr, tg, tb] = L.tone;
+    tr = Math.max(0, Math.min(255, tr + warmShift));
+    tb = Math.max(0, Math.min(255, tb - warmShift));
+    const blend = 0.14;
+    const mr = Math.round(tr * (1 - blend) + wr * blend);
+    const mg = Math.round(tg * (1 - blend) + wg * blend);
+    const mb = Math.round(tb * (1 - blend) + wb * blend);
+    /* test 6.3: a real beam — bright at the top, widening and softening
+       as it pours down over the artwork, edges falling into shadow */
+    const beam = Math.min(0.95, (0.42 + (1 - wallLum) * 0.45) * L.strength);
+    const vigA = Math.min(0.66, (0.05 + (1 - wallLum) * 0.32) * L.vigK);
+    const [vr, vg, vb] = wall.vig || [20, 18, 16];
+    const b1 = beam.toFixed(3), b2 = (beam * 0.62).toFixed(3), b3 = (beam * 0.30).toFixed(3), b4 = (beam * 0.10).toFixed(3);
+    if (spotlightId === 'frameglow') {
+      backLight.style.background = `radial-gradient(ellipse 92% 100% at 50% 30%, rgba(${mr},${mg},${mb},${(beam*0.5).toFixed(3)}) 0%, rgba(${mr},${mg},${mb},${(beam*0.2).toFixed(3)}) 55%, rgba(${vr},${vg},${vb},${vigA.toFixed(3)}) 100%)`;
+      foreLight.style.background = 'transparent';
+    } else {
+      /* test 6.3: a soft oval pool of light on the wall around the frame,
+         brightest just above it, edges melting into shadow (photo look) */
+      backLight.style.background =
+        `radial-gradient(ellipse 78% 58% at 50% 27%, rgba(255,252,244,${(beam*0.72).toFixed(3)}) 0%, rgba(${mr},${mg},${mb},${b2}) 34%, rgba(${mr},${mg},${mb},${b4}) 62%, rgba(${vr},${vg},${vb},${vigA.toFixed(3)}) 100%),` +
+        `radial-gradient(ellipse 120% 90% at 50% 30%, rgba(${mr},${mg},${mb},${b4}) 0%, rgba(${vr},${vg},${vb},${(vigA*0.85).toFixed(3)}) 78%)`;
+      foreLight.style.background =
+        `radial-gradient(ellipse 66% 54% at 50% 28%, rgba(255,252,244,${(beam*0.34).toFixed(3)}) 0%, rgba(${mr},${mg},${mb},${(beam*0.14).toFixed(3)}) 55%, rgba(${mr},${mg},${mb},0) 100%)`;
     }
+    backLight.style.opacity = '1'; foreLight.style.opacity = '1';
   }
 
   function applyFocusSpotlight(spotlightId) {
@@ -2724,7 +2911,7 @@
     else if (spotlightId === 'warm') { focusSpot.style.background = 'radial-gradient(ellipse 68% 72% at 50% 36%, rgba(255, 242, 200, 0.44) 0%, rgba(255, 220, 155, 0.19) 46%, rgba(0, 0, 0, 0) 76%)'; focusSpot.style.opacity = '1'; }
     else if (spotlightId === 'neutral') { focusSpot.style.background = 'radial-gradient(ellipse 70% 74% at 50% 36%, rgba(255, 255, 255, 0.42) 0%, rgba(235, 242, 255, 0.16) 48%, rgba(0, 0, 0, 0) 78%)'; focusSpot.style.opacity = '1'; }
     else if (spotlightId === 'dramatic') { focusSpot.style.background = 'radial-gradient(ellipse 52% 66% at 50% 34%, rgba(255, 222, 148, 0.60) 0%, rgba(242, 174, 78, 0.28) 40%, rgba(0, 0, 0, 0) 70%)'; focusSpot.style.opacity = '1'; }
-    else if (spotlightId === 'ivory') { focusSpot.style.background = 'radial-gradient(ellipse 72% 76% at 50% 36%, rgba(255, 250, 230, 0.46) 0%, rgba(246, 236, 202, 0.19) 48%, rgba(0, 0, 0, 0) 78%)'; focusSpot.style.opacity = '1'; }
+    else if (spotlightId === 'frameglow' || spotlightId === 'ivory') { focusSpot.style.background = 'radial-gradient(ellipse 86% 90% at 50% 50%, rgba(0,0,0,0) 52%, rgba(255, 214, 120, 0.30) 78%, rgba(255, 196, 86, 0.42) 100%)'; focusSpot.style.opacity = '1'; }
     else if (spotlightId === 'moon') { focusSpot.style.background = 'radial-gradient(ellipse 64% 70% at 50% 36%, rgba(196, 222, 255, 0.46) 0%, rgba(132, 170, 238, 0.20) 46%, rgba(0, 0, 0, 0) 76%)'; focusSpot.style.opacity = '1'; }
   }
 
@@ -2758,10 +2945,16 @@
 
   const viewport = document.getElementById('galleryViewport');
   let dragMovedDistance = 0, slideStepW = 340, scrollToastTimer = null, suppressScrollSync = false;
+  let slideOffsets = [], slideWidths = [];
+  function slideIndexAtScrollLeft(x) {
+    let best = 0, bd = Infinity;
+    slideOffsets.forEach((o, i) => { const d = Math.abs(o - x); if (d < bd) { bd = d; best = i; } });
+    return best;
+  }
   let lastMaxFrameW = 340, lastMaxFrameH = 300;
 
   function scrollToSlide(idx, smooth = true) {
-    const left = idx * slideStepW;
+    const left = slideOffsets[idx] != null ? slideOffsets[idx] : idx * slideStepW;
     if (smooth) viewport.scrollTo({ left, behavior: 'smooth' });
     else viewport.scrollLeft = left;
   }
@@ -2797,18 +2990,28 @@
     const vh = window.innerHeight || 720;
     const maxFrameW = Math.min(Math.round(appWidth * 0.84), 340);
     const maxFrameH = Math.max(210, Math.round(vh * 0.37));
-    slideStepW = maxFrameW + (isFrameless ? 18 : 16);
+    slideStepW = maxFrameW + (isFrameless ? 14 : 10);
     lastMaxFrameW = maxFrameW; lastMaxFrameH = maxFrameH;
     track.style.height = `${maxFrameH + 26}px`;
-
-    const sidePad = Math.max(0, Math.round((appWidth - slideStepW) / 2));
-    track.style.paddingLeft = `${sidePad}px`;
-    track.style.paddingRight = `${sidePad}px`;
+    /* test 6.3: each slide is exactly its frame width + a small gap, so a
+       portrait frame hugs the photo yet still peeks in from the side */
+    const GAP = 26;
+    slideWidths = items.map(item => {
+      const sz = item.type === 'empty'
+        ? computeFittedFrameSize(400, 300, maxFrameW, maxFrameH, isFrameless)
+        : computeFittedFrameSize(item.art.natW || 400, item.art.natH || 300, maxFrameW, maxFrameH, isFrameless);
+      return sz.width + GAP;
+    });
+    const padL = Math.max(0, Math.round((appWidth - slideWidths[0]) / 2));
+    slideOffsets = [];
+    { let acc = 0; slideWidths.forEach(w => { slideOffsets.push(Math.max(0, padL + acc + w / 2 - appWidth / 2)); acc += w; }); }
+    track.style.paddingLeft = `${padL}px`;
+    track.style.paddingRight = `${Math.max(0, Math.round((appWidth - slideWidths[slideWidths.length - 1]) / 2))}px`;
 
     items.forEach((item, idx) => {
       const slide = document.createElement('div');
       slide.className = 'slide-item';
-      slide.style.width = `${slideStepW}px`;
+      slide.style.width = `${slideWidths[idx]}px`;
 
       const frame = document.createElement('div');
       frame.className = `artwork-frame ${frameClass}` + (item.type === 'empty' ? ' empty-frame' : '');
@@ -2843,6 +3046,17 @@
             art.natW = img.naturalWidth; art.natH = img.naturalHeight;
             const fitted = computeFittedFrameSize(img.naturalWidth, img.naturalHeight, maxFrameW, maxFrameH, isFrameless);
             frame.style.width = `${fitted.width}px`; frame.style.height = `${fitted.height}px`;
+            /* keep slide width/offsets in sync so portrait frames peek */
+            if (slideWidths[idx] !== fitted.width + 26) {
+              slideWidths[idx] = fitted.width + 26;
+              slide.style.width = `${slideWidths[idx]}px`;
+              const appW2 = document.getElementById('app').clientWidth || window.innerWidth;
+              const padL2 = Math.max(0, Math.round((appW2 - slideWidths[0]) / 2));
+              track.style.paddingLeft = `${padL2}px`;
+              track.style.paddingRight = `${Math.max(0, Math.round((appW2 - slideWidths[slideWidths.length - 1]) / 2))}px`;
+              let acc = 0; slideOffsets = slideWidths.map(w => { const o = Math.max(0, padL2 + acc + w / 2 - appW2 / 2); acc += w; return o; });
+              scrollToSlide(currentSlideIdx, false);
+            }
           }
         };
         frame.addEventListener('click', () => {
@@ -2888,7 +3102,7 @@
     });
   }
 
-  function updateCaptionAndDots() {
+  function updateCaptionAndDots() { if (typeof updateReactions === 'function') setTimeout(updateReactions, 0);
     const items = getSlideItems();
     const item = items[currentSlideIdx];
     if (!item) return;
@@ -2924,7 +3138,7 @@
     const items = getSlideItems();
     if (items.length === 0) return;
     const maxIdx = items.length - 1;
-    const nextIdx = Math.max(0, Math.min(maxIdx, Math.round(viewport.scrollLeft / slideStepW)));
+    const nextIdx = Math.max(0, Math.min(maxIdx, slideIndexAtScrollLeft(viewport.scrollLeft)));
     if (nextIdx !== currentSlideIdx) {
       currentSlideIdx = nextIdx;
       updateCaptionAndDots();
@@ -2946,7 +3160,7 @@
   viewport.addEventListener('touchstart', () => { dragMovedDistance = 0; }, { passive: true });
   viewport.addEventListener('mousedown', e => { isMouseDown = true; dragStartX = e.clientX; dragStartScrollLeft = viewport.scrollLeft; dragMovedDistance = 0; });
   window.addEventListener('mousemove', e => { if (!isMouseDown) return; const dx = e.clientX - dragStartX; dragMovedDistance = Math.max(dragMovedDistance, Math.abs(dx)); viewport.scrollLeft = dragStartScrollLeft - dx; });
-  window.addEventListener('mouseup', () => { if (!isMouseDown) return; isMouseDown = false; const items = getSlideItems(); if (items.length === 0) return; scrollToSlide(Math.max(0, Math.min(items.length - 1, Math.round(viewport.scrollLeft / slideStepW))), true); });
+  window.addEventListener('mouseup', () => { if (!isMouseDown) return; isMouseDown = false; const items = getSlideItems(); if (items.length === 0) return; scrollToSlide(Math.max(0, Math.min(items.length - 1, slideIndexAtScrollLeft(viewport.scrollLeft))), true); });
 
   const focusOverlay = document.getElementById('focusOverlay');
   const focusFrame = document.getElementById('focusFrame');
@@ -3410,7 +3624,9 @@
   }
   const roomItemThumbCache = {};
   function roomItemThumbSrc(item) {
-    if (roomItemThumbCache[item.id]) return roomItemThumbCache[item.id];
+    const eqNow = getActiveRoomEquipped();
+    const cacheKey = item.id + '|' + (eqNow.special || '') + '|' + (eqNow.expand || '');
+    if (roomItemThumbCache[cacheKey]) return roomItemThumbCache[cacheKey];
     try {
       const prev = roomPreviewOverride;
       const furnCats = ['bed', 'desk', 'chair', 'rug', 'plant', 'garden_flower', 'garden_bench', 'garden_fence', 'garden_lamp', 'garden_fountain'];
@@ -3470,12 +3686,12 @@
           const dw = sw * scale, dh = sh * scale;
           cctx.drawImage(mask, minX - pad, minY - pad, sw, sh, (96 - dw) / 2, (72 - dh) / 2, dw, dh);
         }
-        roomItemThumbCache[item.id] = crop.toDataURL('image/png');
+        roomItemThumbCache[cacheKey] = crop.toDataURL('image/png');
       } else {
-        roomItemThumbCache[item.id] = cv.toDataURL('image/png');
+        roomItemThumbCache[cacheKey] = cv.toDataURL('image/png');
       }
     } catch (err) { roomPreviewOverride = null; return ''; }
-    return roomItemThumbCache[item.id];
+    return roomItemThumbCache[cacheKey];
   }
 
   function getActiveRoomTheme() {
@@ -3615,6 +3831,26 @@
   document.getElementById('closeGiftBtn').onclick = () => document.getElementById('giftModal').classList.remove('open');
   document.getElementById('giftModal').addEventListener('click', e => { if (e.target === e.currentTarget) e.currentTarget.classList.remove('open'); });
 
+  function openWornPreview(itemId) {
+    const me = MEMBERS.find(m => m.id === currentUserId);
+    const item = resolveCharItem(itemId) || (SHOP_ITEMS.effect || []).find(i => i.id === itemId);
+    if (!me || !item) return;
+    const slot = item.slot || 'acc';
+    const previewMember = { ...me, equipped: { ...(me.equipped || {}), [slot]: item.id } };
+    document.getElementById('wornPreviewName').textContent = item.name;
+    document.getElementById('wornPreviewStage').innerHTML = getAnimalSvg(previewMember, { showBadge: false });
+    document.getElementById('wornPreviewOverlay').classList.add('open');
+  }
+  document.getElementById('wornPreviewClose').onclick = () => document.getElementById('wornPreviewOverlay').classList.remove('open');
+  document.getElementById('wornPreviewOverlay').addEventListener('click', e => {
+    if (e.target.id === 'wornPreviewOverlay') e.target.classList.remove('open');
+  });
+  /* test 6.3: tapping 오늘의 픽 in the comment window must not dismiss
+     the keyboard (layout jump) — keep focus on the input */
+  ['pointerdown', 'mousedown', 'touchstart'].forEach(ev => {
+    if (ev !== 'touchstart') document.getElementById('modalPickBtn').addEventListener(ev, e => { e.preventDefault(); }, { passive: false });
+  });
+
   function renderShopTabContent() {
     const curUser = MEMBERS.find(m => m.id === currentUserId);
     const box = document.getElementById('shopTabContent');
@@ -3645,6 +3881,7 @@
                   ${isOwned ? `<button type="button" class="shop-buy-btn owned" disabled>보유 중</button>` : `<button type="button" class="shop-buy-btn" data-buy-id="${it.id}" data-buy-uid="${it.uid}">구매</button>`}
                   <button type="button" class="shop-gift-btn" data-gift-kind="char" data-gift-id="${it.id}" data-gift-uid="${it.uid}">선물</button>
                 </div>
+                <button type="button" class="shop-preview-btn shop-preview-wide" data-worn-preview="${it.id}">미리보기</button>
               </div>`;
             }).join('')}
           </div>
@@ -3666,6 +3903,9 @@
         };
       });
       bindGiftButtons(box);
+      box.querySelectorAll('[data-worn-preview]').forEach(btn => {
+        btn.onclick = () => openWornPreview(btn.dataset.wornPreview);
+      });
       return;
     }
 
@@ -3843,8 +4083,11 @@
     const items = SHOP_ITEMS.effect || [];
     box.innerHTML = `<div class="shop-grid">${items.map(it => {
       const owned = curUser && curUser.inventory.includes(it.id);
-      return `<div class="shop-item-card" data-item-uid="${it.uid}"><div class="shop-item-icon">${getEquipItemSvg(it.id) || it.icon}</div><div class="shop-item-name">${it.name}</div><div class="shop-item-desc">${it.desc}</div><div class="shop-item-price">${it.price.toLocaleString()} P</div>${owned ? '<button type="button" class="shop-buy-btn owned" disabled>보유 중</button>' : `<button type="button" class="shop-buy-btn" data-buy-effect="${it.id}">구매</button>`}</div>`;
+      return `<div class="shop-item-card" data-item-uid="${it.uid}"><div class="shop-item-icon">${getEquipItemSvg(it.id) || it.icon}</div><div class="shop-item-name">${it.name}</div><div class="shop-item-desc">${it.desc}</div><div class="shop-item-price">${it.price.toLocaleString()} P</div>${owned ? '<button type="button" class="shop-buy-btn owned" disabled>보유 중</button>' : `<button type="button" class="shop-buy-btn" data-buy-effect="${it.id}">구매</button>`}<button type="button" class="shop-preview-btn shop-preview-wide" data-worn-preview="${it.id}">미리보기</button></div>`;
     }).join('')}</div>`;
+    box.querySelectorAll('[data-worn-preview]').forEach(btn => {
+      btn.onclick = () => openWornPreview(btn.dataset.wornPreview);
+    });
     box.querySelectorAll('[data-buy-effect]').forEach(btn => {
       btn.onclick = () => {
         const item = items.find(it => it.id === btn.dataset.buyEffect);
@@ -3920,9 +4163,11 @@
   const DEFAULT_FURNITURE = [
     { id: 'rug',   name: '러그', gx: 8.0, gy: 8.0,  w: 8.0, d: 8.0, h: 0.2, dir: 0, isFloor: true },
     { id: 'bed',   name: '침대', gx: 0.8, gy: 0.8,  w: 9.8, d: 6.2, h: 10,  dir: 0, isFloor: false },
-    { id: 'desk',  name: '책상', gx: 0.8, gy: 9.0,  w: 4.8, d: 7.4, h: 13.7, dir: 3, isFloor: false },
-    { id: 'chair', name: '의자', gx: 6.0, gy: 11.4, w: 2.6, d: 2.6, h: 9,   dir: 3, isFloor: false },
-    { id: 'plant', name: '화분', gx: 18.6, gy: 18.6, w: 2.6, d: 2.6, h: 8,  dir: 0, isFloor: false }
+    { id: 'desk',  name: '책상', gx: 0.2, gy: 9.0,  w: 4.8, d: 7.4, h: 13.7, dir: 3, isFloor: false }, /* 가장 왼쪽 벽에 붙임 */
+    { id: 'chair', name: '의자', gx: 5.3, gy: 11.4, w: 2.6, d: 2.6, h: 9,   dir: 1, isFloor: false }, /* 책상을 바라봄 */
+    { id: 'plant', name: '화분', gx: 18.6, gy: 18.6, w: 2.6, d: 2.6, h: 8,  dir: 0, isFloor: false },
+    { id: 'lamp',  name: '조명', gx: 18.8, gy: 8.0,  w: 2.2, d: 2.2, h: 13, dir: 0, isFloor: false },
+    { id: 'shelf', name: '책장', gx: 10.9, gy: 0.3,  w: 6.4, d: 2.2, h: 14, dir: 0, isFloor: false }
   ];
 
   function loadFurnitureState() {
@@ -3930,7 +4175,7 @@
       const saved = localStorage.getItem(ROOM_STORAGE_KEY);
       if (saved) {
         const parsed = JSON.parse(saved);
-        if (Array.isArray(parsed) && parsed.length === DEFAULT_FURNITURE.length) {
+        if (Array.isArray(parsed) && parsed.length >= 5) { /* test 6.3: new pieces fill in with defaults */
           return DEFAULT_FURNITURE.map(def => {
             const match = parsed.find(p => p.id === def.id);
             if (!match) return { ...def };
@@ -3998,6 +4243,7 @@
     const hiRes = getActiveRoomEquipped().special === 'special_hires';
     ROOM_RENDER_SCALE = hiRes ? 3 : 1;
     if (canvas.width !== 128 * ROOM_RENDER_SCALE) { canvas.width = 128 * ROOM_RENDER_SCALE; canvas.height = 128 * ROOM_RENDER_SCALE; }
+    canvas.style.imageRendering = hiRes ? 'auto' : 'pixelated'; /* test 6.3: whole room incl. expansions at high density */
     const ctx = canvas.getContext('2d'); ctx.imageSmoothingEnabled = false;
     ctx.setTransform(ROOM_RENDER_SCALE, 0, 0, ROOM_RENDER_SCALE, 0, 0);
     const theme = getActiveRoomTheme();
@@ -4047,7 +4293,7 @@
     poly([isoProject(0, -1, ROOM_H), isoProject(ROOM_U, -1, ROOM_H), isoProject(ROOM_U, 0, ROOM_H), isoProject(0, 0, ROOM_H)], theme.rimRight, '#1e292b');
 
     const specialSceneIdEarly = roomEq.special && SPECIAL_ROOM_SCENES[roomEq.special] ? roomEq.special : null;
-    const isGardenCell = (cx, cy) => ROOM_EXTRA >= 1 && cx === 1 && cy === 0 && !specialSceneIdEarly;
+    const isGardenCell = (cx, cy) => ROOM_EXTRA >= 1 && cx === 1 && cy === 0; /* test 6.3: garden attaches to special rooms too */
     roomCells.forEach(([cx, cy]) => {
       const u0 = cx * ROOM_CELL, v0 = cy * ROOM_CELL;
       if (isGardenCell(cx, cy)) {
@@ -4203,15 +4449,31 @@
       ctx.beginPath(); ctx.arc(sunP[0], sunP[1], ambT.id === 'evening' ? 3.4 : 2.6, 0, Math.PI * 2); ctx.fill();
     }
     if (ambW === 'cloudy' || ambW === 'rain' || ambW === 'snow') {
+      /* test 6.3: clouds stay INSIDE the glass, clipped to the pane and
+         drawn along the window plane so they never cross the frame */
       const cloudC = ambW === 'snow' ? 'rgba(255,255,255,0.92)' : 'rgba(240,244,246,0.9)';
-      [[winV0 + 2.4, 28.6, 4.6], [winV0 + 6.2, 26.8, 5.4], [winV0 + 4.2, 30.2, 3.8]].forEach(([cv, cz, cw]) => {
-        const cp = isoProject(0, cv, cz);
-        ctx.fillStyle = cloudC;
-        ctx.beginPath(); ctx.ellipse(cp[0], cp[1], cw, cw * 0.34, 0, 0, Math.PI * 2); ctx.fill();
+      const pane = [isoProject(0, winV0 + 0.25, 12.25), isoProject(0, winV1 - 0.25, 12.25), isoProject(0, winV1 - 0.25, 30.75), isoProject(0, winV0 + 0.25, 30.75)];
+      ctx.save();
+      ctx.beginPath();
+      pane.forEach(([x, y], i) => { if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y); });
+      ctx.closePath(); ctx.clip();
+      [[winV0 + 2.6, 28.4, 2.5], [winV0 + 6.4, 26.6, 2.9], [winV0 + 4.4, 29.9, 2.1], [winV0 + 7.6, 29.6, 1.8]].forEach(([cv, cz, cw]) => {
+        /* puffy cloud as iso-plane blobs */
+        [[0, 0, 1], [-0.55, -0.5, 0.7], [0.55, -0.45, 0.75], [0, 0.55, 0.8]].forEach(([dv, dz2, sc]) => {
+          const cp = isoProject(0, cv + dv * cw * 0.55, cz + dz2);
+          ctx.fillStyle = cloudC;
+          ctx.beginPath(); ctx.ellipse(cp[0], cp[1], cw * sc, cw * sc * 0.42, -0.42, 0, Math.PI * 2); ctx.fill();
+        });
       });
+      ctx.restore();
     }
+    /* frame bars + outer frame redrawn last: always crisp over the sky */
     poly([isoProject(0, winMid - 0.4, 12), isoProject(0, winMid + 0.4, 12), isoProject(0, winMid + 0.4, 31), isoProject(0, winMid - 0.4, 31)], '#3a4f4e', null);
     poly([isoProject(0, winV0, 21), isoProject(0, winV1, 21), isoProject(0, winV1, 22), isoProject(0, winV0, 22)], '#3a4f4e', null);
+    poly([isoProject(0, winV0 - 1, 31), isoProject(0, winV1 + 1, 31), isoProject(0, winV1 + 1, 32), isoProject(0, winV0 - 1, 32)], '#3a4f4e', '#1e292b');
+    poly([isoProject(0, winV0 - 1, 11), isoProject(0, winV1 + 1, 11), isoProject(0, winV1 + 1, 12), isoProject(0, winV0 - 1, 12)], '#3a4f4e', '#1e292b');
+    poly([isoProject(0, winV0 - 1, 11), isoProject(0, winV0, 11), isoProject(0, winV0, 32), isoProject(0, winV0 - 1, 32)], '#3a4f4e', '#1e292b');
+    poly([isoProject(0, winV1, 11), isoProject(0, winV1 + 1, 11), isoProject(0, winV1 + 1, 32), isoProject(0, winV1, 32)], '#3a4f4e', '#1e292b');
     poly([isoProject(0, winV0, 12), isoProject(0, winV1, 12), isoProject(11, 18, 0), isoProject(4, 10, 0)], ambW === 'rain' || ambW === 'cloudy' ? 'rgba(190,205,215,0.10)' : ambT.light, null);
 
     const doorU0 = ROOM_U - 4.5, doorU1 = ROOM_U - 0.6;
@@ -4225,6 +4487,31 @@
       const off = 0;
       poly([isoProject(off + 6.2, 0, 16.5), isoProject(off + 13.8, 0, 16.5), isoProject(off + 13.8, 0, 27.5), isoProject(off + 6.2, 0, 27.5)], '#6b4423', '#1e292b');
       poly([isoProject(off + 6.55, 0, 16.95), isoProject(off + 13.45, 0, 16.95), isoProject(off + 13.45, 0, 27.05), isoProject(off + 6.55, 0, 27.05)], '#d9b48a', null);
+      if (muralId === 'mural_myphoto') {
+        /* test 6.3: owner's latest submitted photo hangs in the room frame */
+        const ownerId = getRoomOwner().id;
+        let myArt = null;
+        for (let di = DATES.length - 1; di >= 0 && !myArt; di--) {
+          myArt = (exhibitions[DATES[di]].artworks || []).find(a => a.authorId === ownerId && a.img) || null;
+        }
+        if (myArt) {
+          if (!window.__myPhotoCache || window.__myPhotoCache.src !== myArt.img) {
+            const im = new Image(); im.src = myArt.img;
+            window.__myPhotoCache = { src: myArt.img, img: im };
+          }
+          const im = window.__myPhotoCache.img;
+          if (im.complete && im.naturalWidth) {
+            const A = isoProject(off + 6.8, 0, 26.7), B = isoProject(off + 13.2, 0, 26.7), D = isoProject(off + 6.8, 0, 17.3);
+            ctx.save();
+            ctx.transform(B[0] - A[0], B[1] - A[1], D[0] - A[0], D[1] - A[1], A[0], A[1]);
+            ctx.drawImage(im, 0, 0, 1, 1);
+            ctx.restore();
+          }
+        } else {
+          const tp = isoProject(off + 10, 0, 22);
+          px(tp[0] - 6, tp[1], 12, 1, '#8a6a42');
+        }
+      } else {
       const art = MURAL_PIXELS[muralId] || MURAL_PIXELS.mural_starry;
       const u0 = off + 6.8, u1 = off + 13.2, z0 = 17.3, z1 = 26.7;
       const du = (u1 - u0) / 16, dz = (z1 - z0) / 12;
@@ -4234,6 +4521,7 @@
           poly([isoProject(ua, 0, za - dz), isoProject(ua + du, 0, za - dz), isoProject(ua + du, 0, za), isoProject(ua, 0, za)], art.palette[ch] || '#111827', null);
         });
       });
+      }
     }
 
     } /* end default window/door/mural */
@@ -4356,7 +4644,7 @@
         ctx.strokeStyle = rugStyle.c1; ctx.lineWidth = 1;
         ctx.beginPath(); ctx.ellipse(rc[0], rc[1], 15, 7.5, 0, 0, Math.PI * 2); ctx.stroke();
       } else if (rugStyle.design === 'flower') {
-        for (let i = 0; i < 8; i++) {
+        for (let i = 0; i < 5; i++) {
           const ang = i * Math.PI / 4;
           ctx.fillStyle = i % 2 ? rugStyle.c2 : '#f9a8d4';
           ctx.beginPath();
@@ -4400,14 +4688,14 @@
     const bedLocal = (it, dir, L, W) => ({
       box: (a, b, z, da, db, dz, cT, cL, cR, o) => {
         if (dir === 0) box(it.gx + a, it.gy + b, z, da, db, dz, cT, cL, cR, o);
-        else if (dir === 2) box(it.gx + L - a - da, it.gy + b, z, da, db, dz, cT, cL, cR, o);
-        else if (dir === 1) box(it.gx + b, it.gy + a, z, db, da, dz, cT, cL, cR, o);
+        else if (dir === 2) box(it.gx + L - a - da, it.gy + W - b - db, z, da, db, dz, cT, cL, cR, o);
+        else if (dir === 1) box(it.gx + W - b - db, it.gy + a, z, db, da, dz, cT, cL, cR, o);
         else box(it.gx + b, it.gy + L - a - da, z, db, da, dz, cT, cL, cR, o);
       },
       pt: (a, b, z) => {
         if (dir === 0) return isoProject(it.gx + a, it.gy + b, z);
-        if (dir === 2) return isoProject(it.gx + L - a, it.gy + b, z);
-        if (dir === 1) return isoProject(it.gx + b, it.gy + a, z);
+        if (dir === 2) return isoProject(it.gx + L - a, it.gy + W - b, z);
+        if (dir === 1) return isoProject(it.gx + W - b, it.gy + a, z);
         return isoProject(it.gx + b, it.gy + L - a, z);
       }
     });
@@ -4489,57 +4777,75 @@
         } else if (it.id === 'bed') {
           const L = 9.8, W = 6.2, B = bedLocal(it, dir, L, W), dz = bedStyle.design;
           const FT = bedStyle.frameTop, FL = bedStyle.frameLeft, FR = bedStyle.frameRight;
-          if (dz === 'drawer') {
-            B.box(0.2, 0.2, 0, L - 0.4, W - 0.4, 4.4, FT, FL, FR);
-            [1.4, 5.4].forEach(a => {
-              B.box(a, W - 0.75, 0.8, 3.4, 0.55, 3.0, '#7a5a3d', '#5f4530', '#6b4e34');
-              const hp = B.pt(a + 1.7, W - 0.15, 2.4); px(hp[0] - 1, hp[1], 2, 1, '#facc15');
-            });
-            B.box(0, 0, 0, 0.8, W, 7.6, FT, FL, FR);
-          } else {
-            B.box(0.3, 0.3, 0, L - 0.6, W - 0.6, 3.4, FT, FL, FR);
+          const OL = 'rgba(30,41,43,0.5)'; /* soft outline: no thick black drift */
+          /* test 6.3: bed rebuilt from scratch in true depth order —
+             headboard first (behind), then frame, mattress, pillow,
+             blanket, footboard last. One shared footprint for all designs:
+             head a0..0.6, mattress a0.6..L-0.6 b0.3..W-0.3 flush inside. */
+          /* 1. headboard */
+          if (dz === 'slat') {
+            B.box(0, 0, 0, 0.6, 0.6, 10.4, FT, FL, FR, OL); B.box(0, W - 0.6, 0, 0.6, 0.6, 10.4, FT, FL, FR, OL);
+            B.box(0, 0, 9.5, 0.6, W, 0.9, FT, FL, FR, OL);
+            B.box(0, 0, 5.2, 0.6, W, 0.7, FT, FL, FR, OL);
+            [1.5, 2.65, 3.8].forEach(b => B.box(0.08, b, 5.9, 0.44, 0.44, 3.6, FT, FL, FR, OL));
+          } else if (dz === 'drawer') {
+            B.box(0, 0, 0, 0.6, W, 7.2, FT, FL, FR, OL);
+            B.box(0, 0, 7.2, 0.6, W, 0.6, bedStyle.blanketTop, FL, FR, OL);
+          } else if (dz === 'cloud') {
+            B.box(0, 0, 0, 0.6, W, 6.0, FT, FL, FR, OL);
+            [[0, 8.2], [1.55, 10.2], [3.1, 10.2], [4.65, 8.2]].forEach(([b, h]) => B.box(0, b, 6.0, 0.6, 1.55, h - 6.0, FT, FL, FR, OL));
+          } else if (dz === 'canopy') {
+            B.box(0, 0, 0, 0.6, W, 7.6, FT, FL, FR, OL);
+            B.box(0, 0, 0, 0.6, 0.6, 15.4, FT, FL, FR, OL); B.box(0, W - 0.6, 0, 0.6, 0.6, 15.4, FT, FL, FR, OL);
+          } else if (dz === 'log') {
+            B.box(0, 0, 0, 0.6, 0.9, 10.6, FT, FL, FR, OL); B.box(0, W - 0.9, 0, 0.6, 0.9, 10.6, FT, FL, FR, OL);
+            [4.2, 6.2, 8.2, 9.6].forEach((z, i) => B.box(0, 0, z, 0.6, W, 1.4, i % 2 ? '#744a29' : FT, FL, FR, OL));
+          } else if (dz === 'arch') {
+            B.box(0, 0, 0, 0.6, W, 8.4, FT, FL, FR, OL);
+            B.box(0, 0.7, 8.4, 0.6, W - 1.4, 1.9, FT, FL, FR, OL);
+            B.box(0, 1.5, 10.3, 0.6, W - 3.0, 1.6, FT, FL, FR, OL);
           }
-          B.box(0.5, 0.4, 3.6, L - 1.0, W - 0.8, 2.2, '#eceee4', '#c9cec0', '#dbe0d2');
-          B.box(3.6, 0.25, 4.4, L - 3.85, W - 0.5, 2.4, bedStyle.blanketTop, bedStyle.blanketLeft, bedStyle.blanketRight);
-          B.box(3.6, 0.25, 6.8, 0.8, W - 0.5, 0.45, bedStyle.blanketRight, bedStyle.blanketLeft, bedStyle.blanketTop);
-          if (dz === 'log') [5.2, 7.0, 8.8].forEach(a => B.box(a, 0.25, 6.85, 0.5, W - 0.5, 0.3, '#14532d', '#14532d', '#166534'));
-          if (dz === 'drawer') [5.4, 7.4].forEach(a => B.box(a, 0.25, 6.85, 0.4, W - 0.5, 0.3, '#dbeafe', '#93c5fd', '#bfdbfe'));
-          if (dz === 'cloud') [[5.2, 1.6], [6.8, 4.4], [8.4, 2.2]].forEach(([a, b]) => { const dp = B.pt(a, b, 7.0); px(dp[0], dp[1], 2, 1, '#fdf2f8'); });
+          /* 2. frame */
+          B.box(0, 0, 0, L, W, 3.0, FT, FL, FR, OL);
+          if (dz === 'drawer') {
+            [1.4, 5.4].forEach(a => {
+              B.box(a, W - 0.45, 0.65, 3.4, 0.45, 1.9, '#7a5a3d', '#5f4530', '#6b4e34', OL);
+              const hp = B.pt(a + 1.7, W, 1.6); px(hp[0] - 1, hp[1], 2, 1, '#facc15');
+            });
+          }
+          /* 3. mattress, flush inside the frame */
+          B.box(0.6, 0.3, 3.0, L - 1.2, W - 0.6, 2.2, '#f2f3ea', '#ccd2bf', '#e0e4d4', OL); /* top z=5.2 */
+          /* 4. pillow against the headboard */
           const twoPillows = (dz === 'cloud' || dz === 'arch' || dz === 'canopy');
           if (twoPillows) {
-            B.box(1.0, 0.7, 5.8, 2.4, 2.2, 1.6, '#fbfcf7', '#cfd6c7', '#e5eade');
-            B.box(1.0, 3.3, 5.8, 2.4, 2.2, 1.6, '#fbfcf7', '#cfd6c7', '#e5eade');
+            B.box(0.85, 0.55, 5.2, 1.9, 2.3, 1.3, '#fbfcf7', '#cfd6c7', '#e5eade', OL);
+            B.box(0.85, W - 2.85, 5.2, 1.9, 2.3, 1.3, '#fbfcf7', '#cfd6c7', '#e5eade', OL);
           } else {
-            B.box(1.0, 1.1, 5.8, 2.4, W - 2.2, 1.6, '#fbfcf7', '#cfd6c7', '#e5eade');
+            B.box(0.85, 0.8, 5.2, 1.9, W - 1.6, 1.3, '#fbfcf7', '#cfd6c7', '#e5eade', OL);
           }
+          /* 5. blanket on the mattress */
+          B.box(3.2, 0.3, 5.2, L - 3.8, W - 0.6, 0.85, bedStyle.blanketTop, bedStyle.blanketLeft, bedStyle.blanketRight, OL); /* top z=6.05 */
+          B.box(3.2, 0.3, 6.05, 0.75, W - 0.6, 0.38, bedStyle.blanketRight, bedStyle.blanketLeft, bedStyle.blanketTop, OL);
+          if (dz === 'log') [5.0, 6.8, 8.2].forEach(a => B.box(a, 0.3, 6.05, 0.5, W - 0.6, 0.22, '#14532d', '#14532d', '#166534', null));
+          if (dz === 'drawer') [5.2, 7.2].forEach(a => B.box(a, 0.3, 6.05, 0.4, W - 0.6, 0.22, '#dbeafe', '#93c5fd', '#bfdbfe', null));
+          if (dz === 'cloud') [[5.2, 1.8], [6.8, 4.2], [8.2, 2.4]].forEach(([a, b]) => { const dp = B.pt(a, b, 6.15); px(dp[0], dp[1], 2, 1, '#fdf2f8'); });
+          if (dz === 'arch') [1.6, 3.1, 4.6].forEach(b => [5.8, 7.5].forEach(z => { const tp = B.pt(0.6, b, z); px(tp[0], tp[1], 1, 1, '#ddd6fe'); }));
+          /* 6. footboard / canopy front, in front */
           if (dz === 'slat') {
-            B.box(0, 0, 0, 0.7, 0.7, 11, FT, FL, FR); B.box(0, W - 0.7, 0, 0.7, 0.7, 11, FT, FL, FR);
-            B.box(0, 0, 9.9, 0.6, W, 1.0, FT, FL, FR);
-            [1.3, 2.5, 3.7, 4.9].forEach(b => B.box(0.08, b, 5.4, 0.45, 0.45, 4.5, FT, FL, FR));
-            B.box(L - 0.7, 0, 0, 0.7, 0.7, 7.4, FT, FL, FR); B.box(L - 0.7, W - 0.7, 0, 0.7, 0.7, 7.4, FT, FL, FR);
-            B.box(L - 0.65, 0, 6.4, 0.55, W, 0.9, FT, FL, FR);
+            B.box(L - 0.6, 0, 0, 0.6, 0.6, 6.8, FT, FL, FR, OL); B.box(L - 0.6, W - 0.6, 0, 0.6, 0.6, 6.8, FT, FL, FR, OL);
+            B.box(L - 0.6, 0, 6.0, 0.6, W, 0.8, FT, FL, FR, OL);
           } else if (dz === 'cloud') {
-            B.box(0, 0, 0, 1.0, W, 6.4, FT, FL, FR);
-            [[0.2, 8.2], [1.7, 10.8], [3.2, 10.8], [4.7, 8.2]].forEach(([b, h]) => B.box(0, b, 0, 1.0, 1.3, h, FT, FL, FR));
-            [0.4, 2.0, 3.6, 5.0].forEach(b => B.box(L - 0.8, b, 4.4, 0.7, 1.1, 2.6, FT, FL, FR));
+            B.box(L - 0.6, 0, 3.0, 0.6, W, 2.0, FT, FL, FR, OL);
           } else if (dz === 'canopy') {
-            B.box(0, 0, 0, 0.7, W, 8.2, FT, FL, FR);
-            [[0, 0], [0, W - 0.6], [L - 0.6, 0], [L - 0.6, W - 0.6]].forEach(([a, b]) => B.box(a, b, 0, 0.6, 0.6, 16, FT, FL, FR));
-            B.box(0, 0, 15.3, L, 0.55, 0.7, FT, FL, FR); B.box(0, W - 0.55, 15.3, L, 0.55, 0.7, FT, FL, FR);
-            B.box(0, 0, 15.3, 0.55, W, 0.7, FT, FL, FR); B.box(L - 0.55, 0, 15.3, 0.55, W, 0.7, FT, FL, FR);
-            B.box(0.65, 0.3, 6.4, 0.22, W - 0.6, 8.9, 'rgba(255,255,255,0.5)', 'rgba(255,255,255,0.35)', 'rgba(255,255,255,0.42)', 'rgba(180,160,120,0.4)');
-            B.box(0.6, W - 0.85, 6.4, L - 1.2, 0.22, 8.9, 'rgba(255,255,255,0.28)', 'rgba(255,255,255,0.2)', 'rgba(255,255,255,0.24)', 'rgba(180,160,120,0.3)');
+            B.box(L - 0.6, 0, 0, 0.6, 0.6, 15.4, FT, FL, FR, OL); B.box(L - 0.6, W - 0.6, 0, 0.6, 0.6, 15.4, FT, FL, FR, OL);
+            B.box(0, 0, 14.8, L, 0.6, 0.6, FT, FL, FR, OL); B.box(0, W - 0.6, 14.8, L, 0.6, 0.6, FT, FL, FR, OL);
+            B.box(0, 0, 14.8, 0.6, W, 0.6, FT, FL, FR, OL); B.box(L - 0.6, 0, 14.8, 0.6, W, 0.6, FT, FL, FR, OL);
+            B.box(0.6, W - 0.5, 6.05, L - 1.2, 0.2, 8.75, 'rgba(255,255,255,0.26)', 'rgba(255,255,255,0.18)', 'rgba(255,255,255,0.22)', 'rgba(180,160,120,0.3)');
           } else if (dz === 'log') {
-            [4.6, 6.6, 8.6].forEach((z, i) => B.box(0, 0, z, 0.95, W, 1.7, i % 2 ? '#744a29' : FT, FL, FR));
-            B.box(0, 0, 0, 1.0, 1.0, 11.4, FT, FL, FR); B.box(0, W - 1.0, 0, 1.0, 1.0, 11.4, FT, FL, FR);
-            B.box(L - 1.0, 0, 0, 1.0, 1.0, 7.6, FT, FL, FR); B.box(L - 1.0, W - 1.0, 0, 1.0, 1.0, 7.6, FT, FL, FR);
-            B.box(L - 0.95, 0, 5.6, 0.9, W, 1.6, FT, FL, FR);
+            B.box(L - 0.6, 0, 0, 0.6, 0.9, 7.0, FT, FL, FR, OL); B.box(L - 0.6, W - 0.9, 0, 0.6, 0.9, 7.0, FT, FL, FR, OL);
+            B.box(L - 0.6, 0, 5.3, 0.6, W, 1.4, FT, FL, FR, OL);
           } else if (dz === 'arch') {
-            B.box(0, 0, 0, 0.9, W, 9.0, FT, FL, FR);
-            B.box(0, 0.7, 9.0, 0.9, W - 1.4, 2.2, FT, FL, FR);
-            B.box(0, 1.5, 11.2, 0.9, W - 3.0, 1.9, FT, FL, FR);
-            [1.6, 3.1, 4.6].forEach(b => [6.2, 8.4].forEach(z => { const tp = B.pt(0.95, b, z); px(tp[0], tp[1], 1, 1, '#ddd6fe'); }));
-            B.box(L - 0.7, 0, 0, 0.7, W, 6.0, FT, FL, FR);
+            B.box(L - 0.6, 0, 0, 0.6, W, 5.4, FT, FL, FR, OL);
           }
         } else if (it.id === 'desk') {
           const L = 7.4, W = 4.8, D = deskLocal(it, dir, L, W), dz = deskStyle.design;
@@ -4621,6 +4927,30 @@
             D.box(6.25, 0.85, 8.8, 0.55, 0.55, 2.9, '#e6cb99', '#8f6a3c', '#b48b53');
             const bulb = D.pt(6.5, 1.1, 11.9); px(bulb[0] - 2, bulb[1] - 1, 4, 3, '#fff3b0');
           }
+        } else if (it.id === 'lamp') {
+          /* floor lamp: round base, pole, warm glowing shade */
+          box(u + 0.3, v + 0.3, 0, w - 0.6, d - 0.6, 0.7, '#57534e', '#292524', '#44403c');
+          box(u + w / 2 - 0.22, v + d / 2 - 0.22, 0.7, 0.44, 0.44, 9.5, '#78716c', '#44403c', '#57534e');
+          const lp = isoProject(u + w / 2, v + d / 2, 12.6);
+          ctx.fillStyle = 'rgba(255,214,120,0.35)';
+          ctx.beginPath(); ctx.ellipse(lp[0], lp[1], 13, 8, 0, 0, Math.PI * 2); ctx.fill();
+          box(u + 0.1, v + 0.1, 10.2, w - 0.2, d - 0.2, 2.8, '#fde68a', '#f59e0b', '#fbbf24');
+          box(u + 0.45, v + 0.45, 13.0, w - 0.9, d - 0.9, 0.5, '#fff7ed', '#fde68a', '#fef3c7');
+        } else if (it.id === 'shelf') {
+          /* bookshelf: frame, 3 shelves of colourful books */
+          const S = deskLocal(it, dir, 6.4, 2.2);
+          S.box(0, 0, 0, 0.45, 2.2, 14, '#8a5a33', '#6b4423', '#7c4f2a');
+          S.box(5.95, 0, 0, 0.45, 2.2, 14, '#8a5a33', '#6b4423', '#7c4f2a');
+          S.box(0, 0, 13.5, 6.4, 2.2, 0.5, '#a06a3c', '#6b4423', '#8a5a33');
+          S.box(0, 0, 0, 6.4, 0.4, 14, '#7c4f2a', '#5f3d20', '#6b4423');
+          const bookCols = ['#b91c1c', '#1d4ed8', '#15803d', '#f59e0b', '#7c3aed', '#ec4899', '#0ea5e9', '#65a30d'];
+          [0.6, 5.0, 9.4].forEach((z, si) => {
+            S.box(0.45, 0.35, z, 5.5, 1.85, 0.4, '#a06a3c', '#6b4423', '#8a5a33');
+            for (let i = 0; i < 7; i++) {
+              const bh = 2.9 + ((i * 7 + si * 3) % 3) * 0.45;
+              S.box(0.65 + i * 0.76, 0.75, z + 0.4, 0.58, 1.25, bh, bookCols[(i + si * 3) % bookCols.length], bookCols[(i + si * 3) % bookCols.length], bookCols[(i + si * 3) % bookCols.length]);
+            }
+          });
         } else if (it.id === 'chair') {
           /* Six chairs, each with an unmistakable silhouette:
              slatted wood / mint cushion / gaming bucket / round stool /
@@ -4707,27 +5037,48 @@
       const ownerId = getRoomOwner().id;
       const visits = (roomVisits[ownerId] || []).filter(v => v.from !== ownerId);
       const elapsed = Date.now() - roomVisitFxStart;
-      if (visits.length && roomVisitFxStart && elapsed < 7000 && !specialSceneId) {
-        const alpha = Math.max(0, 1 - elapsed / 7000);
-        const recent = visits.slice(-3);
+      if (visits.length && roomVisitFxStart && elapsed < 4800 && !specialSceneId) {
+        const alpha = Math.max(0, 1 - Math.max(0, elapsed - 3000) / 1600); /* test 6.3: full 3s, then fade */
+        const recent = visits.slice(-1); /* one clear trail */
         recent.forEach((v, vi) => {
           const baseU = 5 + vi * 4.5, baseV = 15 - vi * 2;
-          for (let i = 0; i < 6; i++) {
-            const fu = baseU + i * 1.7, fv = baseV - i * 1.15 + (i % 2 ? 0.85 : -0.85);
+          for (let i = 0; i < 5; i++) {
+            const fu = baseU + i * 3.1, fv = baseV - i * 2.2 + (i % 2 ? 1.0 : -1.0);
             const fp = isoProject(fu, fv, 0.15);
-            ctx.save(); ctx.globalAlpha = alpha * (0.55 + i * 0.09);
-            ctx.fillStyle = '#5b4632';
-            ctx.beginPath(); ctx.ellipse(fp[0], fp[1], 2.6, 1.4, i % 2 ? 0.5 : -0.5, 0, Math.PI * 2); ctx.fill();
-            ctx.beginPath(); ctx.ellipse(fp[0] + (i % 2 ? 1.8 : -1.8), fp[1] - 1.5, 0.8, 0.55, 0, 0, Math.PI * 2); ctx.fill();
+            const pop = Math.min(1, Math.max(0, (elapsed - i * 260) / 220)); /* steps stamp in one by one */
+            if (pop <= 0) continue;
+            /* test 6.3: crisp screen-space paw (four toes + main pad),
+               glowing cream like the reference, alternating tilt */
+            ctx.save(); ctx.globalAlpha = alpha * pop;
+            const ps = 1.05 + (1 - pop) * 0.5;
+            ctx.translate(fp[0], fp[1]); ctx.rotate(i % 2 ? 0.38 : -0.38); ctx.scale(ps, ps);
+            ctx.shadowColor = 'rgba(255,214,140,0.9)'; ctx.shadowBlur = 1.6;
+            ctx.fillStyle = '#ffedb8'; ctx.strokeStyle = 'rgba(190,130,50,0.85)'; ctx.lineWidth = 0.55;
+            /* toes */
+            [[-3.1, -2.2, 1.05, 1.4], [-1.05, -3.2, 1.1, 1.5], [1.05, -3.2, 1.1, 1.5], [3.1, -2.2, 1.05, 1.4]].forEach(([tx, ty, rx, ry]) => {
+              ctx.beginPath(); ctx.ellipse(tx, ty, rx, ry, tx * 0.08, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+            });
+            /* main pad: wide rounded triangle */
+            ctx.beginPath();
+            ctx.moveTo(0, 3.4);
+            ctx.bezierCurveTo(-3.4, 2.6, -3.9, -0.6, -2.2, -1.5);
+            ctx.bezierCurveTo(-1.1, -2.1, 1.1, -2.1, 2.2, -1.5);
+            ctx.bezierCurveTo(3.9, -0.6, 3.4, 2.6, 0, 3.4);
+            ctx.fill(); ctx.stroke();
+            ctx.shadowBlur = 0;
             ctx.restore();
+            if (i === 2) { /* sparkle beside the trail */
+              const sp = isoProject(fu - 1.6, fv + 1.8, 1.2);
+              ctx.save(); ctx.globalAlpha = alpha * (0.55 + 0.45 * Math.sin(timeMs / 300));
+              ctx.fillStyle = '#fff7d6'; ctx.shadowColor = 'rgba(255,220,150,1)'; ctx.shadowBlur = 6;
+              ctx.beginPath();
+              ctx.moveTo(sp[0], sp[1] - 4.4); ctx.quadraticCurveTo(sp[0] + 0.8, sp[1] - 0.8, sp[0] + 4.4, sp[1]);
+              ctx.quadraticCurveTo(sp[0] + 0.8, sp[1] + 0.8, sp[0], sp[1] + 4.4);
+              ctx.quadraticCurveTo(sp[0] - 0.8, sp[1] + 0.8, sp[0] - 4.4, sp[1]);
+              ctx.quadraticCurveTo(sp[0] - 0.8, sp[1] - 0.8, sp[0], sp[1] - 4.4);
+              ctx.fill(); ctx.restore();
+            }
           }
-          const hp = isoProject(baseU + 8.5, baseV - 5.5, 5.5 + Math.sin(timeMs / 420 + vi) * 0.8);
-          ctx.save(); ctx.globalAlpha = alpha * 0.95; ctx.fillStyle = '#f472b6';
-          ctx.beginPath();
-          ctx.moveTo(hp[0], hp[1] + 3.2);
-          ctx.bezierCurveTo(hp[0] - 4.6, hp[1] - 0.6, hp[0] - 2.2, hp[1] - 4.2, hp[0], hp[1] - 1.6);
-          ctx.bezierCurveTo(hp[0] + 2.2, hp[1] - 4.2, hp[0] + 4.6, hp[1] - 0.6, hp[0], hp[1] + 3.2);
-          ctx.fill(); ctx.restore();
         });
       }
     }
@@ -4759,16 +5110,24 @@
             px(dx, dy, 0.9, 1.3, 'rgba(220,238,248,0.85)');
           }
         } else if (amb.weather.id === 'petals' || amb.weather.id === 'leaves') {
-          /* cherry petals / autumn leaves drift ONLY outside the window */
+          /* test 6.3: only 2-5 petals/leaves at a time, drifting slowly
+             and randomly outside the window (no swarm) */
           const isPetal = amb.weather.id === 'petals';
           const cols = isPetal ? ['#fbcfe8', '#f9a8d4', '#f472b6', '#fce7f3'] : ['#d97706', '#b45309', '#dc2626', '#f59e0b', '#ea8c1c'];
-          for (let i = 0; i < 24; i++) {
-            const fall = isPetal ? 0.012 : 0.016;
-            const sy = minY + ((i * 47.3 + timeMs * fall * (0.7 + (i % 5) * 0.14)) % (maxY - minY));
-            const sx = minX + ((i * 37.7 + Math.sin(timeMs / (isPetal ? 650 : 520) + i * 1.9) * 2.6 + timeMs * 0.0022) % (maxX - minX));
-            const flip = Math.abs(Math.sin(timeMs / (isPetal ? 480 : 380) + i * 2.3)) * 0.75 + 0.25;
-            ctx.save(); ctx.translate(sx, sy); ctx.rotate(Math.sin(timeMs / 700 + i) * 0.9);
-            ctx.fillStyle = cols[i % cols.length]; ctx.globalAlpha = 0.95;
+          const cycle = Math.floor(timeMs / 11000);
+          const seedRand = n => { const x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
+          const count = 2 + Math.floor(seedRand(cycle * 3 + (isPetal ? 1 : 2)) * 4); /* 2..5 */
+          for (let i = 0; i < count; i++) {
+            const r1 = seedRand(cycle * 17 + i * 5 + 1), r2 = seedRand(cycle * 23 + i * 7 + 2), r3 = seedRand(cycle * 29 + i * 11 + 3);
+            const speed = (isPetal ? 0.0038 : 0.0046) * (0.75 + r3 * 0.6); /* slow fall */
+            const prog = ((timeMs * speed / Math.max(1, (maxY - minY))) + r2) % 1;
+            const sy = minY - 3 + prog * (maxY - minY + 6);
+            const sway = Math.sin(timeMs / (1500 + r1 * 900) + i * 2.4 + r2 * 6.28) * (2.2 + r3 * 2.2);
+            const sx = minX + (0.12 + r1 * 0.76) * (maxX - minX) + sway;
+            const flip = Math.abs(Math.sin(timeMs / 900 + i * 2.3 + r1 * 5)) * 0.7 + 0.3;
+            const fade = Math.min(1, Math.min(prog, 1 - prog) * 7);
+            ctx.save(); ctx.translate(sx, sy); ctx.rotate(Math.sin(timeMs / 1400 + i * 1.7) * 0.8);
+            ctx.fillStyle = cols[i % cols.length]; ctx.globalAlpha = 0.95 * fade;
             ctx.beginPath();
             if (isPetal) {
               ctx.moveTo(0, 1.9);
@@ -4781,7 +5140,7 @@
               ctx.bezierCurveTo(-1.7 * flip, 1.2, -1.9 * flip, -1.2, 0, -2.6);
             }
             ctx.fill();
-            ctx.globalAlpha = 0.6; ctx.strokeStyle = isPetal ? '#ec4899' : '#7c2d12'; ctx.lineWidth = 0.35;
+            ctx.globalAlpha = 0.6 * fade; ctx.strokeStyle = isPetal ? '#ec4899' : '#7c2d12'; ctx.lineWidth = 0.35;
             ctx.beginPath(); ctx.moveTo(0, isPetal ? 1.7 : -2.4); ctx.lineTo(0, isPetal ? -0.8 : 3.0); ctx.stroke();
             ctx.restore(); ctx.globalAlpha = 1;
           }
@@ -4842,7 +5201,13 @@
     const loop = (ts) => { if (!myRoomOverlay.classList.contains('open')) { roomAnimId = null; return; } drawPixelRoomFrame(ts, pixelRoomCanvas, false); roomAnimId = requestAnimationFrame(loop); };
     roomAnimId = requestAnimationFrame(loop);
   }
+  function pruneGuestbooks() {
+    Object.keys(roomGuestbooks || {}).forEach(k => {
+      roomGuestbooks[k] = (roomGuestbooks[k] || []).filter(e => e.date === TODAY_DATE);
+    });
+  }
   function renderGuestbook() {
+    pruneGuestbooks();
     const owner = getRoomOwner();
     const visiting = isVisitingRoom();
     document.getElementById('guestbookTitle').textContent = visiting ? `${owner.name}님 방 방명록` : '내 방 방명록';
@@ -4928,7 +5293,10 @@
     applyActiveRoomTheme();
     if (backToMy) openMyModal();
   }
-  document.getElementById('openMyRoomBtn').onclick = () => openRoomFor(currentUserId, 'my');
+  document.getElementById('openMyRoomBtn').onclick = () => {
+    try { localStorage.setItem('daily_exhibition_guestbook_seen', String((roomGuestbooks[currentUserId] || []).filter(en => en.from !== currentUserId).length)); } catch (err) {}
+    openRoomFor(currentUserId, 'my'); updateMyBadge();
+  };
   document.getElementById('closeMyRoomBtn').onclick = closeRoomAndReturnMy;
   myRoomOverlay.addEventListener('click', e => { if (e.target === myRoomOverlay) closeRoomAndReturnMy(); });
 
@@ -4966,7 +5334,7 @@
     try {
       const data = {};
       BACKUP_KEYS().forEach(k => { data[k] = localStorage.getItem(k); });
-      const payload = { app: '우리들의 하루 전시회', version: 'test 4.17', exportedAt: new Date().toISOString(), data };
+      const payload = { app: '우리들의 하루 전시회', version: 'test 6.3', exportedAt: new Date().toISOString(), data };
       const blob = new Blob([JSON.stringify(payload)], { type: 'application/json' });
       const a = document.createElement('a');
       a.href = URL.createObjectURL(blob);
@@ -4999,20 +5367,19 @@
   function renderAdminTabContent() {
     const ex = getCurEx(), box = document.getElementById('adminTabContent');
     if (currentAdminTab === 'basic') {
-      box.innerHTML = `<label class="form-label" style="margin-top:0;">전시회 메인 제목</label><input type="text" id="titleEditInput" class="form-input" value="${escapeHtmlText(commonTitle)}" maxlength="18" /><label class="form-label">전시회 영문/부제</label><input type="text" id="subEditInput" class="form-input" value="${escapeHtmlText(commonSub)}" maxlength="32" /><label class="form-label">오늘의 주제</label><input type="text" id="themeEditInput" class="form-input" value="${escapeHtmlText((ex.theme || '').slice(0, 8))}" maxlength="8" placeholder="예: 오늘은 빨간 것" /><div class="form-label" style="margin-top:10px;">오늘의 픽 보이기</div><div class="grid-2" id="pickVisGrid"><button type="button" class="option-card${pickVisibility === 'chosen' ? ' selected' : ''}" id="pickVisChosen">선택받은 사람에게만</button><button type="button" class="option-card${pickVisibility === 'all' ? ' selected' : ''}" id="pickVisAll">모두에게 보이기</button></div><div class="form-label" style="margin-top:10px;">당일 전시관 작품 큐레이팅 (${DATES[currentDateIdx]})</div><div class="curate-list" id="curateList"></div>`;
+      box.innerHTML = `<label class="form-label" style="margin-top:0;">전시회 메인 제목</label><input type="text" id="titleEditInput" class="form-input" value="${escapeHtmlText(commonTitle)}" maxlength="18" /><label class="form-label">전시회 영문/부제</label><input type="text" id="subEditInput" class="form-input" value="${escapeHtmlText(commonSub)}" maxlength="32" /><div class="form-label" style="margin-top:10px;">오늘의 픽 보이기</div><div class="grid-2" id="pickVisGrid"><button type="button" class="option-card${pickVisibility === 'chosen' ? ' selected' : ''}" id="pickVisChosen">선택받은 사람에게만</button><button type="button" class="option-card${pickVisibility === 'all' ? ' selected' : ''}" id="pickVisAll">모두에게 보이기</button></div><div class="form-label" style="margin-top:10px;">당일 전시관 작품 큐레이팅 (${DATES[currentDateIdx]})</div><div class="curate-list" id="curateList"></div>`;
       const setPickVis = mode => { pickVisibility = mode; saveExhibitionState(); renderAdminTabContent(); updatePickButtons(); updateMasterpieceBadges(); showToast(mode === 'chosen' ? '오늘의 픽은 선택받은 사람에게만 보여요.' : '오늘의 픽이 모두에게 보여요.'); };
       document.getElementById('pickVisChosen').onclick = () => setPickVis('chosen');
       document.getElementById('pickVisAll').onclick = () => setPickVis('all');
       document.getElementById('titleEditInput').oninput = e => { commonTitle = e.target.value.trim() || '우리들의 하루 전시회'; document.getElementById('galleryTitleDisplay').textContent = commonTitle; saveExhibitionState(); };
       document.getElementById('subEditInput').oninput = e => { commonSub = e.target.value.trim() || 'PRIVATE DAILY ARCHIVE'; document.getElementById('gallerySubDisplay').textContent = commonSub; saveExhibitionState(); };
-      document.getElementById('themeEditInput').oninput = e => { ex.theme = e.target.value.trim().slice(0, 8); saveExhibitionState(); renderThemeBanner(); };
       const curateList = document.getElementById('curateList');
       if (ex.artworks.length === 0) curateList.innerHTML = '<div style="font-size:12px; color:#71717a; text-align:center; padding:12px;">전시된 작품이 없습니다.</div>';
       else {
         ex.artworks.forEach((art, idx) => {
           const author = MEMBERS.find(m => m.id === art.authorId);
           const item = document.createElement('div'); item.className = 'curate-item';
-          item.innerHTML = `<div class="curate-left"><img class="curate-thumb" src="${art.img}" alt="${art.title}" /><div style="min-width:0;"><div class="curate-title">${art.title}</div><div class="curate-meta">${author ? author.name : ''} · ${art.time}</div></div></div><button class="curate-remove-btn">전시 내리기</button>`;
+          item.innerHTML = `<div class="curate-left"><img class="curate-thumb" src="${art.img}" alt="" /><div style="min-width:0;"><div class="curate-title">${escapeHtmlText(art.title)}</div><div class="curate-meta">${escapeHtmlText(author ? author.name : '')} · ${escapeHtmlText(art.time)}</div></div></div><button class="curate-remove-btn">전시 내리기</button>`;
           item.querySelector('.curate-remove-btn').onclick = () => { ex.artworks.splice(idx, 1); if (currentSlideIdx >= getSlideItems().length) currentSlideIdx = Math.max(0, getSlideItems().length - 1); saveExhibitionState(); renderAdminTabContent(); renderSlides(); renderVisitors(); };
           curateList.appendChild(item);
         });
@@ -5029,7 +5396,7 @@
       const wg = document.getElementById('wallGrid'); WALL_THEMES.forEach(w => { const b = document.createElement('button'); b.className = 'option-card' + (ex.wall === w.id ? ' selected' : ''); b.textContent = w.name; b.onclick = () => { ex.wall = w.id; saveExhibitionState(); renderAdminTabContent(); triggerQuickPreview({ wall: w.id }); }; wg.appendChild(b); });
       const fg = document.getElementById('frameGrid'); FRAME_STYLES.forEach(f => { const b = document.createElement('button'); b.className = 'option-card' + (ex.frame === f.id ? ' selected' : ''); b.textContent = f.name; b.onclick = () => { ex.frame = f.id; saveExhibitionState(); renderAdminTabContent(); triggerQuickPreview({ frame: f.id }); }; fg.appendChild(b); });
     } else if (currentAdminTab === 'light') {
-      box.innerHTML = `<div class="helper-box">조명을 선택하면 0.5초 동안 설정 창이 숨겨져 6종의 핀조명 연출을 즉시 확인할 수 있습니다.</div><div class="grid-2" id="lightGrid"></div>`;
+      box.innerHTML = `<div class="helper-box">조명을 선택하면 0.5초 동안 설정 창이 숨겨져 핀조명 연출을 즉시 확인할 수 있습니다. 어떤 벽면 테마와 조합해도 어울리게 밝기가 자동 조절돼요.</div><div class="grid-2" id="lightGrid"></div>`;
       const lg = document.getElementById('lightGrid'); SPOTLIGHTS.forEach(s => { const b = document.createElement('button'); b.className = 'option-card' + (ex.spotlight === s.id ? ' selected' : ''); b.innerHTML = `<span>${s.name}</span><span class="opt-sub">${s.sub}</span>`; b.onclick = () => { ex.spotlight = s.id; saveExhibitionState(); renderAdminTabContent(); triggerQuickPreview({ spotlight: s.id }); }; lg.appendChild(b); });
     } else if (currentAdminTab === 'font') {
       box.innerHTML = `<div class="helper-box">글꼴을 선택하면 0.5초 동안 설정 창이 숨겨져 타이틀과 명패 서체를 바로 미리 볼 수 있습니다.</div><div class="grid-2" id="fontGrid"></div>`;
@@ -5045,9 +5412,9 @@
         trackList.appendChild(card);
       });
     } else if (currentAdminTab === 'char') {
-      box.innerHTML = `<button class="secondary-btn" id="rerollCharBtn" style="margin:0 0 12px; width:100%;">🎲 캐릭터 랜덤 재추첨</button><div class="form-label" style="margin-top:0;">전시회 참여 멤버 (${MEMBERS.length}인) · ${ANIMAL_POOL.length}종 랜덤</div><div class="char-list">${MEMBERS.map(m => {
+      box.innerHTML = `<button class="secondary-btn" id="rerollCharBtn" style="margin:0 0 8px; padding:9px; width:100%;">🎲 캐릭터 랜덤 재추첨</button><div class="form-label" style="margin-top:0;">전시회 참여 멤버 (${MEMBERS.length}인) · ${ANIMAL_POOL.length}종 랜덤</div><div class="char-list">${MEMBERS.map(m => {
         const ao = ANIMAL_POOL.find(a => a.id === m.animal) || ANIMAL_POOL[0];
-        return `<div class="char-item"><div class="char-item-left"><div style="width:40px; height:40px; display:flex; align-items:center; justify-content:center;">${getAnimalSvg(m)}</div><div style="font-size:13.5px; font-weight:700;">${m.name}</div>${m.isAdmin ? '<span class="admin-badge">관리자</span>' : ''}</div><span class="char-animal-label">${ao.label}</span></div>`;
+        return `<div class="char-item"><div class="char-item-left"><div style="width:30px; height:32px; display:flex; align-items:center; justify-content:center;">${getAnimalSvg(m)}</div><div style="font-size:13.5px; font-weight:700;">${m.name}</div>${m.isAdmin ? '<span class="admin-badge">관리자</span>' : ''}</div><span class="char-animal-label">${ao.label}</span></div>`;
       }).join('')}</div>`;
       document.getElementById('rerollCharBtn').onclick = () => { assignRandomAnimals(); renderAdminTabContent(); renderVisitors(); showToast('50종 캐릭터가 새로 랜덤 배정되었습니다.'); };
     }
@@ -5107,9 +5474,22 @@
     uploadRotation = 0;
     if (!src) { wrap.style.display = 'none'; img.removeAttribute('src'); return; }
     frame.className = `artwork-frame ${getCurEx().frame} upload-preview-frame`;
-    img.src = src;
-    applyUploadPreviewRotation();
     wrap.style.display = 'block';
+    const probe = new Image();
+    probe.onload = () => {
+      /* downscale the preview so the phone GPU stops repainting a huge image */
+      try {
+        const scale = Math.min(1, 760 / Math.max(probe.naturalWidth, probe.naturalHeight));
+        if (scale < 1) {
+          const cv = document.createElement('canvas');
+          cv.width = Math.round(probe.naturalWidth * scale); cv.height = Math.round(probe.naturalHeight * scale);
+          cv.getContext('2d').drawImage(probe, 0, 0, cv.width, cv.height);
+          img.src = cv.toDataURL('image/jpeg', 0.85);
+        } else img.src = src;
+      } catch (err) { img.src = src; }
+      applyUploadPreviewRotation();
+    };
+    probe.src = src;
   }
   document.getElementById('rotateUploadBtn').onclick = () => {
     if (!document.getElementById('uploadPreviewImg').src) { showToast('먼저 사진을 선택해주세요.'); return; }
@@ -5119,46 +5499,114 @@
   /* Simple photo analysis -> title/description suggestions.
      Reads average brightness, saturation, dominant colour family,
      contrast and top/bottom balance from a tiny downscale. */
-  let lastPhotoAnalysis = null, recommendSeed = 0;
+  let lastPhotoAnalysis = null, recommendSeed = 0, lastPhotoTag = null, lastPhotoMeta = {};
   function analyzePhoto(src, done) {
+    /* test 6.3: analyse what is actually in the photo — dominant colours
+       (hue histogram), where they sit (top/centre/bottom), light and
+       vividness — so recommendations match the picture, not a guess. */
     const probe = new Image();
     probe.onerror = () => done(null);
     probe.onload = () => {
       try {
-        const W = 48, H = 48, cv = document.createElement('canvas');
+        const W = 64, H = 64, cv = document.createElement('canvas');
         cv.width = W; cv.height = H;
         const cx = cv.getContext('2d');
         cx.drawImage(probe, 0, 0, W, H);
         const data = cx.getImageData(0, 0, W, H).data;
-        let r = 0, g = 0, b = 0, lum = 0, sat = 0, topLum = 0, botLum = 0, n = 0;
+        const FAMS = ['red', 'orange', 'yellow', 'green', 'teal', 'blue', 'purple', 'pink', 'brown'];
+        const famCount = {}; FAMS.forEach(f => famCount[f] = 0);
+        const zoneFam = [{}, {}, {}]; /* top, centre, bottom */
+        let lum = 0, sat = 0, n = 0, white = 0, black = 0, skin = 0, coloured = 0;
         const lums = [];
+        const famOf = (R, G, B) => {
+          const mx = Math.max(R, G, B), mn = Math.min(R, G, B), d = mx - mn;
+          if (d < 26) return null; /* grey/white/black: no hue */
+          let h;
+          if (mx === R) h = ((G - B) / d) % 6; else if (mx === G) h = (B - R) / d + 2; else h = (R - G) / d + 4;
+          h *= 60; if (h < 0) h += 360;
+          if (h < 14 || h >= 345) return (mx > 150 && d < 110) ? 'pink' : 'red';
+          if (h < 42) return (mx < 150 && d > 40) ? 'brown' : 'orange';
+          if (h < 72) return 'yellow';
+          if (h < 158) return 'green';
+          if (h < 196) return 'teal';
+          if (h < 258) return 'blue';
+          if (h < 300) return 'purple';
+          return 'pink';
+        };
         for (let i = 0; i < data.length; i += 4) {
           const R = data[i], G = data[i + 1], B = data[i + 2];
           const L = 0.299 * R + 0.587 * G + 0.114 * B;
-          r += R; g += G; b += B; lum += L; lums.push(L);
+          lum += L; lums.push(L);
           sat += (Math.max(R, G, B) - Math.min(R, G, B)) / 255;
+          if (L > 215) white++; if (L < 42) black++;
+          if (R > 95 && R < 245 && R > G + 14 && G > B + 8 && R - B > 30 && R - B < 130) skin++;
           const y = Math.floor((i / 4) / W);
-          if (y < H / 3) topLum += L; else if (y > H * 2 / 3) botLum += L;
+          const zone = y < H / 3 ? 0 : y > H * 2 / 3 ? 2 : 1;
+          const f = famOf(R, G, B);
+          if (f) { famCount[f]++; zoneFam[zone][f] = (zoneFam[zone][f] || 0) + 1; coloured++; }
           n++;
         }
-        r /= n; g /= n; b /= n; lum /= n; sat /= n;
+        lum /= n; sat /= n;
         const variance = lums.reduce((acc, L) => acc + (L - lum) * (L - lum), 0) / n;
-        const contrast = Math.sqrt(variance);
-        let family = 'neutral';
-        if (g > r + 14 && g > b + 10) family = 'green';
-        else if (b > r + 16 && b >= g) family = 'blue';
-        else if (r > b + 34 && r > g + 12) family = 'warm';
-        else if (r > 150 && g > 110 && b < 110) family = 'warm';
-        const mood = lum < 78 ? 'dark' : lum > 178 ? 'bright' : family;
+        const ranked = FAMS.map(f => [f, famCount[f] / Math.max(1, coloured)]).sort((a, b) => b[1] - a[1]);
+        const zoneTop = z => {
+          const e = Object.entries(zoneFam[z]).sort((a, b) => b[1] - a[1])[0];
+          return e && e[1] > (W * H / 3) * 0.16 ? e[0] : null;
+        };
         done({
-          mood, family, lum, sat, contrast,
-          skyBright: topLum > botLum * 1.18,
+          lum, sat, contrast: Math.sqrt(variance),
+          dominant: coloured / n > 0.14 ? ranked[0][0] : null,
+          dominantShare: ranked[0][1],
+          second: ranked[1] && ranked[1][1] > 0.18 ? ranked[1][0] : null,
+          topFam: zoneTop(0), centreFam: zoneTop(1), bottomFam: zoneTop(2),
+          whiteShare: white / n, blackShare: black / n, skinShare: skin / n,
           portrait: probe.naturalHeight > probe.naturalWidth * 1.15,
           wide: probe.naturalWidth > probe.naturalHeight * 1.3
         });
       } catch (err) { done(null); }
     };
     probe.src = src;
+  }
+  const FAM_WORDS = {
+    ko: { red: ['붉은빛', '빨강'], orange: ['주황빛', '주황'], yellow: ['노란빛', '노랑'], green: ['초록빛', '초록'], teal: ['청록빛', '청록'], blue: ['푸른빛', '파랑'], purple: ['보랏빛', '보라'], pink: ['분홍빛', '분홍'], brown: ['갈색빛', '갈색'] },
+    ja: { red: ['赤い光', '赤'], orange: ['橙色の光', '橙'], yellow: ['黄色い光', '黄'], green: ['緑の光', '緑'], teal: ['青緑の光', '青緑'], blue: ['青い光', '青'], purple: ['紫の光', '紫'], pink: ['桃色の光', '桃色'], brown: ['茶色の光', '茶色'] }
+  };
+  function buildRecommendations(a, lang) {
+    const ja = lang === 'ja';
+    const W = FAM_WORDS[ja ? 'ja' : 'ko'];
+    const out = [];
+    const light = a.lum < 72 ? 'dark' : a.lum > 182 ? 'bright' : 'soft';
+    /* scene guesses only when the colour layout really supports them */
+    if (a.skinShare > 0.13 && a.centreFam !== 'green') {
+      out.push(ja ? ['今日の笑顔', '人物が中心にある、あたたかい一枚。'] : ['오늘의 얼굴', '인물이 중심에 있는 따뜻한 한 장.']);
+    }
+    if ((a.topFam === 'blue' || a.topFam === 'teal') && (a.bottomFam === 'green')) {
+      out.push(ja ? ['空の下の緑', '青い空と緑が上下に広がる景色。'] : ['하늘 아래 초록', '푸른 하늘과 초록이 위아래로 펼쳐진 풍경.']);
+    } else if (a.topFam === 'blue' || a.topFam === 'teal') {
+      out.push(ja ? ['空が広い日', '画面の上が青く開けた一枚。'] : ['하늘이 넓은 날', '화면 위쪽이 푸르게 트인 한 장.']);
+    }
+    if (a.dominant === 'green' && a.dominantShare > 0.42) {
+      out.push(ja ? ['緑に包まれて', '緑が画面いっぱいに広がる場面。'] : ['초록에 둘러싸여', '초록이 화면 가득 번지는 장면.']);
+    }
+    if (a.dominant) {
+      const [glow, colour] = W[a.dominant];
+      out.push(ja ? [`${glow}が広がる日`, `${colour}が一番多く残った今日の一枚。`] : [`${glow}이 번지는 날`, `${colour}이 가장 많이 남은 오늘의 한 장.`]);
+      if (a.second && a.second !== a.dominant) {
+        out.push(ja ? [`${colour}と${W[a.second][1]}の間`, `二つの色が並んで残った場面。`] : [`${colour}과 ${W[a.second][1]} 사이`, `두 가지 색이 나란히 남은 장면.`]);
+      }
+      out.push(ja ? [`${colour}の記録`, `${glow}を中心に残した今日。`] : [`${colour}의 기록`, `${glow}을 중심으로 남긴 오늘.`]);
+    }
+    if (light === 'bright' && a.whiteShare > 0.3) {
+      out.push(ja ? ['まぶしい白', '明るい白が画面を満たす一枚。'] : ['눈부신 하양', '밝은 하얀빛이 화면을 채운 한 장.']);
+    } else if (light === 'bright') {
+      out.push(ja ? ['光がいっぱいの日', '明るい光が画面いっぱいに広がる瞬間。'] : ['빛이 가득한 날', '밝은 빛이 화면 가득 번지는 순간.']);
+    } else if (light === 'dark' || a.blackShare > 0.34) {
+      out.push(ja ? ['夜の空気', '暗い光の中で残した静かな場面。'] : ['밤의 공기', '어둑한 빛 속에서 남긴 조용한 장면.']);
+    }
+    if (a.sat > 0.34) out.push(ja ? ['鮮やかな色の今日', '色がはっきり残った一枚。'] : ['선명한 색의 오늘', '색이 또렷하게 남은 한 장.']);
+    else if (a.sat < 0.1) out.push(ja ? ['穏やかな色合い', '淡い色で静かに残した今日。'] : ['차분한 색감', '옅은 색으로 조용히 남긴 오늘.']);
+    if (!out.length) out.push(ja ? ['今日の場面', '通り過ぎるのが惜しかった今日の一枚。'] : ['오늘의 장면', '그냥 지나치기 아쉬웠던 오늘의 한 컷.']);
+    return out;
   }
   const RECOMMEND_POOL = {
     ko: {
@@ -5178,28 +5626,39 @@
       neutral: [['今日の場面', '通り過ぎるのが惜しかった今日の一枚。'], ['一日の記録', '平凡だからこそ大切な今日の姿。'], ['少し止まった時間', 'ゆっくり眺めたくなる場面。'], ['小さな発見', '小さいけれど長く覚えている今日。'], ['淡々とした一日', '穏やかに残しておいた今日の表情。']]
     }
   };
-  function recommendTagsFor(analysis, lang) {
-    const moodTag = lang === 'ja'
-      ? { dark: '夜間', bright: '日差し', green: '緑', blue: '青', warm: 'あたたかい', neutral: '日常' }
-      : { dark: '야간', bright: '햇살', green: '초록', blue: '푸른', warm: '따뜻', neutral: '일상' };
-    const tone = analysis.sat < 0.12
-      ? (lang === 'ja' ? '穏やか' : '차분')
-      : analysis.sat > 0.34
-        ? (lang === 'ja' ? '鮮やか' : '선명')
-        : (lang === 'ja' ? 'やわらか' : '부드러움');
-    const orient = analysis.portrait
-      ? (lang === 'ja' ? '縦' : '세로')
-      : analysis.wide
-        ? (lang === 'ja' ? '横' : '가로')
-        : (lang === 'ja' ? '正方形' : '정사각');
-    return [`${moodTag[analysis.mood] || moodTag.neutral}·${tone}`, orient];
+  function recommendTagsFor(a, lang) {
+    const ja = lang === 'ja';
+    const tags = [];
+    if (a.dominant) tags.push(FAM_WORDS[ja ? 'ja' : 'ko'][a.dominant][1] + (ja ? '中心' : ' 중심'));
+    tags.push(a.lum < 72 ? (ja ? '夜・暗め' : '야간·어둑') : a.lum > 182 ? (ja ? '明るい' : '밝음') : (ja ? 'やわらかい光' : '부드러운 빛'));
+    tags.push(a.sat > 0.34 ? (ja ? '鮮やか' : '선명') : a.sat < 0.1 ? (ja ? '穏やか' : '차분') : (ja ? '自然な色' : '자연스러운 색'));
+    tags.push(a.portrait ? (ja ? '縦' : '세로') : a.wide ? (ja ? '横' : '가로') : (ja ? '正方形' : '정사각'));
+    return tags;
   }
   function showRecommendPanel(analysis) {
     const panel = document.getElementById('recommendPanel');
     if (!analysis) { panel.classList.remove('show'); return; }
     lastPhotoAnalysis = analysis;
     const lang = currentLang === 'ja' ? 'ja' : 'ko';
-    const pool = RECOMMEND_POOL[lang][analysis.mood] || RECOMMEND_POOL[lang].neutral;
+    const pool = buildRecommendations(analysis, lang);
+    /* test 6.3: tag / filename / capture-hour recommendations go first */
+    const TAG_TITLES = {
+      food: [['오늘의 한 끼', '맛있게 먹은 오늘의 기록.'], ['식탁 위의 행복', '한 입에 기분이 좋아지는 맛.']],
+      landscape: [['멀리 보이는 풍경', '눈이 시원해지는 오늘의 경치.'], ['바람이 지나는 곳', '풍경 속에 잠시 머문 순간.']],
+      person: [['오늘의 얼굴', '함께해서 더 좋은 오늘.'], ['웃음이 남은 날', '표정이 오래 기억날 한 장.']],
+      animal: [['귀여운 친구', '보고만 있어도 웃음이 나는 순간.'], ['작은 발걸음', '동물 친구와 함께한 오늘.']],
+      daily: [['소소한 하루', '평범해서 더 소중한 오늘의 모습.'], ['일상의 조각', '그냥 지나치기 아쉬웠던 장면.']]
+    };
+    if (lastPhotoTag && TAG_TITLES[lastPhotoTag]) pool.unshift(...TAG_TITLES[lastPhotoTag]);
+    const fname = (lastPhotoMeta.name || '').toLowerCase();
+    const KEYWORDS = [['cat', '고양이'], ['dog', '강아지'], ['food', '음식'], ['coffee', '커피'], ['sea', '바다'], ['sky', '하늘'], ['flower', '꽃'], ['snow', '눈'], ['rain', '비'], ['sunset', '노을']];
+    const kw = KEYWORDS.find(([k]) => fname.includes(k));
+    if (kw) pool.unshift([`${kw[1]}의 기록`, `${kw[1]}이 담긴 오늘의 한 장.`]);
+    if (typeof lastPhotoMeta.hour === 'number' && (lastPhotoMeta.hour >= 21 || lastPhotoMeta.hour < 5)) {
+      pool.unshift(['밤에 찍은 사진', '조용한 밤공기 속에서 남긴 장면.']);
+    } else if (typeof lastPhotoMeta.hour === 'number' && lastPhotoMeta.hour < 8) {
+      pool.unshift(['이른 아침의 빛', '하루가 시작되는 시간의 기록.']);
+    }
     const tagsEl = document.getElementById('recommendTags');
     tagsEl.innerHTML = '';
     recommendTagsFor(analysis, lang).forEach(tag => {
@@ -5211,8 +5670,7 @@
     cardsEl.innerHTML = '';
     [0, 1].forEach(offset => {
       const pick = pool[(recommendSeed + offset) % pool.length];
-      let desc = pick[1];
-      if (analysis.skyBright && offset === 0) desc = lang === 'ja' ? '空の明るさが際立つ一枚。' + desc : '하늘의 밝음이 돋보이는 한 장. ' + desc;
+      const desc = pick[1];
       const card = document.createElement('button');
       card.type = 'button'; card.className = 'recommend-card';
       const title = document.createElement('div');
@@ -5230,6 +5688,14 @@
     });
     panel.classList.add('show');
   }
+  document.querySelectorAll('#recommendTagChips .tag-chip').forEach(chip => {
+    chip.onclick = () => {
+      lastPhotoTag = lastPhotoTag === chip.dataset.photoTag ? null : chip.dataset.photoTag;
+      document.querySelectorAll('#recommendTagChips .tag-chip').forEach(c => c.classList.toggle('selected', c.dataset.photoTag === lastPhotoTag));
+      recommendSeed = 0;
+      if (lastPhotoAnalysis) showRecommendPanel(lastPhotoAnalysis);
+    };
+  });
   document.getElementById('refreshRecommendBtn').onclick = () => {
     if (!lastPhotoAnalysis) return;
     recommendSeed++;
@@ -5241,6 +5707,9 @@
     document.getElementById('filePickLabel').textContent = `📷 ${file.name}`;
     if (!file.type || !file.type.startsWith('image/')) { showToast('이미지 파일만 올릴 수 있어요.'); e.target.value = ''; return; }
     if (file.size > 15 * 1024 * 1024) { showToast('사진이 너무 커요. 15MB 이하로 올려주세요.'); e.target.value = ''; return; }
+    lastPhotoMeta = { name: file.name, hour: file.lastModified ? new Date(file.lastModified).getHours() : null };
+    lastPhotoTag = null;
+    document.querySelectorAll('#recommendTagChips .tag-chip').forEach(c => c.classList.remove('selected'));
     const reader = new FileReader();
     reader.onerror = () => showToast('사진을 읽을 수 없어요. 다른 사진을 선택해주세요.');
     reader.onload = ev => {
@@ -5639,16 +6108,141 @@
   document.getElementById('closeMyPhotosBtn').onclick = closeMyPhotos;
 
 
-  function renderThemeBanner() {
-    const ex = getCurEx();
-    const banner = document.getElementById('themeBanner');
-    const complete = isToday() && isExhibitionComplete();
-    const theme = (ex.theme || '').trim();
-    banner.style.display = (theme || complete) ? 'inline-flex' : 'none';
-    document.getElementById('themeLabel').textContent = isToday() ? '오늘의 주제' : '이 날의 주제';
-    document.getElementById('themeText').textContent = theme || '전원 출품 완료!';
-    document.getElementById('completeBadge').style.display = complete ? 'inline-block' : 'none';
+  function renderThemeBanner() {}
+
+
+  /* ===== test 6.3: checklist, streak, reactions, weekly, onboarding ===== */
+  function streakDays(me) {
+    if (!me || !me.pointLog) return 0;
+    let streak = 0;
+    for (let i = DATES.length - 1; i >= 0; i--) {
+      const log = me.pointLog[DATES[i]];
+      if (log && log.attendance) streak++;
+      else if (i === DATES.length - 1) continue; /* today not yet */
+      else break;
+    }
+    return streak;
   }
+  function updateTodayChecklist() {
+    const box = document.getElementById('todayChecklist');
+    if (!box) return;
+    const me = MEMBERS.find(m => m.id === currentUserId);
+    if (!me || !isToday()) { box.innerHTML = ''; return; }
+    const log = pointLogFor(me, TODAY_DATE);
+    const visited = Object.values(roomVisits || {}).flat().some(v => v.from === currentUserId && new Date(v.ts).toDateString() === new Date().toDateString());
+    const streak = streakDays(me);
+    box.innerHTML = streak > 0 ? `<span class="check-chip streak-chip">🔥 ${streak}일째</span>` : '';
+    if (streak > 0 && streak % 7 === 0 && !log.streakBonus) {
+      log.streakBonus = true; saveMemberStates();
+      setTimeout(() => awardPoints(me.id, 50, `${streak}일 연속 출석 보너스`), 1200);
+    }
+    updateMyBadge();
+  }
+  function updateMyBadge() {
+    const dot = document.getElementById('myBadgeDot');
+    if (!dot) return;
+    let seen = 0;
+    try { seen = Number(localStorage.getItem('daily_exhibition_guestbook_seen') || 0); } catch (err) {}
+    const entries = (roomGuestbooks[currentUserId] || []).filter(en => en.from !== currentUserId && en.date === TODAY_DATE);
+    const fresh = Math.max(0, entries.length - seen);
+    dot.textContent = fresh > 9 ? '9+' : String(fresh);
+    dot.style.display = fresh > 0 ? 'flex' : 'none';
+  }
+  function updateReactions() {
+    const art = getCurrentArtwork();
+    document.querySelectorAll('#reactionRow .reaction-btn').forEach(btn => {
+      const list = (art && art.reactions && art.reactions[btn.dataset.reaction]) || [];
+      btn.querySelector('span').textContent = list.length;
+      btn.classList.toggle('mine', list.includes(currentUserId));
+      btn.style.opacity = art ? '1' : '0.4';
+    });
+  }
+  document.querySelectorAll('#reactionRow .reaction-btn').forEach(btn => {
+    btn.onclick = () => {
+      const art = getCurrentArtwork();
+      if (!art) { showToast('아직 출품 전인 자리예요.'); return; }
+      if (!art.reactions) art.reactions = {};
+      const key = btn.dataset.reaction;
+      if (!Array.isArray(art.reactions[key])) art.reactions[key] = [];
+      const idx = art.reactions[key].indexOf(currentUserId);
+      if (idx >= 0) art.reactions[key].splice(idx, 1); else art.reactions[key].push(currentUserId);
+      saveExhibitionState(); updateReactions();
+    };
+  });
+  /* weekly summary card */
+  function openWeeklyCard() {
+    const days = DATES.slice(-7);
+    const mine = days.map(d => (exhibitions[d].artworks || []).find(a => a.authorId === currentUserId) || null);
+    let picks = 0, reacts = 0;
+    days.forEach(d => {
+      const ex = exhibitions[d];
+      Object.values(ex.picks || {}).forEach(v => { const art = (ex.artworks || []).find(a => a.id === v); if (art && art.authorId === currentUserId) picks++; });
+      mine.forEach(a => { if (a && a.reactions) reacts += Object.values(a.reactions).flat().length; });
+    });
+    const me = MEMBERS.find(m => m.id === currentUserId);
+    document.getElementById('weeklySummary').textContent =
+      `${me ? me.name : ''}님 · 출품 ${mine.filter(Boolean).length}장 · 받은 픽 ${picks}개 · 반응 ${reacts}개 · 🔥 ${streakDays(me)}일째`;
+    const grid = document.getElementById('weeklyGrid');
+    grid.innerHTML = '';
+    mine.concat([null]).slice(0, 8).forEach((a, i) => {
+      if (a && a.img) { const img = document.createElement('img'); img.src = a.img; img.alt = a.title || ''; grid.appendChild(img); }
+      else { const d = document.createElement('div'); d.className = 'weekly-empty'; d.textContent = i < 7 ? days[i].slice(6) : '우리들의 하루'; grid.appendChild(d); }
+    });
+    document.getElementById('weeklyOverlay').classList.add('open');
+    window.__weeklyMine = mine;
+  }
+  document.getElementById('weeklyCardBtn').onclick = openWeeklyCard;
+  document.getElementById('weeklyClose').onclick = () => document.getElementById('weeklyOverlay').classList.remove('open');
+  document.getElementById('weeklyDownload').onclick = async () => {
+    const cv = document.createElement('canvas'); cv.width = 720; cv.height = 900;
+    const c = cv.getContext('2d');
+    c.fillStyle = '#fdf6ec'; c.fillRect(0, 0, 720, 900);
+    c.fillStyle = '#292524'; c.font = 'bold 40px sans-serif'; c.textAlign = 'center';
+    c.fillText('우리들의 하루 전시회', 360, 80);
+    c.font = '24px sans-serif'; c.fillStyle = '#78716c';
+    c.fillText(document.getElementById('weeklySummary').textContent, 360, 125);
+    const mine = window.__weeklyMine || [];
+    for (let i = 0; i < 7; i++) {
+      const x = 60 + (i % 4) * 155, y = 170 + Math.floor(i / 4) * 300;
+      const a = mine[i];
+      if (a && a.img) {
+        await new Promise(res => { const im = new Image(); im.onload = () => { c.drawImage(im, x, y, 140, 210); res(); }; im.onerror = res; im.src = a.img; });
+        c.fillStyle = '#292524'; c.font = 'bold 19px sans-serif';
+        c.fillText((a.title || '').slice(0, 9), x + 70, y + 240);
+      } else {
+        c.fillStyle = '#ede6d9'; c.fillRect(x, y, 140, 210);
+        c.fillStyle = '#a8a29e'; c.font = '20px sans-serif'; c.fillText('빈 자리', x + 70, y + 110);
+      }
+    }
+    const a = document.createElement('a');
+    a.href = cv.toDataURL('image/png'); a.download = '주간전시결산.png'; a.click();
+    showToast('결산 카드 이미지를 저장했어요.');
+  };
+  /* backup from MY too, with size warning */
+  document.getElementById('myBackupExportBtn').onclick = () => {
+    let bytes = 0;
+    BACKUP_KEYS().forEach(k => { bytes += (localStorage.getItem(k) || '').length; });
+    if (bytes > 4 * 1024 * 1024) showToast('기록이 커요. 백업 파일이 클 수 있어요.');
+    exportBackup();
+  };
+  const myBackupInput = document.getElementById('myBackupFileInput');
+  document.getElementById('myBackupImportBtn').onclick = () => myBackupInput.click();
+  myBackupInput.onchange = () => { importBackupFile(myBackupInput.files && myBackupInput.files[0]); myBackupInput.value = ''; };
+  /* test 6.3 intro: guide on black -> doors open -> home brightens */
+  document.body.classList.add('intro-lock');
+  document.getElementById('onboardOverlay').classList.add('open');
+  document.getElementById('onboardClose').onclick = () => {
+    document.getElementById('onboardOverlay').classList.remove('open');
+    const doors = document.getElementById('introDoors');
+    doors.classList.add('show');
+    setTimeout(() => { doors.classList.add('open'); }, 650);
+    /* home starts dark behind the doors and brightens slowly as they swing */
+    setTimeout(() => { document.body.classList.add('intro-brighten'); }, 1150);
+    setTimeout(() => {
+      doors.classList.remove('show', 'open');
+      document.body.classList.remove('intro-lock', 'intro-brighten');
+    }, 1150 + 2500);
+  };
 
   function renderAll() {
     const curUser = MEMBERS.find(m => m.id === currentUserId);
@@ -5697,6 +6291,8 @@
     renderTopSimBars();
     renderSlides();
     renderVisitors();
+    updateTodayChecklist();
+    updateReactions();
   }
 
   [myModal, uploadModal, commentModal, settingsModal].forEach(modal => {
@@ -5772,7 +6368,7 @@
   }
   function applyLanguage() {
     document.documentElement.lang = currentLang === 'ja' ? 'ja' : 'ko';
-    document.title = currentLang === 'ja' ? 'test 4.17 - 私たちの一日展覧会' : 'test 4.17 - 우리들의 하루 전시회';
+    document.title = currentLang === 'ja' ? 'test 6.3 - 私たちの一日展覧会' : 'test 6.3 - 우리들의 하루 전시회';
     document.getElementById('langModalTitle').textContent = currentLang === 'ja' ? '言語選択' : '언어 선택';
     document.getElementById('langKoBtn').classList.toggle('selected', currentLang === 'ko');
     document.getElementById('langJaBtn').classList.toggle('selected', currentLang === 'ja');
