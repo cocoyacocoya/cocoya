@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-  <!-- Version: test 7.6 (index.html 기준, 버전 재시작) -->
+  <!-- Version: test 7.7 (index.html 기준, 버전 재시작) -->
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>test 7.6 - 우리들의 하루 전시회</title>
+  <title>test 7.7 - 우리들의 하루 전시회</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Dongle:wght@400;700&family=Gaegu:wght@400;700&family=Gowun+Batang:wght@400;700&family=Gowun+Dodum&family=Nanum+Myeongjo:wght@400;700&family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -102,7 +102,7 @@
     .char-list { gap:5px !important; }
     .char-item { padding:3px 9px !important; }
     .char-item-left svg { width:30px !important; height:32px !important; }
-    /* test 7.6 additions */
+    /* test 7.7 additions */
     .bottom-hint { font-size: 11.5px; line-height: 1.45; padding: 0 10px; }
     #todayChecklist { position:absolute; right:2px; top:50%; transform:translateY(-50%); }
     .check-chip { font-size:10.5px; font-weight:800; padding:3px 8px; border-radius:999px; background:rgba(127,127,127,0.14); color:var(--header-sub); border:1px solid rgba(127,127,127,0.25); }
@@ -122,7 +122,7 @@
     .my-extra-row button { flex:1; border:1px solid #d4d4d8; background:#fff; border-radius:11px; padding:9px 0; font-size:12px; font-weight:800; cursor:pointer; font-family:var(--sans-font); }
     #weeklyOverlay { position:fixed; inset:0; z-index:12500; display:none; align-items:center; justify-content:center; background:rgba(20,16,12,0.55); padding:20px; }
     #onboardOverlay { position:fixed; inset:0; z-index:12600; display:none; align-items:center; justify-content:center; background:#000; padding:20px; }
-    /* test 7.6: exhibition doors that open to both sides */
+    /* test 7.7: exhibition doors that open to both sides */
     #introDoors { position:fixed; inset:0; z-index:12550; display:none; overflow:hidden; background:transparent; perspective:900px; pointer-events:none; }
     #introDoors.show { display:block; }
     .intro-door { position:absolute; top:0; bottom:0; width:50.5%; transition:transform 1.7s cubic-bezier(.6,.02,.22,1); backface-visibility:hidden; will-change:transform;
@@ -154,8 +154,8 @@
     .weekly-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:6px; margin:10px 0; }
     .weekly-grid img, .weekly-empty { width:100%; aspect-ratio:1; object-fit:cover; border-radius:10px; background:#f4f4f5; }
     .weekly-empty { display:flex; align-items:center; justify-content:center; color:#a1a1aa; font-size:10px; }
-    /* test 7.6: frame-inner glow spotlight */
-    /* test 7.6: warm light spilling from behind the frame edges,
+    /* test 7.7: frame-inner glow spotlight */
+    /* test 7.7: warm light spilling from behind the frame edges,
        bright right at the edge and softening outward, like the photo */
     body.frame-glow-on .artwork-frame {
       position: relative; z-index: 0;
@@ -171,7 +171,7 @@
       background: rgba(255,232,190,0.92);
       filter: blur(13px);
     }
-    /* test 7.6: upload sheet must not flicker — fixed preview box,
+    /* test 7.7: upload sheet must not flicker — fixed preview box,
        reserved recommend space, no transitions while it settles */
     #uploadModal * { transition: none !important; animation: none !important; }
     #uploadModal { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
@@ -180,10 +180,10 @@
     #uploadPreviewWrap { min-height: 190px; }
     #recommendPanel { min-height: 0; }
     #recommendPanel.show { min-height: 128px; }
-    /* test 7.6: MY sheet fits without scroll */
+    /* test 7.7: MY sheet fits without scroll */
     #myModal .modal-sheet { max-height: 94dvh; overflow: hidden; padding: 16px 18px 18px; }
     #myModal .my-point-row { padding: 5px 0; }
-    /* test 7.6: shop worn-preview */
+    /* test 7.7: shop worn-preview */
     .shop-preview-btn { flex: 1; background: #fff7ed; border: 1px solid #fdba74; color: #9a3412; font-family: var(--sans-font); font-size: 12px; font-weight: 800; padding: 7px 4px; border-radius: 10px; cursor: pointer; }
     .shop-preview-btn:active { transform: scale(0.96); }
     #wornPreviewOverlay { position: fixed; inset: 0; z-index: 12000; display: none; align-items: center; justify-content: center; background: rgba(20,16,12,0.55); padding: 20px; }
@@ -1281,7 +1281,7 @@
     .equip-slot-row { display: flex; gap: 8px; }
     .equip-slot-row .equip-slot-card { flex: 1; }
 
-    /* test 7.6: character windows fit one phone screen */
+    /* test 7.7: character windows fit one phone screen */
     .equip-stage { padding: 8px; gap: 7px; margin-bottom: 8px; }
     .equip-slot-col { gap: 6px; }
     .equip-slot-card { min-height: 52px; padding: 4px 4px; border-radius: 11px; }
@@ -1303,7 +1303,7 @@
     .backup-row .secondary-btn { flex:1; margin:0; }
     .shop-cat-btn.locked-cat { opacity:.55; }
 
-    /* test 7.6 */
+    /* test 7.7 */
     .shop-sidebar { min-height: 0; }
     .shop-sidebar::after { content: ''; flex: 0 0 22px; }
     .shop-sidebar > *:last-child { margin-bottom: 2px; }
@@ -1410,12 +1410,15 @@
     /* grand doors */
     .intro-door { transition:transform 2.3s cubic-bezier(.62,.02,.2,1), filter 2s ease; background:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyMDAiIGhlaWdodD0iODAwIiB2aWV3Qm94PSIwIDAgMjAwIDgwMCI+PGRlZnM+PHJhZGlhbEdyYWRpZW50IGlkPSJoIiBjeD0iLjUiIGN5PSIuNDIiIHI9Ii44NSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjZmJmMGQ4Ii8+PHN0b3Agb2Zmc2V0PSIuNiIgc3RvcC1jb2xvcj0iI2YzZTJjMCIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2U2Y2Y5ZiIvPjwvcmFkaWFsR3JhZGllbnQ+PC9kZWZzPjxyZWN0IHdpZHRoPSIyMDAiIGhlaWdodD0iODAwIiBmaWxsPSJ1cmwoI2gpIi8+PHJlY3QgeD0iMCIgeT0iMCIgd2lkdGg9IjIwMCIgaGVpZ2h0PSIyNCIgZmlsbD0iIzJlNWU0ZSIvPjxjaXJjbGUgY3g9IjEyIiBjeT0iMTIiIHI9IjUuNSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjYzAzOTJiIiBzdHJva2Utd2lkdGg9IjIuMiIvPjxjaXJjbGUgY3g9IjEyIiBjeT0iMTIiIHI9IjIiIGZpbGw9IiNlOWI0NGMiLz48Y2lyY2xlIGN4PSIzNyIgY3k9IjEyIiByPSI1LjUiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2MwMzkyYiIgc3Ryb2tlLXdpZHRoPSIyLjIiLz48Y2lyY2xlIGN4PSIzNyIgY3k9IjEyIiByPSIyIiBmaWxsPSIjZTliNDRjIi8+PGNpcmNsZSBjeD0iNjIiIGN5PSIxMiIgcj0iNS41IiBmaWxsPSJub25lIiBzdHJva2U9IiNjMDM5MmIiIHN0cm9rZS13aWR0aD0iMi4yIi8+PGNpcmNsZSBjeD0iNjIiIGN5PSIxMiIgcj0iMiIgZmlsbD0iI2U5YjQ0YyIvPjxjaXJjbGUgY3g9Ijg3IiBjeT0iMTIiIHI9IjUuNSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjYzAzOTJiIiBzdHJva2Utd2lkdGg9IjIuMiIvPjxjaXJjbGUgY3g9Ijg3IiBjeT0iMTIiIHI9IjIiIGZpbGw9IiNlOWI0NGMiLz48Y2lyY2xlIGN4PSIxMTIiIGN5PSIxMiIgcj0iNS41IiBmaWxsPSJub25lIiBzdHJva2U9IiNjMDM5MmIiIHN0cm9rZS13aWR0aD0iMi4yIi8+PGNpcmNsZSBjeD0iMTEyIiBjeT0iMTIiIHI9IjIiIGZpbGw9IiNlOWI0NGMiLz48Y2lyY2xlIGN4PSIxMzciIGN5PSIxMiIgcj0iNS41IiBmaWxsPSJub25lIiBzdHJva2U9IiNjMDM5MmIiIHN0cm9rZS13aWR0aD0iMi4yIi8+PGNpcmNsZSBjeD0iMTM3IiBjeT0iMTIiIHI9IjIiIGZpbGw9IiNlOWI0NGMiLz48Y2lyY2xlIGN4PSIxNjIiIGN5PSIxMiIgcj0iNS41IiBmaWxsPSJub25lIiBzdHJva2U9IiNjMDM5MmIiIHN0cm9rZS13aWR0aD0iMi4yIi8+PGNpcmNsZSBjeD0iMTYyIiBjeT0iMTIiIHI9IjIiIGZpbGw9IiNlOWI0NGMiLz48Y2lyY2xlIGN4PSIxODciIGN5PSIxMiIgcj0iNS41IiBmaWxsPSJub25lIiBzdHJva2U9IiNjMDM5MmIiIHN0cm9rZS13aWR0aD0iMi4yIi8+PGNpcmNsZSBjeD0iMTg3IiBjeT0iMTIiIHI9IjIiIGZpbGw9IiNlOWI0NGMiLz48cmVjdCB4PSIwIiB5PSIyNCIgd2lkdGg9IjIwMCIgaGVpZ2h0PSI2IiBmaWxsPSIjNmI0NDI2Ii8+PHJlY3QgeD0iMCIgeT0iMzAiIHdpZHRoPSI4IiBoZWlnaHQ9Ijc3MCIgZmlsbD0iIzZiNDQyNiIvPjxyZWN0IHg9IjY0IiB5PSIzMCIgd2lkdGg9IjgiIGhlaWdodD0iNzcwIiBmaWxsPSIjNmI0NDI2Ii8+PHJlY3QgeD0iMTI4IiB5PSIzMCIgd2lkdGg9IjgiIGhlaWdodD0iNzcwIiBmaWxsPSIjNmI0NDI2Ii8+PHJlY3QgeD0iMTkyIiB5PSIzMCIgd2lkdGg9IjgiIGhlaWdodD0iNzcwIiBmaWxsPSIjNmI0NDI2Ii8+PHJlY3QgeD0iMCIgeT0iMzAiIHdpZHRoPSIyMDAiIGhlaWdodD0iOCIgZmlsbD0iIzZiNDQyNiIvPjxyZWN0IHg9IjAiIHk9IjIxNSIgd2lkdGg9IjIwMCIgaGVpZ2h0PSI4IiBmaWxsPSIjNmI0NDI2Ii8+PHJlY3QgeD0iMCIgeT0iNDAwIiB3aWR0aD0iMjAwIiBoZWlnaHQ9IjgiIGZpbGw9IiM2YjQ0MjYiLz48cmVjdCB4PSIwIiB5PSI1ODUiIHdpZHRoPSIyMDAiIGhlaWdodD0iOCIgZmlsbD0iIzZiNDQyNiIvPjxyZWN0IHg9IjAiIHk9Ijc2MiIgd2lkdGg9IjIwMCIgaGVpZ2h0PSI4IiBmaWxsPSIjNmI0NDI2Ii8+PC9zdmc+") center/100% 100% no-repeat, #f1dfbc; box-shadow:inset 0 0 46px rgba(122,82,48,0.35); }
     .intro-door::before, .intro-door::after { display:none; }
-    #introDoors.show::after { content:''; position:absolute; left:calc(50% - 1px); top:0; bottom:0; width:2px; background:#ffe9b8; box-shadow:0 0 24px 8px rgba(255,214,140,0.75); animation:doorSeam 1.3s ease forwards; }
+    #introDoors.show::before { content:''; position:absolute; z-index:1; left:50%; top:0; bottom:0; width:180px; transform:translateX(-50%);
+      background:linear-gradient(90deg, transparent, rgba(255,205,110,0.55) 38%, rgba(255,238,196,0.92) 50%, rgba(255,205,110,0.55) 62%, transparent);
+      animation:doorSeam 1.3s ease forwards; pointer-events:none; }
+    #introDoors.show::after { content:''; position:absolute; z-index:1; left:calc(50% - 1.5px); top:0; bottom:0; width:3px; background:#fff3cf; box-shadow:0 0 40px 16px rgba(255,214,130,0.95), 0 0 110px 42px rgba(255,196,100,0.55); animation:doorSeam 1.3s ease forwards; }
     @keyframes doorSeam { 0% { opacity:0; } 60% { opacity:1; } 100% { opacity:0; } }
     .intro-handle { top:45%; width:10px; height:110px; box-shadow:0 0 14px rgba(255,214,140,0.45), 0 4px 10px rgba(0,0,0,0.7); }
     .intro-handle::before, .intro-handle::after { content:''; position:absolute; left:-4px; width:18px; height:18px; border-radius:50%; background:radial-gradient(circle at 35% 35%,#fff0c4,#a98343 60%,#5a4220); }
     .intro-handle::before { top:-9px; } .intro-handle::after { bottom:-9px; }
-    /* test 7.6: 교지(고서 표지) 제목표 */
+    /* test 7.7: 교지(고서 표지) 제목표 */
     .intro-sign { top:5%; padding:18px 10px 16px; width:min(340px,92%); color:#2b2118;
       background:
         repeating-linear-gradient(0deg, rgba(160,128,84,0.05) 0 1px, transparent 1px 5px),
@@ -1435,7 +1438,7 @@
     body.wall-hall #spotlightLayer, body.wall-hall #foregroundSpotlight { display:none; }
     body.wall-hall .stage-wrapper.is-complete::before { display:none; }
 
-    /* test 7.6: tinkerbell */
+    /* test 7.7: tinkerbell */
     #tinkerbell { position:absolute; z-index:40; width:44px; height:44px; margin:-22px 0 0 -22px;
       display:none; align-items:center; justify-content:center; font-size:26px; cursor:pointer;
       filter:drop-shadow(0 0 8px rgba(253,224,71,.95)) drop-shadow(0 0 18px rgba(253,224,71,.55));
@@ -1534,7 +1537,7 @@
 
   <!-- 5. Compact Bottom Bar -->
   <footer class="bottom-bar">
-    <div id="versionBadge" title="테스트">test 7.6</div>
+    <div id="versionBadge" title="테스트">test 7.7</div>
     <button class="upload-btn" id="openUploadBtn">+ 오늘의 작품 출품하기</button>
     <div class="bottom-hint" id="bottomHintText">'관리자'님, 작품을 눌러 크게 감상하고, 내 캐릭터는 한줄평, 친구 캐릭터는 방 놀러 가기예요.</div>
   </footer>
@@ -1780,7 +1783,7 @@
       <div class="admin-header-row">
         <span class="admin-badge">ADMIN</span>
         <div>
-          <h3 class="modal-title">전시회 관리자 설정 <span style="font-size:11px; color:#71717a; font-weight:500;">test 7.6</span></h3>
+          <h3 class="modal-title">전시회 관리자 설정 <span style="font-size:11px; color:#71717a; font-weight:500;">test 7.7</span></h3>
           <div class="modal-sub">프레임·핀조명·글꼴·BGM은 <span id="adminModalDateText" style="text-decoration:underline;"></span> 당일에만 적용됩니다</div>
         </div>
       </div>
@@ -2400,7 +2403,7 @@
   }
 
   const USER_STATE_KEY = 'daily_exhibition_user_state_v37';
-  const ROOM_STORAGE_KEY = 'daily_exhibition_room_layout_v56'; /* test 7.6: new default layout */
+  const ROOM_STORAGE_KEY = 'daily_exhibition_room_layout_v56'; /* test 7.7: new default layout */
 
   const DEFAULT_OWNED_ROOM_ITEMS = ['room_teal', 'mural_starry', 'mural_myphoto', 'bed_wood', 'desk_wood', 'chair_wood', 'rug_beige', 'plant_monstera', 'room_size_1'];
   const DEFAULT_ROOM_EQUIPPED = { wall: 'room_teal', mural: 'mural_starry', bed: 'bed_wood', desk: 'desk_wood', chair: 'chair_wood', rug: 'rug_beige', plant: 'plant_monstera', expand: 'room_size_1', special: null, garden_flower: null, garden_bench: null, garden_fence: null, garden_lamp: null, garden_fountain: null };
@@ -2540,7 +2543,7 @@
   }
   assignRandomAnimals();
 
-  /* test 7.6: wall palettes curated so every pin light harmonises.
+  /* test 7.7: wall palettes curated so every pin light harmonises.
      bg = upper wall, bg2 = lower wall/floor falloff, card = caption card,
      vig = vignette tint (never pure black), warm = colour temperature -1..1 */
   const SPACE_TEX = 'url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22480%22%20height%3D%22960%22%20viewBox%3D%220%200%20480%20960%22%3E%0A%3Cdefs%3E%0A%3ClinearGradient%20id%3D%22sky%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%0A%3Cstop%20offset%3D%220%22%20stop-color%3D%22%2304060f%22%2F%3E%3Cstop%20offset%3D%22.55%22%20stop-color%3D%22%230a1024%22%2F%3E%3Cstop%20offset%3D%22.82%22%20stop-color%3D%22%23141c38%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%231a2138%22%2F%3E%0A%3C%2FlinearGradient%3E%0A%3CradialGradient%20id%3D%22earth%22%20cx%3D%22.38%22%20cy%3D%22.34%22%20r%3D%22.85%22%3E%0A%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23bfe3ff%22%2F%3E%3Cstop%20offset%3D%22.35%22%20stop-color%3D%22%235aa7e8%22%2F%3E%3Cstop%20offset%3D%22.75%22%20stop-color%3D%22%231f5fa8%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%230d2c56%22%2F%3E%0A%3C%2FradialGradient%3E%0A%3CradialGradient%20id%3D%22glow%22%20cx%3D%22.5%22%20cy%3D%22.5%22%20r%3D%22.5%22%3E%0A%3Cstop%20offset%3D%220%22%20stop-color%3D%22%237db9f2%22%20stop-opacity%3D%22.55%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%237db9f2%22%20stop-opacity%3D%220%22%2F%3E%0A%3C%2FradialGradient%3E%0A%3ClinearGradient%20id%3D%22moon%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%0A%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23a9aab0%22%2F%3E%3Cstop%20offset%3D%22.25%22%20stop-color%3D%22%238b8c93%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%2355565e%22%2F%3E%0A%3C%2FlinearGradient%3E%0A%3CclipPath%20id%3D%22ec%22%3E%3Ccircle%20cx%3D%22388%22%20cy%3D%22118%22%20r%3D%2246%22%2F%3E%3C%2FclipPath%3E%0A%3C%2Fdefs%3E%0A%3Crect%20width%3D%22480%22%20height%3D%22960%22%20fill%3D%22url%28%23sky%29%22%2F%3E%0A%3Ccircle%20cx%3D%22167%22%20cy%3D%22156%22%20r%3D%221.8%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.45%22%2F%3E%3Ccircle%20cx%3D%2239%22%20cy%3D%22550%22%20r%3D%220.8%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.85%22%2F%3E%3Ccircle%20cx%3D%22300%22%20cy%3D%2261%22%20r%3D%221%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.45%22%2F%3E%3Ccircle%20cx%3D%2246%22%20cy%3D%22446%22%20r%3D%221.8%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.45%22%2F%3E%3Ccircle%20cx%3D%22125%22%20cy%3D%2294%22%20r%3D%221.8%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.45%22%2F%3E%3Ccircle%20cx%3D%22425%22%20cy%3D%22581%22%20r%3D%220.8%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.65%22%2F%3E%3Ccircle%20cx%3D%22324%22%20cy%3D%22644%22%20r%3D%220.8%22%20fill%3D%22%23ffffff%22%20opacity%3D%221%22%2F%3E%3Ccircle%20cx%3D%2227%22%20cy%3D%22228%22%20r%3D%220.8%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.65%22%2F%3E%3Ccircle%20cx%3D%22150%22%20cy%3D%22431%22%20r%3D%221%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.45%22%2F%3E%3Ccircle%20cx%3D%22294%22%20cy%3D%22317%22%20r%3D%221%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.45%22%2F%3E%3Ccircle%20cx%3D%22299%22%20cy%3D%22586%22%20r%3D%221%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.85%22%2F%3E%3Ccircle%20cx%3D%2251%22%20cy%3D%22562%22%20r%3D%220.8%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.45%22%2F%3E%3Ccircle%20cx%3D%22318%22%20cy%3D%22212%22%20r%3D%221.8%22%20fill%3D%22%23ffffff%22%20opacity%3D%221%22%2F%3E%3Ccircle%20cx%3D%22399%22%20cy%3D%22323%22%20r%3D%221.8%22%20fill%3D%22%23ffffff%22%20opacity%3D%221%22%2F%3E%3Ccircle%20cx%3D%22187%22%20cy%3D%22308%22%20r%3D%221%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.65%22%2F%3E%3Ccircle%20cx%3D%22359%22%20cy%3D%22251%22%20r%3D%220.8%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.85%22%2F%3E%3Ccircle%20cx%3D%22270%22%20cy%3D%22508%22%20r%3D%221.3%22%20fill%3D%22%23ffffff%22%20opacity%3D%221%22%2F%3E%3Ccircle%20cx%3D%22149%22%20cy%3D%22625%22%20r%3D%220.8%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.45%22%2F%3E%3Ccircle%20cx%3D%22264%22%20cy%3D%22430%22%20r%3D%221%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.85%22%2F%3E%3Ccircle%20cx%3D%2279%22%20cy%3D%22502%22%20r%3D%221.8%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.45%22%2F%3E%3Ccircle%20cx%3D%22344%22%20cy%3D%2281%22%20r%3D%221.3%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.85%22%2F%3E%3Ccircle%20cx%3D%22357%22%20cy%3D%22360%22%20r%3D%221.8%22%20fill%3D%22%23ffffff%22%20opacity%3D%221%22%2F%3E%3Ccircle%20cx%3D%2237%22%20cy%3D%2297%22%20r%3D%221.3%22%20fill%3D%22%23ffffff%22%20opacity%3D%221%22%2F%3E%3Ccircle%20cx%3D%22358%22%20cy%3D%22682%22%20r%3D%220.8%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.45%22%2F%3E%3Ccircle%20cx%3D%22376%22%20cy%3D%22319%22%20r%3D%221.8%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.85%22%2F%3E%3Ccircle%20cx%3D%22368%22%20cy%3D%22397%22%20r%3D%221.3%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.45%22%2F%3E%3Ccircle%20cx%3D%22238%22%20cy%3D%22365%22%20r%3D%221%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.45%22%2F%3E%3Ccircle%20cx%3D%22254%22%20cy%3D%2262%22%20r%3D%221%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.85%22%2F%3E%3Ccircle%20cx%3D%2268%22%20cy%3D%22255%22%20r%3D%221.8%22%20fill%3D%22%23ffffff%22%20opacity%3D%221%22%2F%3E%3Ccircle%20cx%3D%22471%22%20cy%3D%22510%22%20r%3D%220.8%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.65%22%2F%3E%3Ccircle%20cx%3D%22231%22%20cy%3D%22413%22%20r%3D%221.3%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.65%22%2F%3E%3Ccircle%20cx%3D%22421%22%20cy%3D%22442%22%20r%3D%221.3%22%20fill%3D%22%23ffffff%22%20opacity%3D%221%22%2F%3E%3Ccircle%20cx%3D%22185%22%20cy%3D%22391%22%20r%3D%221%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.65%22%2F%3E%3Ccircle%20cx%3D%2244%22%20cy%3D%22182%22%20r%3D%221%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.65%22%2F%3E%3Ccircle%20cx%3D%22339%22%20cy%3D%22240%22%20r%3D%220.8%22%20fill%3D%22%23ffffff%22%20opacity%3D%221%22%2F%3E%3Ccircle%20cx%3D%22427%22%20cy%3D%22605%22%20r%3D%221%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.85%22%2F%3E%3Ccircle%20cx%3D%22146%22%20cy%3D%226%22%20r%3D%221%22%20fill%3D%22%23ffffff%22%20opacity%3D%221%22%2F%3E%3Ccircle%20cx%3D%22275%22%20cy%3D%22380%22%20r%3D%221.3%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.65%22%2F%3E%3Ccircle%20cx%3D%22355%22%20cy%3D%22529%22%20r%3D%220.8%22%20fill%3D%22%23ffffff%22%20opacity%3D%221%22%2F%3E%3Ccircle%20cx%3D%22462%22%20cy%3D%22698%22%20r%3D%221.8%22%20fill%3D%22%23ffffff%22%20opacity%3D%221%22%2F%3E%3Ccircle%20cx%3D%22206%22%20cy%3D%22405%22%20r%3D%220.8%22%20fill%3D%22%23ffffff%22%20opacity%3D%221%22%2F%3E%3Ccircle%20cx%3D%22326%22%20cy%3D%22412%22%20r%3D%220.8%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.65%22%2F%3E%3Ccircle%20cx%3D%2236%22%20cy%3D%22215%22%20r%3D%221.8%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.65%22%2F%3E%3Ccircle%20cx%3D%2258%22%20cy%3D%22350%22%20r%3D%220.8%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.45%22%2F%3E%3Ccircle%20cx%3D%222%22%20cy%3D%22582%22%20r%3D%221%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.45%22%2F%3E%3Ccircle%20cx%3D%22188%22%20cy%3D%22630%22%20r%3D%220.8%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.45%22%2F%3E%3Ccircle%20cx%3D%22449%22%20cy%3D%22214%22%20r%3D%221.8%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.65%22%2F%3E%3Ccircle%20cx%3D%22326%22%20cy%3D%22260%22%20r%3D%221.3%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.85%22%2F%3E%3Ccircle%20cx%3D%22244%22%20cy%3D%22127%22%20r%3D%220.8%22%20fill%3D%22%23ffffff%22%20opacity%3D%221%22%2F%3E%3Ccircle%20cx%3D%22240%22%20cy%3D%22493%22%20r%3D%221.8%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.85%22%2F%3E%3Ccircle%20cx%3D%2245%22%20cy%3D%22149%22%20r%3D%220.8%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.85%22%2F%3E%3Ccircle%20cx%3D%22381%22%20cy%3D%22273%22%20r%3D%221.8%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.65%22%2F%3E%3Ccircle%20cx%3D%22266%22%20cy%3D%2225%22%20r%3D%221%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.85%22%2F%3E%3Ccircle%20cx%3D%2277%22%20cy%3D%22558%22%20r%3D%220.8%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.85%22%2F%3E%3Ccircle%20cx%3D%22331%22%20cy%3D%2295%22%20r%3D%221.3%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.85%22%2F%3E%3Ccircle%20cx%3D%22467%22%20cy%3D%22173%22%20r%3D%221.3%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.65%22%2F%3E%3Ccircle%20cx%3D%22274%22%20cy%3D%22556%22%20r%3D%221.3%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.65%22%2F%3E%3Ccircle%20cx%3D%22315%22%20cy%3D%22201%22%20r%3D%221%22%20fill%3D%22%23ffffff%22%20opacity%3D%221%22%2F%3E%3Ccircle%20cx%3D%22380%22%20cy%3D%22234%22%20r%3D%221%22%20fill%3D%22%23ffffff%22%20opacity%3D%221%22%2F%3E%3Ccircle%20cx%3D%22184%22%20cy%3D%2231%22%20r%3D%220.8%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.85%22%2F%3E%3Ccircle%20cx%3D%22243%22%20cy%3D%22267%22%20r%3D%221%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.85%22%2F%3E%3Ccircle%20cx%3D%22230%22%20cy%3D%22359%22%20r%3D%221.3%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.45%22%2F%3E%3Ccircle%20cx%3D%22114%22%20cy%3D%22106%22%20r%3D%221%22%20fill%3D%22%23ffffff%22%20opacity%3D%221%22%2F%3E%3Ccircle%20cx%3D%22102%22%20cy%3D%22347%22%20r%3D%221%22%20fill%3D%22%23ffffff%22%20opacity%3D%221%22%2F%3E%3Ccircle%20cx%3D%22321%22%20cy%3D%22626%22%20r%3D%220.8%22%20fill%3D%22%23ffffff%22%20opacity%3D%221%22%2F%3E%3Ccircle%20cx%3D%22467%22%20cy%3D%22670%22%20r%3D%221.3%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.45%22%2F%3E%3Ccircle%20cx%3D%22429%22%20cy%3D%22678%22%20r%3D%220.8%22%20fill%3D%22%23ffffff%22%20opacity%3D%221%22%2F%3E%3Ccircle%20cx%3D%22402%22%20cy%3D%22206%22%20r%3D%221.8%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.65%22%2F%3E%3Ccircle%20cx%3D%22224%22%20cy%3D%22653%22%20r%3D%221.3%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.45%22%2F%3E%3Ccircle%20cx%3D%22412%22%20cy%3D%22407%22%20r%3D%221.8%22%20fill%3D%22%23ffffff%22%20opacity%3D%221%22%2F%3E%3Ccircle%20cx%3D%22382%22%20cy%3D%2288%22%20r%3D%221%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.65%22%2F%3E%3Ccircle%20cx%3D%2267%22%20cy%3D%2230%22%20r%3D%221%22%20fill%3D%22%23ffffff%22%20opacity%3D%221%22%2F%3E%3Ccircle%20cx%3D%22414%22%20cy%3D%22673%22%20r%3D%221%22%20fill%3D%22%23ffffff%22%20opacity%3D%221%22%2F%3E%3Ccircle%20cx%3D%22338%22%20cy%3D%22360%22%20r%3D%221%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.65%22%2F%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2216%22%20r%3D%220.8%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.65%22%2F%3E%3Ccircle%20cx%3D%22224%22%20cy%3D%22201%22%20r%3D%221%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.45%22%2F%3E%3Ccircle%20cx%3D%22130%22%20cy%3D%22219%22%20r%3D%221.3%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.65%22%2F%3E%3Ccircle%20cx%3D%22393%22%20cy%3D%22602%22%20r%3D%221.3%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.85%22%2F%3E%3Ccircle%20cx%3D%22280%22%20cy%3D%22431%22%20r%3D%221%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.45%22%2F%3E%3Ccircle%20cx%3D%22467%22%20cy%3D%22364%22%20r%3D%221.8%22%20fill%3D%22%23ffffff%22%20opacity%3D%221%22%2F%3E%3Ccircle%20cx%3D%22425%22%20cy%3D%22515%22%20r%3D%221%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.65%22%2F%3E%3Ccircle%20cx%3D%22270%22%20cy%3D%22524%22%20r%3D%220.8%22%20fill%3D%22%23ffffff%22%20opacity%3D%221%22%2F%3E%3Ccircle%20cx%3D%22399%22%20cy%3D%22189%22%20r%3D%220.8%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.65%22%2F%3E%3Ccircle%20cx%3D%2290%22%20cy%3D%22146%22%20r%3D%221.8%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.45%22%2F%3E%3Ccircle%20cx%3D%22286%22%20cy%3D%2265%22%20r%3D%221.3%22%20fill%3D%22%23ffffff%22%20opacity%3D%221%22%2F%3E%3Ccircle%20cx%3D%22403%22%20cy%3D%22110%22%20r%3D%220.8%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.65%22%2F%3E%3Ccircle%20cx%3D%2299%22%20cy%3D%22285%22%20r%3D%220.8%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.45%22%2F%3E%3Ccircle%20cx%3D%22261%22%20cy%3D%22465%22%20r%3D%220.8%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.45%22%2F%3E%3Ccircle%20cx%3D%22228%22%20cy%3D%22335%22%20r%3D%221%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.85%22%2F%3E%3Ccircle%20cx%3D%22233%22%20cy%3D%22522%22%20r%3D%221.8%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.65%22%2F%3E%3Ccircle%20cx%3D%22359%22%20cy%3D%22537%22%20r%3D%221.3%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.65%22%2F%3E%3Ccircle%20cx%3D%22432%22%20cy%3D%22460%22%20r%3D%221%22%20fill%3D%22%23ffffff%22%20opacity%3D%221%22%2F%3E%3Ccircle%20cx%3D%2264%22%20cy%3D%22403%22%20r%3D%221.8%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.85%22%2F%3E%3Ccircle%20cx%3D%2239%22%20cy%3D%22689%22%20r%3D%221%22%20fill%3D%22%23ffffff%22%20opacity%3D%221%22%2F%3E%3Ccircle%20cx%3D%2239%22%20cy%3D%22219%22%20r%3D%221.3%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.45%22%2F%3E%3Ccircle%20cx%3D%22461%22%20cy%3D%22160%22%20r%3D%221.3%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.65%22%2F%3E%3Ccircle%20cx%3D%22131%22%20cy%3D%22142%22%20r%3D%221.8%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.65%22%2F%3E%3Ccircle%20cx%3D%22384%22%20cy%3D%2298%22%20r%3D%221.8%22%20fill%3D%22%23ffffff%22%20opacity%3D%221%22%2F%3E%3Ccircle%20cx%3D%2285%22%20cy%3D%22685%22%20r%3D%221%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.65%22%2F%3E%3Ccircle%20cx%3D%22363%22%20cy%3D%22443%22%20r%3D%221.8%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.85%22%2F%3E%3Ccircle%20cx%3D%22217%22%20cy%3D%22202%22%20r%3D%221.3%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.85%22%2F%3E%3Ccircle%20cx%3D%2249%22%20cy%3D%22376%22%20r%3D%220.8%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.85%22%2F%3E%3Ccircle%20cx%3D%22285%22%20cy%3D%22471%22%20r%3D%221.8%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.45%22%2F%3E%3Ccircle%20cx%3D%22198%22%20cy%3D%22341%22%20r%3D%221.3%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.45%22%2F%3E%3Ccircle%20cx%3D%2259%22%20cy%3D%22236%22%20r%3D%220.8%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.45%22%2F%3E%3Ccircle%20cx%3D%22137%22%20cy%3D%22280%22%20r%3D%220.8%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.65%22%2F%3E%3Ccircle%20cx%3D%22140%22%20cy%3D%22134%22%20r%3D%221.8%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.85%22%2F%3E%3Ccircle%20cx%3D%22209%22%20cy%3D%22154%22%20r%3D%221.8%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.85%22%2F%3E%3Ccircle%20cx%3D%2247%22%20cy%3D%22287%22%20r%3D%220.8%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.65%22%2F%3E%3Ccircle%20cx%3D%22219%22%20cy%3D%2276%22%20r%3D%221.3%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.45%22%2F%3E%3Ccircle%20cx%3D%22326%22%20cy%3D%2292%22%20r%3D%221.3%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.45%22%2F%3E%3Ccircle%20cx%3D%22313%22%20cy%3D%22229%22%20r%3D%220.8%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.85%22%2F%3E%3Ccircle%20cx%3D%22443%22%20cy%3D%22126%22%20r%3D%221.8%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.45%22%2F%3E%3Ccircle%20cx%3D%22175%22%20cy%3D%22568%22%20r%3D%221.8%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.85%22%2F%3E%3Ccircle%20cx%3D%22320%22%20cy%3D%22134%22%20r%3D%220.8%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.65%22%2F%3E%3Ccircle%20cx%3D%2258%22%20cy%3D%22167%22%20r%3D%221.3%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.45%22%2F%3E%3Ccircle%20cx%3D%2294%22%20cy%3D%22208%22%20r%3D%221.3%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.85%22%2F%3E%3Ccircle%20cx%3D%22273%22%20cy%3D%22212%22%20r%3D%221.3%22%20fill%3D%22%23ffffff%22%20opacity%3D%221%22%2F%3E%3Ccircle%20cx%3D%22258%22%20cy%3D%22690%22%20r%3D%221%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.85%22%2F%3E%3Ccircle%20cx%3D%22179%22%20cy%3D%2220%22%20r%3D%221.3%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.45%22%2F%3E%3Ccircle%20cx%3D%229%22%20cy%3D%2220%22%20r%3D%221%22%20fill%3D%22%23ffffff%22%20opacity%3D%221%22%2F%3E%3Ccircle%20cx%3D%22127%22%20cy%3D%22459%22%20r%3D%220.8%22%20fill%3D%22%23ffffff%22%20opacity%3D%221%22%2F%3E%3Ccircle%20cx%3D%22338%22%20cy%3D%22508%22%20r%3D%221.8%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.85%22%2F%3E%3Ccircle%20cx%3D%22354%22%20cy%3D%22222%22%20r%3D%221%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.85%22%2F%3E%3Ccircle%20cx%3D%22103%22%20cy%3D%22653%22%20r%3D%221%22%20fill%3D%22%23ffffff%22%20opacity%3D%221%22%2F%3E%3Ccircle%20cx%3D%22179%22%20cy%3D%2257%22%20r%3D%221%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.45%22%2F%3E%3Ccircle%20cx%3D%2238%22%20cy%3D%22642%22%20r%3D%221.3%22%20fill%3D%22%23ffffff%22%20opacity%3D%221%22%2F%3E%3Ccircle%20cx%3D%2285%22%20cy%3D%2258%22%20r%3D%220.8%22%20fill%3D%22%23ffffff%22%20opacity%3D%221%22%2F%3E%3Ccircle%20cx%3D%22447%22%20cy%3D%22520%22%20r%3D%221.3%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.65%22%2F%3E%3Ccircle%20cx%3D%22356%22%20cy%3D%22302%22%20r%3D%220.8%22%20fill%3D%22%23ffffff%22%20opacity%3D%221%22%2F%3E%3Ccircle%20cx%3D%2296%22%20cy%3D%22163%22%20r%3D%221.3%22%20fill%3D%22%23ffffff%22%20opacity%3D%221%22%2F%3E%3Ccircle%20cx%3D%223%22%20cy%3D%22271%22%20r%3D%221.3%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.85%22%2F%3E%3Ccircle%20cx%3D%22282%22%20cy%3D%22333%22%20r%3D%221%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.45%22%2F%3E%3Ccircle%20cx%3D%22453%22%20cy%3D%22318%22%20r%3D%221%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.85%22%2F%3E%3Ccircle%20cx%3D%2295%22%20cy%3D%223%22%20r%3D%221.3%22%20fill%3D%22%23ffffff%22%20opacity%3D%221%22%2F%3E%3Ccircle%20cx%3D%2244%22%20cy%3D%22488%22%20r%3D%221.3%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.65%22%2F%3E%3Ccircle%20cx%3D%22129%22%20cy%3D%22518%22%20r%3D%220.8%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.45%22%2F%3E%3Ccircle%20cx%3D%22137%22%20cy%3D%2293%22%20r%3D%221%22%20fill%3D%22%23ffffff%22%20opacity%3D%221%22%2F%3E%3Ccircle%20cx%3D%22302%22%20cy%3D%2244%22%20r%3D%221.8%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.45%22%2F%3E%3Ccircle%20cx%3D%22155%22%20cy%3D%22313%22%20r%3D%221%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.45%22%2F%3E%3Ccircle%20cx%3D%22301%22%20cy%3D%22543%22%20r%3D%221%22%20fill%3D%22%23ffffff%22%20opacity%3D%221%22%2F%3E%3Ccircle%20cx%3D%22393%22%20cy%3D%22335%22%20r%3D%221.8%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.65%22%2F%3E%3Ccircle%20cx%3D%22147%22%20cy%3D%22635%22%20r%3D%221%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.45%22%2F%3E%3Ccircle%20cx%3D%22424%22%20cy%3D%22527%22%20r%3D%221.8%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.65%22%2F%3E%3Ccircle%20cx%3D%22467%22%20cy%3D%22538%22%20r%3D%220.8%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.65%22%2F%3E%3Ccircle%20cx%3D%2245%22%20cy%3D%2233%22%20r%3D%220.8%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.65%22%2F%3E%3Ccircle%20cx%3D%22328%22%20cy%3D%22371%22%20r%3D%220.8%22%20fill%3D%22%23ffffff%22%20opacity%3D%221%22%2F%3E%3Ccircle%20cx%3D%22429%22%20cy%3D%22464%22%20r%3D%220.8%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.45%22%2F%3E%3Ccircle%20cx%3D%22322%22%20cy%3D%22546%22%20r%3D%221%22%20fill%3D%22%23ffffff%22%20opacity%3D%221%22%2F%3E%3Ccircle%20cx%3D%22137%22%20cy%3D%225%22%20r%3D%221.8%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.45%22%2F%3E%0A%3Ccircle%20cx%3D%22388%22%20cy%3D%22118%22%20r%3D%2286%22%20fill%3D%22url%28%23glow%29%22%2F%3E%0A%3Ccircle%20cx%3D%22388%22%20cy%3D%22118%22%20r%3D%2246%22%20fill%3D%22url%28%23earth%29%22%2F%3E%0A%3Cg%20clip-path%3D%22url%28%23ec%29%22%3E%0A%3Cpath%20d%3D%22M352%2092%20q18-16%2034-6%20q14%208%204%2020%20q-12%2012-30%206%20q-16-6-8-20Z%22%20fill%3D%22%234caf7d%22%20opacity%3D%22.9%22%2F%3E%0A%3Cpath%20d%3D%22M392%20128%20q22-8%2034%206%20q10%2014-6%2024%20q-20%2010-32-6%20q-8-16%204-24Z%22%20fill%3D%22%233d9e6e%22%20opacity%3D%22.9%22%2F%3E%0A%3Cpath%20d%3D%22M348%20140%20q12-4%2018%206%20q4%2012-10%2016%20q-14%202-16-10%20q0-10%208-12Z%22%20fill%3D%22%2357b884%22%20opacity%3D%22.85%22%2F%3E%0A%3Cg%20fill%3D%22%23ffffff%22%20opacity%3D%22.75%22%3E%0A%3Cellipse%20cx%3D%22368%22%20cy%3D%2286%22%20rx%3D%2226%22%20ry%3D%226%22%2F%3E%3Cellipse%20cx%3D%22404%22%20cy%3D%22112%22%20rx%3D%2230%22%20ry%3D%227%22%2F%3E%0A%3Cellipse%20cx%3D%22372%22%20cy%3D%22146%22%20rx%3D%2224%22%20ry%3D%226%22%2F%3E%3Cellipse%20cx%3D%22414%22%20cy%3D%22150%22%20rx%3D%2218%22%20ry%3D%225%22%2F%3E%0A%3C%2Fg%3E%0A%3Cpath%20d%3D%22M342%20118%20a46%2046%200%200%201%2092%200%20a58%2058%200%200%201-92%200Z%22%20fill%3D%22%2304101f%22%20opacity%3D%22.28%22%2F%3E%0A%3C%2Fg%3E%0A%3Ccircle%20cx%3D%22388%22%20cy%3D%22118%22%20r%3D%2246%22%20fill%3D%22none%22%20stroke%3D%22%23a8d4ff%22%20stroke-opacity%3D%22.65%22%20stroke-width%3D%221.6%22%2F%3E%0A%3Cpath%20d%3D%22M0%20800%20Q120%20758%20250%20786%20Q380%20812%20480%20778%20L480%20960%20L0%20960Z%22%20fill%3D%22url%28%23moon%29%22%2F%3E%0A%3Cpath%20d%3D%22M0%20800%20Q120%20758%20250%20786%20Q380%20812%20480%20778%22%20fill%3D%22none%22%20stroke%3D%22%23d7d8de%22%20stroke-width%3D%222.4%22%20opacity%3D%22.8%22%2F%3E%0A%3Cellipse%20cx%3D%2260%22%20cy%3D%22860%22%20rx%3D%2234%22%20ry%3D%229%22%20fill%3D%22%236f7076%22%20opacity%3D%22.55%22%2F%3E%3Cellipse%20cx%3D%2260%22%20cy%3D%22858%22%20rx%3D%2227%22%20ry%3D%226%22%20fill%3D%22%2383848a%22%20opacity%3D%22.6%22%2F%3E%3Cellipse%20cx%3D%22170%22%20cy%3D%22905%22%20rx%3D%2246%22%20ry%3D%2212%22%20fill%3D%22%236f7076%22%20opacity%3D%22.55%22%2F%3E%3Cellipse%20cx%3D%22170%22%20cy%3D%22903%22%20rx%3D%2237%22%20ry%3D%228%22%20fill%3D%22%2383848a%22%20opacity%3D%22.6%22%2F%3E%3Cellipse%20cx%3D%22300%22%20cy%3D%22855%22%20rx%3D%2226%22%20ry%3D%227%22%20fill%3D%22%236f7076%22%20opacity%3D%22.55%22%2F%3E%3Cellipse%20cx%3D%22300%22%20cy%3D%22853%22%20rx%3D%2221%22%20ry%3D%225%22%20fill%3D%22%2383848a%22%20opacity%3D%22.6%22%2F%3E%3Cellipse%20cx%3D%22410%22%20cy%3D%22900%22%20rx%3D%2252%22%20ry%3D%2213%22%20fill%3D%22%236f7076%22%20opacity%3D%22.55%22%2F%3E%3Cellipse%20cx%3D%22410%22%20cy%3D%22898%22%20rx%3D%2242%22%20ry%3D%229%22%20fill%3D%22%2383848a%22%20opacity%3D%22.6%22%2F%3E%3Cellipse%20cx%3D%22240%22%20cy%3D%22940%22%20rx%3D%2260%22%20ry%3D%2214%22%20fill%3D%22%236f7076%22%20opacity%3D%22.55%22%2F%3E%3Cellipse%20cx%3D%22240%22%20cy%3D%22938%22%20rx%3D%2248%22%20ry%3D%2210%22%20fill%3D%22%2383848a%22%20opacity%3D%22.6%22%2F%3E%3Cellipse%20cx%3D%2290%22%20cy%3D%22945%22%20rx%3D%2240%22%20ry%3D%2210%22%20fill%3D%22%236f7076%22%20opacity%3D%22.55%22%2F%3E%3Cellipse%20cx%3D%2290%22%20cy%3D%22943%22%20rx%3D%2232%22%20ry%3D%227%22%20fill%3D%22%2383848a%22%20opacity%3D%22.6%22%2F%3E%0A%3C%2Fsvg%3E")';
@@ -2812,7 +2815,7 @@
     });
   }
   loadExhibitionState();
-  /* test 7.6: 친구1·친구3 always keep a masterpiece up today, even on a
+  /* test 7.7: 친구1·친구3 always keep a masterpiece up today, even on a
      fresh device/GitHub where saved state has an empty today */
   (() => {
     const todayEx = exhibitions[TODAY_DATE];
@@ -2994,7 +2997,7 @@
   }
 
   function computeFittedFrameSize(natW, natH, maxW, maxH, isFrameless) {
-    /* test 7.6: portrait frames keep a minimum width (mat) so the
+    /* test 7.7: portrait frames keep a minimum width (mat) so the
        neighbouring slide always peeks in from the side */
     const padBorder = isFrameless ? 0 : 32;
     const innerMaxW = Math.max(80, maxW - padBorder);
@@ -3032,7 +3035,7 @@
     const foreLight = document.getElementById('foregroundSpotlight');
     document.body.classList.toggle('frame-glow-on', spotlightId === 'frameglow');
 
-    /* test 7.6: every wall x pin-light combination is colour-graded
+    /* test 7.7: every wall x pin-light combination is colour-graded
        together. The light tint is pulled toward the wall's temperature,
        its strength follows wall luminance, and the vignette uses the
        wall's own shadow tint instead of black, so no pairing clashes. */
@@ -3054,7 +3057,7 @@
     const mr = Math.round(tr * (1 - blend) + wr * blend);
     const mg = Math.round(tg * (1 - blend) + wg * blend);
     const mb = Math.round(tb * (1 - blend) + wb * blend);
-    /* test 7.6: a real beam — bright at the top, widening and softening
+    /* test 7.7: a real beam — bright at the top, widening and softening
        as it pours down over the artwork, edges falling into shadow */
     const beam = Math.min(0.95, (0.42 + (1 - wallLum) * 0.45) * L.strength);
     const vigA = Math.min(0.66, (0.05 + (1 - wallLum) * 0.32) * L.vigK);
@@ -3064,7 +3067,7 @@
       backLight.style.background = `radial-gradient(ellipse 92% 100% at 50% 30%, rgba(${mr},${mg},${mb},${(beam*0.5).toFixed(3)}) 0%, rgba(${mr},${mg},${mb},${(beam*0.2).toFixed(3)}) 55%, rgba(${vr},${vg},${vb},${vigA.toFixed(3)}) 100%)`;
       foreLight.style.background = 'transparent';
     } else {
-      /* test 7.6: a soft oval pool of light on the wall around the frame,
+      /* test 7.7: a soft oval pool of light on the wall around the frame,
          brightest just above it, edges melting into shadow (photo look) */
       backLight.style.background =
         `radial-gradient(ellipse 78% 58% at 50% 27%, rgba(255,252,244,${(beam*0.72).toFixed(3)}) 0%, rgba(${mr},${mg},${mb},${b2}) 34%, rgba(${mr},${mg},${mb},${b4}) 62%, rgba(${vr},${vg},${vb},${vigA.toFixed(3)}) 100%),` +
@@ -3163,7 +3166,7 @@
     slideStepW = maxFrameW + (isFrameless ? 14 : 10);
     lastMaxFrameW = maxFrameW; lastMaxFrameH = maxFrameH;
     track.style.height = `${maxFrameH + 26}px`;
-    /* test 7.6: each slide is exactly its frame width + a small gap, so a
+    /* test 7.7: each slide is exactly its frame width + a small gap, so a
        portrait frame hugs the photo yet still peeks in from the side */
     const GAP = 14;
     slideWidths = items.map(item => {
@@ -3874,7 +3877,7 @@
           }
         }
         mctx.putImageData(out, 0, 0);
-        /* test 7.6: high-density room -> high-density furniture thumbnails too */
+        /* test 7.7: high-density room -> high-density furniture thumbnails too */
         const hiThumb = eqNow.special === 'special_hires';
         const TW = hiThumb ? 288 : 96, TH = hiThumb ? 216 : 72;
         const crop = document.createElement('canvas'); crop.width = TW; crop.height = TH;
@@ -4049,7 +4052,7 @@
   document.getElementById('wornPreviewOverlay').addEventListener('click', e => {
     if (e.target.id === 'wornPreviewOverlay') e.target.classList.remove('open');
   });
-  /* test 7.6: tapping 오늘의 픽 in the comment window must not dismiss
+  /* test 7.7: tapping 오늘의 픽 in the comment window must not dismiss
      the keyboard (layout jump) — keep focus on the input */
   ['pointerdown', 'mousedown', 'touchstart'].forEach(ev => {
     if (ev !== 'touchstart') document.getElementById('modalPickBtn').addEventListener(ev, e => { e.preventDefault(); }, { passive: false });
@@ -4393,7 +4396,7 @@
       const saved = localStorage.getItem(ROOM_STORAGE_KEY);
       if (saved) {
         const parsed = JSON.parse(saved);
-        if (Array.isArray(parsed) && parsed.length >= 5) { /* test 7.6: new pieces fill in with defaults */
+        if (Array.isArray(parsed) && parsed.length >= 5) { /* test 7.7: new pieces fill in with defaults */
           return DEFAULT_FURNITURE.map(def => {
             const match = parsed.find(p => p.id === def.id);
             if (!match) return { ...def };
@@ -4438,7 +4441,7 @@
     for (const item of sorted) {
       const dims = getEffectiveDims(item), pad = item.isFloor ? 0 : 1.0;
       if (u >= item.gx - pad && u <= item.gx + dims.w + pad && v >= item.gy - pad && v <= item.gy + dims.d + pad) return item;
-      /* test 7.6: tall pieces (plant/lamp/shelf) can be grabbed by their
+      /* test 7.7: tall pieces (plant/lamp/shelf) can be grabbed by their
          whole body, not just the base — screen-space box from floor to top */
       if (pt && !item.isFloor && (item.h || 0) > 4) {
         const corners = [];
@@ -4470,7 +4473,7 @@
     const hiRes = getActiveRoomEquipped().special === 'special_hires';
     ROOM_RENDER_SCALE = hiRes ? 3 : 1;
     if (canvas.width !== 128 * ROOM_RENDER_SCALE) { canvas.width = 128 * ROOM_RENDER_SCALE; canvas.height = 128 * ROOM_RENDER_SCALE; }
-    canvas.style.imageRendering = hiRes ? 'auto' : 'pixelated'; /* test 7.6: whole room incl. expansions at high density */
+    canvas.style.imageRendering = hiRes ? 'auto' : 'pixelated'; /* test 7.7: whole room incl. expansions at high density */
     const ctx = canvas.getContext('2d'); ctx.imageSmoothingEnabled = false;
     ctx.setTransform(ROOM_RENDER_SCALE, 0, 0, ROOM_RENDER_SCALE, 0, 0);
     const theme = getActiveRoomTheme();
@@ -4520,7 +4523,7 @@
     poly([isoProject(0, -1, ROOM_H), isoProject(ROOM_U, -1, ROOM_H), isoProject(ROOM_U, 0, ROOM_H), isoProject(0, 0, ROOM_H)], theme.rimRight, '#1e292b');
 
     const specialSceneIdEarly = roomEq.special && SPECIAL_ROOM_SCENES[roomEq.special] ? roomEq.special : null;
-    const isGardenCell = (cx, cy) => ROOM_EXTRA >= 1 && cx === 1 && cy === 0; /* test 7.6: garden attaches to special rooms too */
+    const isGardenCell = (cx, cy) => ROOM_EXTRA >= 1 && cx === 1 && cy === 0; /* test 7.7: garden attaches to special rooms too */
     roomCells.forEach(([cx, cy]) => {
       const u0 = cx * ROOM_CELL, v0 = cy * ROOM_CELL;
       if (isGardenCell(cx, cy)) {
@@ -4667,7 +4670,7 @@
       poly([isoProject(off + 6.2, 0, 16.5), isoProject(off + 13.8, 0, 16.5), isoProject(off + 13.8, 0, 27.5), isoProject(off + 6.2, 0, 27.5)], '#6b4423', '#1e292b');
       poly([isoProject(off + 6.55, 0, 16.95), isoProject(off + 13.45, 0, 16.95), isoProject(off + 13.45, 0, 27.05), isoProject(off + 6.55, 0, 27.05)], '#d9b48a', null);
       if (muralId === 'mural_myphoto') {
-        /* test 7.6: owner's latest submitted photo hangs in the room frame */
+        /* test 7.7: owner's latest submitted photo hangs in the room frame */
         const ownerId = getRoomOwner().id;
         let myArt = null;
         for (let di = DATES.length - 1; di >= 0 && !myArt; di--) {
@@ -4720,7 +4723,7 @@
       ctx.beginPath(); ctx.arc(sunP[0], sunP[1], ambT.id === 'evening' ? 3.4 : 2.6, 0, Math.PI * 2); ctx.fill();
     }
     if (ambW === 'cloudy' || ambW === 'rain' || ambW === 'snow') {
-      /* test 7.6: clouds stay INSIDE the glass, clipped to the pane and
+      /* test 7.7: clouds stay INSIDE the glass, clipped to the pane and
          drawn along the window plane so they never cross the frame */
       const cloudC = ambW === 'snow' ? 'rgba(255,255,255,0.92)' : 'rgba(240,244,246,0.9)';
       const pane = [isoProject(0, winV0 + 0.25, 12.25), isoProject(0, winV1 - 0.25, 12.25), isoProject(0, winV1 - 0.25, 30.75), isoProject(0, winV0 + 0.25, 30.75)];
@@ -5011,7 +5014,7 @@
           const L = 9.8, W = 6.2, B = bedLocal(it, dir, L, W), dz = bedStyle.design;
           const FT = bedStyle.frameTop, FL = bedStyle.frameLeft, FR = bedStyle.frameRight;
           const OL = 'rgba(30,41,43,0.5)'; /* soft outline: no thick black drift */
-          /* test 7.6: bed rebuilt from scratch in true depth order —
+          /* test 7.7: bed rebuilt from scratch in true depth order —
              headboard first (behind), then frame, mattress, pillow,
              blanket, footboard last. One shared footprint for all designs:
              head a0..0.6, mattress a0.6..L-0.6 b0.3..W-0.3 flush inside. */
@@ -5271,7 +5274,7 @@
       const visits = (roomVisits[ownerId] || []).filter(v => v.from !== ownerId);
       const elapsed = Date.now() - roomVisitFxStart;
       if (visits.length && roomVisitFxStart && elapsed < 4800 && !specialSceneId) {
-        const alpha = Math.max(0, 1 - Math.max(0, elapsed - 3000) / 1600); /* test 7.6: full 3s, then fade */
+        const alpha = Math.max(0, 1 - Math.max(0, elapsed - 3000) / 1600); /* test 7.7: full 3s, then fade */
         const recent = visits.slice(-1); /* one clear trail */
         recent.forEach((v, vi) => {
           const baseU = 5 + vi * 4.5, baseV = 15 - vi * 2;
@@ -5280,7 +5283,7 @@
             const fp = isoProject(fu, fv, 0.15);
             const pop = Math.min(1, Math.max(0, (elapsed - i * 260) / 220)); /* steps stamp in one by one */
             if (pop <= 0) continue;
-            /* test 7.6: crisp screen-space paw (four toes + main pad),
+            /* test 7.7: crisp screen-space paw (four toes + main pad),
                glowing cream like the reference, alternating tilt */
             ctx.save(); ctx.globalAlpha = alpha * pop;
             const ps = 1.05 + (1 - pop) * 0.5;
@@ -5343,7 +5346,7 @@
             px(dx, dy, 0.9, 1.3, 'rgba(220,238,248,0.85)');
           }
         } else if (amb.weather.id === 'petals' || amb.weather.id === 'leaves') {
-          /* test 7.6: only 2-5 petals/leaves at a time, drifting slowly
+          /* test 7.7: only 2-5 petals/leaves at a time, drifting slowly
              and randomly outside the window (no swarm) */
           const isPetal = amb.weather.id === 'petals';
           const cols = isPetal ? ['#fbcfe8', '#f9a8d4', '#f472b6', '#fce7f3'] : ['#d97706', '#b45309', '#dc2626', '#f59e0b', '#ea8c1c'];
@@ -5499,7 +5502,7 @@
     saveExhibitionState();
   }
 
-  /* ===== test 7.6: tinkerbell — very random visitor in rooms ===== */
+  /* ===== test 7.7: tinkerbell — very random visitor in rooms ===== */
   const TINKERBELL_KEY = 'daily_exhibition_tinkerbell_caught';
   let tinkerbellTimer = null, tinkerbellAnimId = null;
   function tinkerbellCaughtToday() {
@@ -5634,7 +5637,7 @@
     applyThemeAndLighting(override);
     if (override.frame) applyFrameStyle(override.frame);
     if (previewHideTimer) clearTimeout(previewHideTimer);
-    /* test 7.6: during the tutorial the 0.5s preview-hide made the whole
+    /* test 7.7: during the tutorial the 0.5s preview-hide made the whole
        screen blink on every option tap; keep the settings window steady */
     if (typeof tut !== 'undefined' && tut) return;
     settingsModal.classList.add('preview-hidden');
@@ -5648,7 +5651,7 @@
     try {
       const data = {};
       BACKUP_KEYS().forEach(k => { data[k] = localStorage.getItem(k); });
-      const payload = { app: '우리들의 하루 전시회', version: 'test 7.6', exportedAt: new Date().toISOString(), data };
+      const payload = { app: '우리들의 하루 전시회', version: 'test 7.7', exportedAt: new Date().toISOString(), data };
       const blob = new Blob([JSON.stringify(payload)], { type: 'application/json' });
       const a = document.createElement('a');
       a.href = URL.createObjectURL(blob);
@@ -6259,7 +6262,7 @@
   function renderThemeBanner() {}
 
 
-  /* ===== test 7.6: checklist, streak, reactions, weekly, onboarding ===== */
+  /* ===== test 7.7: checklist, streak, reactions, weekly, onboarding ===== */
   function streakDays(me) {
     if (!me || !me.pointLog) return 0;
     let streak = 0;
@@ -6374,7 +6377,7 @@
   const myBackupInput = document.getElementById('myBackupFileInput');
   document.getElementById('myBackupImportBtn').onclick = () => myBackupInput.click();
   myBackupInput.onchange = () => { importBackupFile(myBackupInput.files && myBackupInput.files[0]); myBackupInput.value = ''; };
-  /* test 7.6 intro: guide on black -> doors open -> home brightens */
+  /* test 7.7 intro: guide on black -> doors open -> home brightens */
   document.body.classList.add('intro-lock');
   document.getElementById('onboardOverlay').classList.add('open');
   document.getElementById('onboardClose').onclick = () => {
@@ -6428,10 +6431,12 @@
       { text: '오른쪽 위 닫기버튼 눌러주세요', target: () => $q('#closeFocusBtn'),
         done: () => !isOpen('focusOverlay') },
       { skip: () => !me().isAdmin,
-        text: () => isOpen('settingsModal') ? '여러 가지 눌러보고 ‘설정 완료’를 눌러주세요' : '설정에서 여러 가지 눌러보세요',
+        text: () => isOpen('settingsModal') ? '카테고리만 눌러보고 ‘설정 완료’를 눌러주세요' : '설정에서 카테고리를 살펴보세요',
         target: () => isOpen('settingsModal') ? $q('#adminDoneBtn') : $q('#settingsBtn'),
-        allow: () => isOpen('settingsModal') ? [$q('#settingsModal .modal-card')] : [$q('#settingsBtn')],
-        deny: '.curate-remove-btn, #backupImportBtn, #backupExportBtn', whole: () => isOpen('settingsModal') && $q('#settingsModal .modal-card'),
+        /* test 7.7: in the settings step only the category tabs and the
+           done button respond; the option items themselves are inert */
+        allow: () => isOpen('settingsModal') ? [$q('#adminTabs'), $q('#adminDoneBtn')] : [$q('#settingsBtn')],
+        whole: () => isOpen('settingsModal') && $q('#settingsModal .modal-card'),
         done: () => { if (isOpen('settingsModal')) seenSettings = true; return seenSettings && !isOpen('settingsModal'); } },
       { text: 'MY, 이곳을 눌러보세요', target: () => $q('#myBtn'), done: () => isOpen('myModal') },
       { text: () => !seenRoom ? '‘내 방’을 눌러보세요' : (!roomOk ? '가구들을 이리저리 드래그해서 배치해보세요' : '‘돌아가기’를 눌러주세요'),
@@ -6488,7 +6493,7 @@
     if (st.done()) { tut.enterNext(); if (!tut) return; st = tut.steps[tut.i]; }
     const layer = document.getElementById('tutLayer'), hole = document.getElementById('tutHole');
     const tip = document.getElementById('tutTip'), finger = document.getElementById('tutFinger');
-    /* test 7.6: write styles only when they actually change. Rewriting the
+    /* test 7.7: write styles only when they actually change. Rewriting the
        hole/tip/arrow positions every 120ms tick repainted the huge
        box-shadow dim layer each time, which read as flicker while sliding. */
     const cache = tut.cache || (tut.cache = {});
@@ -6641,7 +6646,7 @@
   renderAll();
 
   /* ---------- Language: 한국어 / 日本語 ---------- */
-  const JA_DICT = {'테스트모드입니당':'テストモードですよ〜','아무거나 다 눌러봐도 상관없음':'何を押しても大丈夫','초기화 누르면 처음 상태로 돌아감':'リセットを押すと最初の状態に戻ります','테스트 많이 해줘~~~':'たくさんテストしてね~~~','이름은 최대 3글자까지예요.':'名前は最大3文字までです。','새 이름 입력 (최대 3글자)':'新しい名前を入力（最大3文字）','팅커벨 포인트 +5 획득!':'ティンカーベルポイント +5 獲得！','전시관에 걸린 사진을 한번 눌러보세요':'展示室に掛かった写真を一度押してみてください','오른쪽 위 닫기버튼 눌러주세요':'右上の閉じるボタンを押してください','우주 테마':'宇宙テーマ','🪴 식물':'🪴 植物','봄':'春','여름':'夏','가을':'秋','겨울':'冬','전시 기록·포인트·방 꾸미기를 파일 하나로 저장해요. 가져오면 현재 기록을 덮어써요.':'展示記録・ポイント・部屋飾りを1つのファイルに保存します。読み込むと現在の記録を上書きします。','테스트 모드!!!!':'テストモード!!!!','작품 출품해보기':'作品を出品してみる','좌우 슬라이딩해서 다른작품 봐보기':'左右にスライドして他の作品を見る','설정에서 이것저것 만져보기':'設定でいろいろ触ってみる','MY를 눌러 케릭터. 방꾸미기 해보기':'MYを押してキャラクター・部屋飾りをしてみる','아이디어 인수에게 알려주기~~~!!!':'アイデアをインスに教えてね~~~!!!','확인':'確認','취소':'キャンセル','초기화':'リセット','테스트모드입니다':'テストモードです','처음상태로 되돌리겠습니까?':'最初の状態に戻しますか？','일째':'日目','주간 결산':'週間まとめ','🗓 주간 결산':'🗓 週間まとめ','백업':'バックアップ','⬇ 백업':'⬇ バックアップ','⬆ 가져오기':'⬆ インポート','⬇ 백업 내보내기':'⬇ バックアップを書き出す','⬆ 백업 가져오기':'⬆ バックアップを読み込む','전시 기록·포인트·방꾸미기를 파일 하나로 저장해요. 가져오면 현재 기록을 덮어써요.':'展示記録・ポイント・部屋飾りを1つのファイルに保存します。読み込むと現在の記録を上書きします。','이펙트':'エフェクト','🔒 정원':'🔒 庭','내 사진 액자':'私の写真フレーム','내가 출품한 최신 사진이 방 액자에 걸려요':'出品した最新の写真が部屋のフレームに飾られます','반짝반짝 이펙트':'キラキラエフェクト','캐릭터 주변에 별빛이 반짝였다 부드럽게 사라져요':'キャラクターの周りで星の光がきらめいて、やさしく消えます','하트 뿅뿅 이펙트':'ハートぽんぽんエフェクト','캐릭터 주변에 하트가 떠올랐다 사라져요':'キャラクターの周りにハートが浮かんで消えます','음표 룰루 이펙트':'音符ルルルエフェクト','캐릭터 주변에 음표가 살랑살랑 떠다녀요':'キャラクターの周りを音符がゆらゆら漂います','비눗방울 이펙트':'シャボン玉エフェクト','캐릭터 주변에 비눗방울이 몽글몽글 떠올라요':'キャラクターの周りにシャボン玉がもこもこ浮かびます','💡 조명':'💡 照明','📚 책장':'📚 本棚','조명':'照明','책장':'本棚','아직 올린 사진이 없어요':'まだアップした写真がありません','눈':'雪','빛':'光','미리보기':'プレビュー','화이트 테마':'ホワイトテーマ','다크 테마':'ダークテーマ','드라마틱 앰버':'ドラマチックアンバー','문라이트 블루':'ムーンライトブルー','프레임 글로우':'フレームグロー','끄기':'オフ','벽지·벽화':'壁紙・壁画','책상·의자':'机・椅子','정원':'庭','스페셜':'スペシャル','오늘의 픽':'今日のピック','방':'部屋','평':'評','우리들의 하루 전시회':'私たちの一日展覧会','전시회 관리자 설정':'展覧会の管理者設定','전시회 설정':'展覧会の設定','전시회 메인 제목':'展覧会のメインタイトル','전시회 영문/부제':'展覧会の英語・サブタイトル','기본 & 관리':'基本＆管理','기본 &amp; 관리':'基本＆管理','프레임':'フレーム','핀조명':'ピンスポット','글꼴':'フォント','캐릭터':'キャラクター','설정 완료':'設定完了','오늘의 주제':'今日のテーマ','이 날의 주제':'この日のテーマ','예: 오늘은 빨간 것':'例：今日は赤いもの','오늘의 픽 보이기':'今日のピックの表示','선택받은 사람에게만':'選ばれた人にだけ','모두에게 보이기':'全員に見せる','오늘의 픽은 선택받은 사람에게만 보여요.':'今日のピックは選ばれた人にだけ見えます。','오늘의 픽이 모두에게 보여요.':'今日のピックが全員に見えます。','당일 전시관 작품 큐레이팅':'当日の展示作品キュレーション','전시된 작품이 없습니다.':'展示された作品がありません。','전시된 작품이 없습니다':'展示された作品がありません','전시 내리기':'展示を下げる','벽면 테마나 액자를 선택하면 0.5초 동안 설정 창이 숨겨져 실제 전시관을 미리 볼 수 있습니다.':'壁面テーマや額縁を選ぶと0.5秒間設定画面が隠れて実際の展示室をプレビューできます。','갤러리 벽면 테마':'ギャラリー壁面テーマ','액자 프레임 스타일':'額縁フレームスタイル','조명을 선택하면 0.5초 동안 설정 창이 숨겨져 6종의 핀조명 연출을 즉시 확인할 수 있습니다.':'照明を選ぶと0.5秒間設定画面が隠れて6種のピンスポット演出をすぐ確認できます。','글꼴을 선택하면 0.5초 동안 설정 창이 숨겨져 타이틀과 명패 서체를 바로 미리 볼 수 있습니다.':'フォントを選ぶと0.5秒間設定画面が隠れてタイトルとプレートの書体をすぐプレビューできます。','트랙을 한 번 누르면 미리듣기가 재생되고, 재생 중인 트랙을 다시 누르면 즉시 정지됩니다. (다른 곡 전환 시 자동 크로스페이드)':'トラックを一度押すと試聴が再生され、再生中のトラックをもう一度押すとすぐ止まります。（曲の切替時は自動クロスフェード）','전시회 참여 멤버':'展覧会の参加メンバー','종 랜덤':'種ランダム','🎲 캐릭터 랜덤 재추첨':'🎲 キャラクター再抽選','50종 캐릭터가 새로 랜덤 배정되었습니다.':'50種のキャラクターが新しくランダムに割り当てられました。','프레임·핀조명·글꼴·BGM은':'フレーム・ピンスポット・フォント・BGMは','당일에만 적용됩니다':'当日にだけ適用されます','관리자':'管理者','오늘':'今日','읽기 전용':'読み取り専用','이전 날짜':'前の日付','다음 날짜':'次の日付','★ 전시 완성':'★ 展示完成','+ 오늘의 작품 출품하기':'+ 今日の作品を出品する','✎ 오늘의 작품 수정하기 (남은 1회)':'✎ 今日の作品を修正する（残り1回）','오늘 수정 완료 (1/1)':'今日の修正完了（1/1）','지난 전시회는 편집할 수 없습니다':'過去の展覧会は編集できません','지난 전시회는 편집할 수 없습니다.':'過去の展覧会は編集できません。','과거 날짜의 전시회는 읽기 전용으로 열람만 가능합니다.':'過去の日付の展覧会は読み取り専用で閲覧のみ可能です。','작품을 눌러 크게 감상하고, 내 캐릭터는 한줄평, 친구 캐릭터는 방 놀러 가기예요.':'作品を押して大きく鑑賞し、自分のキャラクターは一言コメント、友達のキャラクターは部屋へ遊びに行けます。','올린 작품은 오늘 딱 한 번만 수정할 수 있어요.':'投稿した作品は今日一度だけ修正できます。','오늘의 작품 수정 횟수(1회)를 모두 사용했습니다.':'今日の作品の修正回数（1回）をすべて使いました。','오늘 수정 가능 횟수(1회)를 모두 사용했습니다.':'今日の修正可能回数（1回）をすべて使いました。','오늘의 픽 ♡':'今日のピック ♡','오늘의 픽 ♥':'今日のピック ♥','★ 오늘의 명작':'★ 今日の名作','아직 미출품 작품이에요.':'まだ未出品の作品です。','내 작품은 픽할 수 없어요.':'自分の作品はピックできません。','자신의 작품에는 오늘의 픽을 누를 수 없습니다.':'自分の作品に今日のピックは押せません。','지난 날짜의 전시회는 오늘의 픽을 변경할 수 없습니다.':'過去の日付の展覧会では今日のピックを変更できません。','오늘의 픽을 취소했습니다.':'今日のピックを取り消しました。','이미 다른 작품에 누르셨습니다.':'すでに他の作品に押しています。','오늘의 픽으로 선택했습니다! ♥':'今日のピックに選びました！♥','빈 액자 · 오늘':'空の額縁 · 今日','빈 자리':'空きスペース','아직 작품이 걸리지 않은 자리예요.':'まだ作品が掛かっていない場所です。','아직 출품 전이에요. 빈 액자에 조명이 켜지길 기다리고 있어요.':'まだ出品前です。空の額縁に明かりが灯るのを待っています。','이 날의 전시 기록이 비어 있습니다.':'この日の展示記録は空です。','관람객':'観覧客','내 시점':'自分の視点','오전':'午前','오후':'午後','방금 전':'たった今','방금 수정됨':'たった今修正','오늘의 작품 출품':'今日の作品の出品','오늘의 작품 수정 (마지막 1회)':'今日の作品の修正（最後の1回）','오늘 하루 1작품을 올리고, 이후 딱 1번만 수정할 수 있습니다.':'今日1作品を投稿し、その後一度だけ修正できます。','수정하면 오늘 더 이상 변경할 수 없습니다.':'修正すると今日はもう変更できません。','사진 선택':'写真の選択','📷 사진 선택하기':'📷 写真を選ぶ','📷 사진 바꾸기':'📷 写真を変える','사진 고르기':'写真を選ぶ','액자에 걸린 모습이에요':'額縁に掛かった姿です','↻ 회전':'↻ 回転','✨ 사진 분석 추천':'✨ 写真分析おすすめ','사진 분석 추천':'写真分析おすすめ','↻ 다른 추천':'↻ 別のおすすめ','작품 제목':'作品タイトル','작품 설명':'作品の説明','예: 퇴근길 노을':'例：帰り道の夕焼け','짧은 감상을 남겨보세요':'短い感想を残してみてください','전시관에 걸기':'展示室に掛ける','수정 완료하기 (1회 소진)':'修正を完了する（1回消費）','먼저 사진을 선택해주세요.':'先に写真を選んでください。','사진을 먼저 선택해주세요.':'先に写真を選んでください。','사진을 분석할 수 없어요.':'写真を分析できません。','사진을 분석해 제목과 설명을 추천했어요.':'写真を分析してタイトルと説明をおすすめしました。','이미지 파일만 올릴 수 있어요.':'画像ファイルだけ投稿できます。','사진이 너무 커요. 15MB 이하로 올려주세요.':'写真が大きすぎます。15MB以下で投稿してください。','사진을 읽을 수 없어요. 다른 사진을 선택해주세요.':'写真を読み込めません。別の写真を選んでください。','이미지를 열 수 없어요. 다른 사진을 선택해주세요.':'画像を開けません。別の写真を選んでください。','오늘의 순간':'今日の瞬間','기록으로 남긴 하루의 장면.':'記録として残した一日の場面。','작품이 수정되었습니다. (오늘 수정 완료 1/1)':'作品が修正されました。（今日の修正完了 1/1）','오늘의 작품이 전시관에 걸렸습니다. (수정 1회 가능)':'今日の作品が展示室に掛かりました。（修正1回可能）','저장 공간이 부족해 새로고침하면 사라질 수 있어요.':'保存容量が不足して、再読み込みすると消えるかもしれません。','★ 전원 출품 완료! 오늘 전시가 완성됐어요.':'★ 全員出品完了！今日の展示が完成しました。','전원 출품 완료!':'全員出品完了！','업로드 미리보기':'アップロードプレビュー','관람 한줄평 남기기':'観覧一言コメントを残す','최대 6글자까지 입력할 수 있어요.':'最大6文字まで入力できます。','최대 6글자 입력':'最大6文字入力','한줄평 등록':'一言コメント登録','한줄평을 입력해주세요.':'一言コメントを入力してください。','한줄평이 등록되었습니다.':'一言コメントが登録されました。','지난 전시회에는 한줄평을 남길 수 없습니다.':'過去の展覧会には一言コメントを残せません。','✎평':'✎評','🏠방':'🏠部屋','작품 집중 감상':'作品の集中鑑賞','집중 감상 닫기':'集中鑑賞を閉じる','닫기':'閉じる','닫기 ×':'閉じる ×','내 개인 창':'自分の個人画面','연주회 BGM':'演奏会BGM','배경음악 토글':'背景音楽トグル','BGM 일시 정지':'BGM一時停止','BGM 정지됨':'BGM停止','■ 재생 중':'■ 再生中','▶ 재생':'▶ 再生','선택':'選択','완료':'完了','초기화':'初期化','끄기':'オフ','전체':'全体','준비 중':'準備中','무료':'無料','구매':'購入','선물':'プレゼント','선물하기':'プレゼントする','보유 중':'所持中','이미 보유 중':'すでに所持中','적용':'適用','적용 중 · 해제':'適用中 · 解除','적용 중':'適用中','미리보기':'プレビュー','장착 중':'装着中','장비':'装備','장비 해제됨':'装備解除','이름 변경':'名前変更','이름 저장하기':'名前を保存','새 이름 입력 (최대 6글자)':'新しい名前を入力（最大6文字）','이름을 입력해주세요.':'名前を入力してください。','이름이 변경되었습니다.':'名前が変更されました。','현재 내 포인트':'現在の自分のポイント','보유 포인트:':'所持ポイント：','포인트 현황':'ポイント状況','포인트 상점':'ポイントショップ','🛍️ 상점':'🛍️ ショップ','🏠 내 방':'🏠 自分の部屋','📸 내 사진 모아보기':'📸 自分の写真まとめ','내 사진 모아보기':'自分の写真まとめ','최근 7일 내가 올린 사진 · 휘리릭 콜라주':'最近7日間に投稿した写真 · くるくるコラージュ','아직 올린 사진이':'まだ投稿した写真が','없어요':'ありません','사진 출품 (+15P)':'写真出品（+15P）','관람평 작성 (개당 +3P)':'観覧コメント作成（1件+3P）','출석체크 (+10P)':'出席チェック（+10P）','오늘의 픽 (+3P)':'今日のピック（+3P）','오늘 가능':'今日可能','오늘 완료':'今日完了','개 완료':'件完了','획득!':'獲得！','보유':'所持','포인트가 부족해요.':'ポイントが不足しています。','필요, 보유':'必要、所持','캐릭터 꾸미기':'キャラクター着せ替え','캐릭터 장비 장착':'キャラクター装備装着','캐릭터 눌러서 장비 장착':'キャラクターを押して装備装着','캐릭터를 눌러 아이템을 장착하세요':'キャラクターを押してアイテムを装着してください','장착된 슬롯을 누르면 해제되고, 아래 아이템을 누르면 장착됩니다.':'装着中のスロットを押すと解除され、下のアイテムを押すと装着されます。','착용 중인 장비를 모두 초기화했습니다.':'着用中の装備をすべて初期化しました。','비어있음':'空っぽ','머리':'頭','몸':'体','다리':'脚','신발':'靴','악세사리':'アクセサリー','보유한 캐릭터 아이템이 없습니다.':'所持しているキャラクターアイテムがありません。','상점에서 구매해보세요!':'ショップで購入してみてください！','부위에 보유한 아이템이 없습니다.':'部位に所持しているアイテムがありません。','왼쪽 카테고리를 눌러 캐릭터·방 아이템을 자유롭게 꾸며보세요.':'左のカテゴリーを押してキャラクター・部屋アイテムを自由に飾ってみてください。','구매 기능은 준비 중입니다.':'購入機能は準備中です。','구매 완료! MY → 캐릭터에서 장착하세요.':'購入完了！MY → キャラクターで装着してください。','구매 및 적용 완료!':'購入と適用が完了しました！','장착 완료!':'装着完了！','장착 해제':'装着解除','누구에게 선물할까요?':'誰にプレゼントしますか？','을(를) 선물했어요 🎁':'をプレゼントしました 🎁','선물하기 🎁':'プレゼントする 🎁','이미 보유한 아이템이에요.':'すでに所持しているアイテムです。','친구':'友達','누군가':'誰か','🏠 방':'🏠 部屋','아직 출품 전이에요.':'まだ出品前です。','빈 액자에':'空の額縁に','조명이 켜지길 기다리고 있어요.':'明かりが灯るのを待っています。','언어 선택':'言語選択',
+  const JA_DICT = {'카테고리만 눌러보고 ‘설정 완료’를 눌러주세요':'カテゴリーだけ押して「設定完了」を押してください','설정에서 카테고리를 살펴보세요':'設定でカテゴリーを見てみてください','테스트모드입니당':'テストモードですよ〜','아무거나 다 눌러봐도 상관없음':'何を押しても大丈夫','초기화 누르면 처음 상태로 돌아감':'リセットを押すと最初の状態に戻ります','테스트 많이 해줘~~~':'たくさんテストしてね~~~','이름은 최대 3글자까지예요.':'名前は最大3文字までです。','새 이름 입력 (최대 3글자)':'新しい名前を入力（最大3文字）','팅커벨 포인트 +5 획득!':'ティンカーベルポイント +5 獲得！','전시관에 걸린 사진을 한번 눌러보세요':'展示室に掛かった写真を一度押してみてください','오른쪽 위 닫기버튼 눌러주세요':'右上の閉じるボタンを押してください','우주 테마':'宇宙テーマ','🪴 식물':'🪴 植物','봄':'春','여름':'夏','가을':'秋','겨울':'冬','전시 기록·포인트·방 꾸미기를 파일 하나로 저장해요. 가져오면 현재 기록을 덮어써요.':'展示記録・ポイント・部屋飾りを1つのファイルに保存します。読み込むと現在の記録を上書きします。','테스트 모드!!!!':'テストモード!!!!','작품 출품해보기':'作品を出品してみる','좌우 슬라이딩해서 다른작품 봐보기':'左右にスライドして他の作品を見る','설정에서 이것저것 만져보기':'設定でいろいろ触ってみる','MY를 눌러 케릭터. 방꾸미기 해보기':'MYを押してキャラクター・部屋飾りをしてみる','아이디어 인수에게 알려주기~~~!!!':'アイデアをインスに教えてね~~~!!!','확인':'確認','취소':'キャンセル','초기화':'リセット','테스트모드입니다':'テストモードです','처음상태로 되돌리겠습니까?':'最初の状態に戻しますか？','일째':'日目','주간 결산':'週間まとめ','🗓 주간 결산':'🗓 週間まとめ','백업':'バックアップ','⬇ 백업':'⬇ バックアップ','⬆ 가져오기':'⬆ インポート','⬇ 백업 내보내기':'⬇ バックアップを書き出す','⬆ 백업 가져오기':'⬆ バックアップを読み込む','전시 기록·포인트·방꾸미기를 파일 하나로 저장해요. 가져오면 현재 기록을 덮어써요.':'展示記録・ポイント・部屋飾りを1つのファイルに保存します。読み込むと現在の記録を上書きします。','이펙트':'エフェクト','🔒 정원':'🔒 庭','내 사진 액자':'私の写真フレーム','내가 출품한 최신 사진이 방 액자에 걸려요':'出品した最新の写真が部屋のフレームに飾られます','반짝반짝 이펙트':'キラキラエフェクト','캐릭터 주변에 별빛이 반짝였다 부드럽게 사라져요':'キャラクターの周りで星の光がきらめいて、やさしく消えます','하트 뿅뿅 이펙트':'ハートぽんぽんエフェクト','캐릭터 주변에 하트가 떠올랐다 사라져요':'キャラクターの周りにハートが浮かんで消えます','음표 룰루 이펙트':'音符ルルルエフェクト','캐릭터 주변에 음표가 살랑살랑 떠다녀요':'キャラクターの周りを音符がゆらゆら漂います','비눗방울 이펙트':'シャボン玉エフェクト','캐릭터 주변에 비눗방울이 몽글몽글 떠올라요':'キャラクターの周りにシャボン玉がもこもこ浮かびます','💡 조명':'💡 照明','📚 책장':'📚 本棚','조명':'照明','책장':'本棚','아직 올린 사진이 없어요':'まだアップした写真がありません','눈':'雪','빛':'光','미리보기':'プレビュー','화이트 테마':'ホワイトテーマ','다크 테마':'ダークテーマ','드라마틱 앰버':'ドラマチックアンバー','문라이트 블루':'ムーンライトブルー','프레임 글로우':'フレームグロー','끄기':'オフ','벽지·벽화':'壁紙・壁画','책상·의자':'机・椅子','정원':'庭','스페셜':'スペシャル','오늘의 픽':'今日のピック','방':'部屋','평':'評','우리들의 하루 전시회':'私たちの一日展覧会','전시회 관리자 설정':'展覧会の管理者設定','전시회 설정':'展覧会の設定','전시회 메인 제목':'展覧会のメインタイトル','전시회 영문/부제':'展覧会の英語・サブタイトル','기본 & 관리':'基本＆管理','기본 &amp; 관리':'基本＆管理','프레임':'フレーム','핀조명':'ピンスポット','글꼴':'フォント','캐릭터':'キャラクター','설정 완료':'設定完了','오늘의 주제':'今日のテーマ','이 날의 주제':'この日のテーマ','예: 오늘은 빨간 것':'例：今日は赤いもの','오늘의 픽 보이기':'今日のピックの表示','선택받은 사람에게만':'選ばれた人にだけ','모두에게 보이기':'全員に見せる','오늘의 픽은 선택받은 사람에게만 보여요.':'今日のピックは選ばれた人にだけ見えます。','오늘의 픽이 모두에게 보여요.':'今日のピックが全員に見えます。','당일 전시관 작품 큐레이팅':'当日の展示作品キュレーション','전시된 작품이 없습니다.':'展示された作品がありません。','전시된 작품이 없습니다':'展示された作品がありません','전시 내리기':'展示を下げる','벽면 테마나 액자를 선택하면 0.5초 동안 설정 창이 숨겨져 실제 전시관을 미리 볼 수 있습니다.':'壁面テーマや額縁を選ぶと0.5秒間設定画面が隠れて実際の展示室をプレビューできます。','갤러리 벽면 테마':'ギャラリー壁面テーマ','액자 프레임 스타일':'額縁フレームスタイル','조명을 선택하면 0.5초 동안 설정 창이 숨겨져 6종의 핀조명 연출을 즉시 확인할 수 있습니다.':'照明を選ぶと0.5秒間設定画面が隠れて6種のピンスポット演出をすぐ確認できます。','글꼴을 선택하면 0.5초 동안 설정 창이 숨겨져 타이틀과 명패 서체를 바로 미리 볼 수 있습니다.':'フォントを選ぶと0.5秒間設定画面が隠れてタイトルとプレートの書体をすぐプレビューできます。','트랙을 한 번 누르면 미리듣기가 재생되고, 재생 중인 트랙을 다시 누르면 즉시 정지됩니다. (다른 곡 전환 시 자동 크로스페이드)':'トラックを一度押すと試聴が再生され、再生中のトラックをもう一度押すとすぐ止まります。（曲の切替時は自動クロスフェード）','전시회 참여 멤버':'展覧会の参加メンバー','종 랜덤':'種ランダム','🎲 캐릭터 랜덤 재추첨':'🎲 キャラクター再抽選','50종 캐릭터가 새로 랜덤 배정되었습니다.':'50種のキャラクターが新しくランダムに割り当てられました。','프레임·핀조명·글꼴·BGM은':'フレーム・ピンスポット・フォント・BGMは','당일에만 적용됩니다':'当日にだけ適用されます','관리자':'管理者','오늘':'今日','읽기 전용':'読み取り専用','이전 날짜':'前の日付','다음 날짜':'次の日付','★ 전시 완성':'★ 展示完成','+ 오늘의 작품 출품하기':'+ 今日の作品を出品する','✎ 오늘의 작품 수정하기 (남은 1회)':'✎ 今日の作品を修正する（残り1回）','오늘 수정 완료 (1/1)':'今日の修正完了（1/1）','지난 전시회는 편집할 수 없습니다':'過去の展覧会は編集できません','지난 전시회는 편집할 수 없습니다.':'過去の展覧会は編集できません。','과거 날짜의 전시회는 읽기 전용으로 열람만 가능합니다.':'過去の日付の展覧会は読み取り専用で閲覧のみ可能です。','작품을 눌러 크게 감상하고, 내 캐릭터는 한줄평, 친구 캐릭터는 방 놀러 가기예요.':'作品を押して大きく鑑賞し、自分のキャラクターは一言コメント、友達のキャラクターは部屋へ遊びに行けます。','올린 작품은 오늘 딱 한 번만 수정할 수 있어요.':'投稿した作品は今日一度だけ修正できます。','오늘의 작품 수정 횟수(1회)를 모두 사용했습니다.':'今日の作品の修正回数（1回）をすべて使いました。','오늘 수정 가능 횟수(1회)를 모두 사용했습니다.':'今日の修正可能回数（1回）をすべて使いました。','오늘의 픽 ♡':'今日のピック ♡','오늘의 픽 ♥':'今日のピック ♥','★ 오늘의 명작':'★ 今日の名作','아직 미출품 작품이에요.':'まだ未出品の作品です。','내 작품은 픽할 수 없어요.':'自分の作品はピックできません。','자신의 작품에는 오늘의 픽을 누를 수 없습니다.':'自分の作品に今日のピックは押せません。','지난 날짜의 전시회는 오늘의 픽을 변경할 수 없습니다.':'過去の日付の展覧会では今日のピックを変更できません。','오늘의 픽을 취소했습니다.':'今日のピックを取り消しました。','이미 다른 작품에 누르셨습니다.':'すでに他の作品に押しています。','오늘의 픽으로 선택했습니다! ♥':'今日のピックに選びました！♥','빈 액자 · 오늘':'空の額縁 · 今日','빈 자리':'空きスペース','아직 작품이 걸리지 않은 자리예요.':'まだ作品が掛かっていない場所です。','아직 출품 전이에요. 빈 액자에 조명이 켜지길 기다리고 있어요.':'まだ出品前です。空の額縁に明かりが灯るのを待っています。','이 날의 전시 기록이 비어 있습니다.':'この日の展示記録は空です。','관람객':'観覧客','내 시점':'自分の視点','오전':'午前','오후':'午後','방금 전':'たった今','방금 수정됨':'たった今修正','오늘의 작품 출품':'今日の作品の出品','오늘의 작품 수정 (마지막 1회)':'今日の作品の修正（最後の1回）','오늘 하루 1작품을 올리고, 이후 딱 1번만 수정할 수 있습니다.':'今日1作品を投稿し、その後一度だけ修正できます。','수정하면 오늘 더 이상 변경할 수 없습니다.':'修正すると今日はもう変更できません。','사진 선택':'写真の選択','📷 사진 선택하기':'📷 写真を選ぶ','📷 사진 바꾸기':'📷 写真を変える','사진 고르기':'写真を選ぶ','액자에 걸린 모습이에요':'額縁に掛かった姿です','↻ 회전':'↻ 回転','✨ 사진 분석 추천':'✨ 写真分析おすすめ','사진 분석 추천':'写真分析おすすめ','↻ 다른 추천':'↻ 別のおすすめ','작품 제목':'作品タイトル','작품 설명':'作品の説明','예: 퇴근길 노을':'例：帰り道の夕焼け','짧은 감상을 남겨보세요':'短い感想を残してみてください','전시관에 걸기':'展示室に掛ける','수정 완료하기 (1회 소진)':'修正を完了する（1回消費）','먼저 사진을 선택해주세요.':'先に写真を選んでください。','사진을 먼저 선택해주세요.':'先に写真を選んでください。','사진을 분석할 수 없어요.':'写真を分析できません。','사진을 분석해 제목과 설명을 추천했어요.':'写真を分析してタイトルと説明をおすすめしました。','이미지 파일만 올릴 수 있어요.':'画像ファイルだけ投稿できます。','사진이 너무 커요. 15MB 이하로 올려주세요.':'写真が大きすぎます。15MB以下で投稿してください。','사진을 읽을 수 없어요. 다른 사진을 선택해주세요.':'写真を読み込めません。別の写真を選んでください。','이미지를 열 수 없어요. 다른 사진을 선택해주세요.':'画像を開けません。別の写真を選んでください。','오늘의 순간':'今日の瞬間','기록으로 남긴 하루의 장면.':'記録として残した一日の場面。','작품이 수정되었습니다. (오늘 수정 완료 1/1)':'作品が修正されました。（今日の修正完了 1/1）','오늘의 작품이 전시관에 걸렸습니다. (수정 1회 가능)':'今日の作品が展示室に掛かりました。（修正1回可能）','저장 공간이 부족해 새로고침하면 사라질 수 있어요.':'保存容量が不足して、再読み込みすると消えるかもしれません。','★ 전원 출품 완료! 오늘 전시가 완성됐어요.':'★ 全員出品完了！今日の展示が完成しました。','전원 출품 완료!':'全員出品完了！','업로드 미리보기':'アップロードプレビュー','관람 한줄평 남기기':'観覧一言コメントを残す','최대 6글자까지 입력할 수 있어요.':'最大6文字まで入力できます。','최대 6글자 입력':'最大6文字入力','한줄평 등록':'一言コメント登録','한줄평을 입력해주세요.':'一言コメントを入力してください。','한줄평이 등록되었습니다.':'一言コメントが登録されました。','지난 전시회에는 한줄평을 남길 수 없습니다.':'過去の展覧会には一言コメントを残せません。','✎평':'✎評','🏠방':'🏠部屋','작품 집중 감상':'作品の集中鑑賞','집중 감상 닫기':'集中鑑賞を閉じる','닫기':'閉じる','닫기 ×':'閉じる ×','내 개인 창':'自分の個人画面','연주회 BGM':'演奏会BGM','배경음악 토글':'背景音楽トグル','BGM 일시 정지':'BGM一時停止','BGM 정지됨':'BGM停止','■ 재생 중':'■ 再生中','▶ 재생':'▶ 再生','선택':'選択','완료':'完了','초기화':'初期化','끄기':'オフ','전체':'全体','준비 중':'準備中','무료':'無料','구매':'購入','선물':'プレゼント','선물하기':'プレゼントする','보유 중':'所持中','이미 보유 중':'すでに所持中','적용':'適用','적용 중 · 해제':'適用中 · 解除','적용 중':'適用中','미리보기':'プレビュー','장착 중':'装着中','장비':'装備','장비 해제됨':'装備解除','이름 변경':'名前変更','이름 저장하기':'名前を保存','새 이름 입력 (최대 6글자)':'新しい名前を入力（最大6文字）','이름을 입력해주세요.':'名前を入力してください。','이름이 변경되었습니다.':'名前が変更されました。','현재 내 포인트':'現在の自分のポイント','보유 포인트:':'所持ポイント：','포인트 현황':'ポイント状況','포인트 상점':'ポイントショップ','🛍️ 상점':'🛍️ ショップ','🏠 내 방':'🏠 自分の部屋','📸 내 사진 모아보기':'📸 自分の写真まとめ','내 사진 모아보기':'自分の写真まとめ','최근 7일 내가 올린 사진 · 휘리릭 콜라주':'最近7日間に投稿した写真 · くるくるコラージュ','아직 올린 사진이':'まだ投稿した写真が','없어요':'ありません','사진 출품 (+15P)':'写真出品（+15P）','관람평 작성 (개당 +3P)':'観覧コメント作成（1件+3P）','출석체크 (+10P)':'出席チェック（+10P）','오늘의 픽 (+3P)':'今日のピック（+3P）','오늘 가능':'今日可能','오늘 완료':'今日完了','개 완료':'件完了','획득!':'獲得！','보유':'所持','포인트가 부족해요.':'ポイントが不足しています。','필요, 보유':'必要、所持','캐릭터 꾸미기':'キャラクター着せ替え','캐릭터 장비 장착':'キャラクター装備装着','캐릭터 눌러서 장비 장착':'キャラクターを押して装備装着','캐릭터를 눌러 아이템을 장착하세요':'キャラクターを押してアイテムを装着してください','장착된 슬롯을 누르면 해제되고, 아래 아이템을 누르면 장착됩니다.':'装着中のスロットを押すと解除され、下のアイテムを押すと装着されます。','착용 중인 장비를 모두 초기화했습니다.':'着用中の装備をすべて初期化しました。','비어있음':'空っぽ','머리':'頭','몸':'体','다리':'脚','신발':'靴','악세사리':'アクセサリー','보유한 캐릭터 아이템이 없습니다.':'所持しているキャラクターアイテムがありません。','상점에서 구매해보세요!':'ショップで購入してみてください！','부위에 보유한 아이템이 없습니다.':'部位に所持しているアイテムがありません。','왼쪽 카테고리를 눌러 캐릭터·방 아이템을 자유롭게 꾸며보세요.':'左のカテゴリーを押してキャラクター・部屋アイテムを自由に飾ってみてください。','구매 기능은 준비 중입니다.':'購入機能は準備中です。','구매 완료! MY → 캐릭터에서 장착하세요.':'購入完了！MY → キャラクターで装着してください。','구매 및 적용 완료!':'購入と適用が完了しました！','장착 완료!':'装着完了！','장착 해제':'装着解除','누구에게 선물할까요?':'誰にプレゼントしますか？','을(를) 선물했어요 🎁':'をプレゼントしました 🎁','선물하기 🎁':'プレゼントする 🎁','이미 보유한 아이템이에요.':'すでに所持しているアイテムです。','친구':'友達','누군가':'誰か','🏠 방':'🏠 部屋','아직 출품 전이에요.':'まだ出品前です。','빈 액자에':'空の額縁に','조명이 켜지길 기다리고 있어요.':'明かりが灯るのを待っています。','언어 선택':'言語選択',
 '방 꾸미기':'部屋の飾り付け','🔍 방 꾸미기 미리보기':'🔍 部屋飾りプレビュー','현재 적용된 방 아이템을 미리 보는 화면입니다. (편집 불가)':'現在適用中の部屋アイテムをプレビューする画面です。（編集不可）','← 돌아가기':'← 戻る','← 전시실로':'← 展示室へ','관리자님의 1칸 방':'管理者さんの1マスの部屋','1칸 도트':'1マスドット','칸 도트':'マスドット','칸 방':'マスの部屋','🛏 침대':'🛏 ベッド','🪵 책상':'🪵 机','🪑 의자':'🪑 椅子','🪴 식물':'🪴 植木鉢','🟫 러그':'🟫 ラグ','침대':'ベッド','책상':'机','의자':'椅子','화분':'植木鉢','러그':'ラグ','가구를 선택·드래그하고 회전 버튼으로 방향을 바꿔보세요.':'家具を選んでドラッグし、回転ボタンで向きを変えてみてください。','배치 초기화':'配置を初期化','방 가구 배치가 초기화되었습니다.':'部屋の家具配置が初期化されました。','먼저 회전할 가구를 선택해주세요.':'先に回転する家具を選んでください。','회전':'回転','앞면':'正面','우측':'右側','뒷면':'背面','좌측':'左側','방명록':'芳名録','내 방 방명록':'自分の部屋の芳名録','6글자 방명록':'6文字の芳名録','남기기':'残す','아직 방명록이 없어요. 첫 6글자를 남겨보세요.':'まだ芳名録がありません。最初の6文字を残してみてください。','아직 받은 방명록이 없어요.':'まだ受け取った芳名録がありません。','친구 캐릭터를 눌러 놀러 오면 방명록을 남길 수 있어요.':'友達のキャラクターを押して遊びに来ると芳名録を残せます。','방명록을 입력해주세요.':'芳名録を入力してください。','방에 방명록을 남겼어요.':'さんの部屋に芳名録を残しました。','방에 놀러 왔어요 🏠':'さんの部屋に遊びに来ました 🏠','아침':'朝','점심':'昼','저녁':'夕方','맑음':'晴れ','흐림':'曇り','비':'雨','눈':'雪','봄':'春','여름':'夏','가을':'秋','겨울':'冬','벚꽃':'桜','낙엽':'落ち葉','벽지':'壁紙','벽화':'壁画','식물':'植物','확장':'拡張','스페셜':'スペシャル','스페셜 방 미리보기':'スペシャル部屋プレビュー','스페셜 방':'スペシャル部屋','스페셜 방을 해제하고 내 방으로 돌아왔어요.':'スペシャル部屋を解除して自分の部屋に戻りました。','내 방에':'自分の部屋に','이(가) 적용되었습니다.':'が適用されました。','다크 틸 (기본)':'ダークティール（基本）','차분하고 아늑한 기본 틸 벽면':'落ち着いた居心地のいい基本ティール壁面','화이트':'ホワイト','밝고 깨끗한 화이트 벽면':'明るく清潔なホワイト壁面','선셋 코랄':'サンセットコーラル','화사하고 따뜻한 노을빛 코랄 벽면':'華やかであたたかい夕焼け色のコーラル壁面','파스텔 핑크':'パステルピンク','러블리하고 부드러운 밀크 핑크 벽면':'ラブリーでやわらかいミルクピンク壁面','사이버 네온':'サイバーネオン','화려하고 선명한 일렉트릭 청록/네온':'華やかで鮮明なエレクトリック青緑／ネオン','미드나잇 퍼플':'ミッドナイトパープル','몽환적인 새벽 보랏빛 벽면':'夢幻的な夜明けの紫色壁面','별이 빛나는 밤':'星月夜','고흐 · 소용돌이치는 밤하늘 도트 명화':'ゴッホ · 渦巻く夜空のドット名画','진주 귀걸이 소녀':'真珠の耳飾りの少女','베르메르 · 푸른 터번과 진주 도트 명화':'フェルメール · 青いターバンと真珠のドット名画','가나가와 해변의 큰 파도':'神奈川沖浪裏','호쿠사이 · 발톱 같은 파도와 후지산 도트 명화':'北斎 · 爪のような波と富士山のドット名画','모나리자':'モナ・リザ','다 빈치 · 신비로운 미소의 도트 명화':'ダ・ヴィンチ · 神秘的な微笑みのドット名画','해바라기':'ひまわり','고흐 · 노란 꽃병 가득 해바라기 도트 명화':'ゴッホ · 黄色い花瓶いっぱいのひまわりのドット名画','절규':'叫び','뭉크 · 붉은 하늘 아래 절규 도트 명화':'ムンク · 赤い空の下の叫びのドット名画','원목 슬랫 침대':'木製スラットベッド','세로 살 헤드보드와 원목 기둥 침대':'縦桟ヘッドボードと木の柱のベッド','서랍 수납 침대':'引き出し収納ベッド','낮은 헤드보드와 옆면 서랍 수납 침대':'低いヘッドボードと側面引き出し収納ベッド','구름 헤드보드 침대':'雲ヘッドボードベッド','몽글몽글 구름 모양 헤드보드 침대':'もくもく雲の形のヘッドボードベッド','캐노피 침대':'天蓋ベッド','네 기둥과 얇은 커튼의 공주님 캐노피':'四本柱と薄いカーテンのお姫様天蓋','통나무 오두막 침대':'丸太小屋ベッド','굵은 통나무 프레임의 숲속 오두막 침대':'太い丸太フレームの森の小屋ベッド','아치 벨벳 침대':'アーチベルベットベッド','높은 아치형 벨벳 헤드보드 침대':'高いアーチ型ベルベットヘッドボードベッド','원목 모니터 책상':'木製モニター机','모니터와 스탠드 조명이 있는 원목 책상':'モニターとスタンド照明のある木製机','슬림 노트북 책상':'スリムノートパソコン机','얇은 상판과 헤어핀 다리, 노트북 책상':'薄い天板とヘアピン脚、ノートパソコン机','듀얼모니터 게이밍 책상':'デュアルモニターゲーミング机','듀얼 모니터와 LED, 본체까지 있는 게이밍 책상':'デュアルモニターとLED、本体まであるゲーミング机','서랍 클래식 책상':'引き出しクラシック机','양쪽 서랍장과 책 더미가 있는 엔틱 책상':'両側の引き出しと本の山のあるアンティーク机','둥근 거울 화장대':'丸い鏡のドレッサー','동그란 거울과 화장품이 놓인 화장대':'丸い鏡と化粧品が置かれたドレッサー','이젤 작업 책상':'イーゼル作業机','캔버스와 물감이 놓인 화가 작업 책상':'キャンバスと絵の具が置かれた画家の作業机','직조 스트라이프 러그':'織りストライプラグ','결이 보이는 베이지 직조 줄무늬 러그':'織り目が見えるベージュのストライプラグ','체크 원형 러그':'チェック円形ラグ','바둑판 체크 패턴의 원형 러그':'市松チェック柄の円形ラグ','페르시안 메달리온 러그':'ペルシャンメダリオンラグ','가운데 다이아 문양의 빈티지 페르시안 러그':'中央にダイヤ模様のヴィンテージペルシャンラグ','도트 원형 러그':'ドット円形ラグ','동글동글 물방울 도트 원형 러그':'まるまる水玉ドット円形ラグ','지오메트릭 러그':'ジオメトリックラグ','삼각형이 이어지는 모던 기하학 러그':'三角形がつながるモダン幾何学ラグ','꽃잎 러그':'花びらラグ','활짝 핀 꽃 모양의 로즈 핑크 러그':'満開の花の形のローズピンクラグ','몬스테라 테라코타':'モンステラテラコッタ','갈라진 큰 잎의 테라코타 화분':'切れ込みのある大きな葉のテラコッタ鉢','꽃 핀 선인장':'花の咲いたサボテン','머리에 작은 꽃이 핀 둥근 화분 선인장':'頭に小さな花が咲いた丸い鉢のサボテン','벚꽃 분재':'桜盆栽','납작한 분재 화분에 핀 벚꽃 나무':'平たい盆栽鉢に咲いた桜の木','튤립 삼총사':'チューリップ三銃士','줄무늬 화분에 나란히 핀 튤립 세 송이':'ストライプ鉢に並んで咲いたチューリップ三輪','키다리 대나무':'のっぽ竹','높은 화분에 곧게 뻗은 대나무 세 줄기':'高い鉢にまっすぐ伸びた竹三本','장미 부케 화분':'バラブーケ鉢','리본 화분에 풍성하게 핀 장미 부케':'リボン鉢に豊かに咲いたバラブーケ','기본 1칸 방':'基本1マスの部屋','아늑한 기본 방 한 칸이에요':'居心地のいい基本の部屋一マスです','정원 확장':'庭の拡張','방 오른쪽에 작은 정원이 붙어요 (총 2칸)':'部屋の右に小さな庭が付きます（計2マス）','2칸 확장':'2マス拡張','오른쪽과 왼쪽에 빈방이 하나씩 붙어요 (총 3칸)':'右と左に空き部屋が一つずつ付きます（計3マス）','3칸 확장':'3マス拡張','아래쪽까지 붙어 딱 정사각형 4칸 방이 돼요':'下まで付いてちょうど正方形4マスの部屋になります','가을 아틀리에':'秋のアトリエ','단풍나무와 작업실이 있는 가을 방':'紅葉の木と作業室のある秋の部屋','펜트하우스 풀':'ペントハウスプール','수영장이 딸린 화려한 펜트하우스':'プール付きの華やかなペントハウス','트리하우스':'ツリーハウス','숲속 나무 위에 지은 아지트':'森の木の上に建てたアジト','고밀도 기본 방':'高密度の基本部屋','기본 방 디자인 그대로, 도트 밀도만 3배로 촘촘하게':'基本部屋のデザインそのまま、ドット密度だけ3倍に細かく','공동 장식':'共同装飾','크리스마스트리':'クリスマスツリー','전시실 왼쪽에 세우는 우리들의 트리':'展示室の左に立てる私たちのツリー','전구 가랜드':'電球ガーランド','액자 위에 반짝이는 전구를 걸어요':'額縁の上にきらめく電球を掛けます','눈사람':'雪だるま','전시실 오른쪽에서 반겨주는 눈사람':'展示室の右で迎えてくれる雪だるま','다 같이 포인트를 모아 전시실을 꾸며요. 한 사람당':'みんなでポイントを集めて展示室を飾ります。一人あたり','씩 보탤 수 있고, 목표를 채우면 전시실에 바로 걸려요.':'ずつ出すことができ、目標を満たすと展示室にすぐ掛かります。','우리들의 장식':'私たちの装飾','보탠 사람:':'出した人：','아직 아무도 안 보탰어요':'まだ誰も出していません','P 보태기':'P 出す','P 보탰어요':'P 出しました','전시 중 · 치우기':'展示中 · 片付ける','전시하기':'展示する',
 '화이트 갤러리':'ホワイトギャラリー','다크 뮤지엄':'ダークミュージアム','웜 베이지':'ウォームベージュ','콘크리트 그레이':'コンクリートグレー','세이지 그린':'セージグリーン','미드나잇 네이비':'ミッドナイトネイビー','모던 블랙':'モダンブラック','내추럴 우드':'ナチュラルウッド','클래식 골드':'クラシックゴールド','퓨어 화이트':'ピュアホワイト','실버 메탈':'シルバーメタル','프레임리스':'フレームレス','조명 없음':'照明なし','웜 화이트':'ウォームホワイト','따뜻한 기본 갤러리 조명':'あたたかい基本ギャラリー照明','내추럴 화이트':'ナチュラルホワイト','자연스러운 백색':'自然な白色','드라마틱 앰버':'ドラマチックアンバー','깊고 은은한 호박색 집중':'深くほのかな琥珀色の集中','소프트 아이보리':'ソフトアイボリー','부드러운 미색 조명':'やわらかい生成り色の照明','문라이트 블루':'ムーンライトブルー','차분한 새벽빛 푸른 조명':'穏やかな夜明けの青い照明','고운 바탕':'コウンバタン','클래식 전시체':'クラシック展示体','고운 돋움':'コウンドドゥム','깔끔한 현대체':'すっきりした現代体','나눔 명조':'ナヌム明朝','격식 있는 명조':'格式のある明朝','개구쟁이 손글씨':'いたずら手書き','따뜻한 기록체':'あたたかい記録体','동글동글체':'まるまる体','둥근 감성체':'丸い感性体','모던 산스':'モダンサンズ','미니멀 고딕':'ミニマルゴシック','햇살 머무는 전시회':'日差しの留まる展覧会','몽실이 창작 피아노곡 · 잔잔한 선율과 아르페지오':'モンシル創作ピアノ曲 · 穏やかな旋律とアルペジオ','파헬벨의 캐논 (피아노)':'パッヘルベルのカノン（ピアノ）','익숙한 캐논 선율을 피아노 연주로':'馴染みのカノンの旋律をピアノ演奏で','달빛 아래 작은 방':'月明かりの下の小さな部屋','몽실이 창작 피아노곡 · 밤의 왈츠, 차분하고 몽환적인 느낌':'モンシル創作ピアノ曲 · 夜のワルツ、穏やかで夢幻的な感じ','쥐':'ねずみ','소':'うし','호랑이':'とら','토끼':'うさぎ','용':'りゅう','뱀':'へび','말':'うま','양':'ひつじ','원숭이':'さる','닭':'にわとり','개':'いぬ','돼지':'ぶた','펭귄':'ペンギン','새':'とり','고양이':'ねこ','사자':'ライオン','코끼리':'ぞう','여우':'きつね','곰':'くま','늑대':'おおかみ','판다':'パンダ','코알라':'コアラ','수달':'かわうそ','사슴':'しか','다람쥐':'りす','고슴도치':'はりねずみ','너구리':'たぬき','부엉이':'ふくろう','돌고래':'いるか','거북이':'かめ','햄스터':'ハムスター','기린':'キリン','하마':'カバ','악어':'ワニ','캥거루':'カンガルー','코뿔소':'サイ','얼룩말':'シマウマ','오리':'アヒル','백조':'白鳥','플라밍고':'フラミンゴ','공작':'クジャク','문어':'タコ','해파리':'クラゲ','상어':'サメ','고래':'クジラ','바다표범':'アザラシ','북극곰':'シロクマ','레서판다':'レッサーパンダ','미어캣':'ミーアキャット','알파카':'アルパカ','베레모':'ベレー帽','감성 가득한 화가의 네이비 베레모':'感性たっぷりの画家のネイビーベレー帽','비니':'ビーニー','따뜻한 오렌지 폼폼 니트 비니':'あたたかいオレンジポンポンニットビーニー','밀짚모자':'麦わら帽子','햇살 좋은 날 어울리는 여름 모자':'日差しのいい日に似合う夏の帽子','미니 왕관':'ミニ王冠','오늘의 베스트 작가 전용 왕관':'今日のベスト作家専用王冠','마법사 모자':'魔法使いの帽子','별이 빛나는 보랏빛 마법 모자':'星が輝く紫色の魔法帽子','새싹 머리핀':'芽のヘアピン','통통 튀는 귀여운 초록 새싹':'ぴょんぴょん跳ねるかわいい緑の芽','리본 핀':'リボンピン','사랑스러운 핑크 포인트 리본':'愛らしいピンクポイントリボン','별핀':'星ピン','머리 옆에 반짝이는 미니 별핀':'頭の横できらめくミニ星ピン','데님 자켓':'デニムジャケット','캐주얼한 청자켓 아우터':'カジュアルなデニムジャケットアウター','니트 조끼':'ニットベスト','단정한 그린 아가일 니트 조끼':'きちんとしたグリーンアーガイルニットベスト','멜빵 바지':'サロペット','귀여운 노란 단추 멜빵 데님':'かわいい黄色いボタンサロペットデニム','우주복 상의':'宇宙服トップス','귀여운 컬러 버튼 우주복':'かわいいカラーボタン宇宙服','노란 우비':'黄色いレインコート','비 오는 날 딱 맞는 상큼한 우비':'雨の日にぴったりの爽やかなレインコート','체크 망토':'チェックマント','클래식한 브라운 체크 숏 망토':'クラシックなブラウンチェックショートマント','빨간 목도리':'赤いマフラー','겨울 전시회에 어울리는 니트 머플러':'冬の展覧会に似合うニットマフラー','슬랙스':'スラックス','깔끔하고 단정한 차콜 슬랙스':'すっきりきちんとしたチャコールスラックス','데님 반바지':'デニムショートパンツ','편안하고 캐주얼한 인디고 데님':'楽でカジュアルなインディゴデニム','체크 바지':'チェックパンツ','단정한 베이지 타탄 체크 팬츠':'きちんとしたベージュタータンチェックパンツ','카고 바지':'カーゴパンツ','포켓이 돋보이는 카키 카고 팬츠':'ポケットが際立つカーキカーゴパンツ','트레이닝 바지':'トレーニングパンツ','활동성 좋은 블랙 삼선 트레이닝':'活動性いいブラック三本線トレーニング','구두':'革靴','깔끔하고 격식 있는 다크 구두':'すっきり格式のあるダーク革靴','빨간 스니커즈':'赤いスニーカー','발끝에 포인트를 주는 레드 운동화':'つま先にポイントを与えるレッドスニーカー','슬리퍼':'スリッパ','가볍고 시원한 스카이 블루 슬리퍼':'軽くて涼しいスカイブルースリッパ','노란 장화':'黄色い長靴','물웅덩이도 거뜬한 옐로우 장화':'水たまりも平気なイエロー長靴','가죽 부츠':'革ブーツ','튼튼하고 멋스러운 다크 브라운 부츠':'丈夫でおしゃれなダークブラウンブーツ','컨버스':'コンバース','어떤 옷에도 잘 맞는 블랙 캔버스화':'どんな服にも合うブラックキャンバスシューズ','천사 날개':'天使の翼','등 뒤에서 활짝 펴지는 하얀 날개':'背中で大きく広がる白い翼','꼬리 리본':'しっぽリボン','꼬리 끝에 묶은 분홍 리본':'しっぽの先に結んだピンクリボン','빨간 풍선':'赤い風船','뒤에서 둥실둥실 따라오는 풍선':'後ろでふわふわ付いてくる風船','미니 백팩':'ミニバックパック','산책길에 매기 좋은 오렌지 백팩':'散歩道に背負うのにいいオレンジバックパック','헤드폰':'ヘッドホン','음악 감상에 딱 맞는 핑크 헤드폰':'音楽鑑賞にぴったりのピンクヘッドホン','이모티콘':'絵文字','따뜻한 하트 팩':'あたたかいハートパック','작품 감상용 미니 하트 이모티콘':'作品鑑賞用ミニハート絵文字','기립 박수 팩':'スタンディング拍手パック','명작 출품 시 띄우는 축하 이모티콘':'名作出品時に出すお祝い絵文字','반짝 감동 팩':'きらめき感動パック','한줄평 말풍선 옆 반짝임 효과':'一言コメント吹き出しの横のきらめき効果','티타임 감성 팩':'ティータイム感性パック','오후의 여유를 담은 카페 이모티콘':'午後の余裕を込めたカフェ絵文字','님의 작품을 감상 중입니다.':'さんの作品を鑑賞中です。','님의 빈 액자입니다.':'さんの空の額縁です。','님의 자리':'さんの場所','님에게':'さんに','님의':'さんの','님,':'さん、','님 ':'さん ','님':'さん','인) ·':'人）·','종 랜덤':'種ランダム',
 };
@@ -6692,7 +6697,7 @@
   }
   function applyLanguage() {
     document.documentElement.lang = currentLang === 'ja' ? 'ja' : 'ko';
-    document.title = currentLang === 'ja' ? 'test 7.6 - 私たちの一日展覧会' : 'test 7.6 - 우리들의 하루 전시회';
+    document.title = currentLang === 'ja' ? 'test 7.7 - 私たちの一日展覧会' : 'test 7.7 - 우리들의 하루 전시회';
     document.getElementById('langModalTitle').textContent = currentLang === 'ja' ? '言語選択' : '언어 선택';
     document.getElementById('langKoBtn').classList.toggle('selected', currentLang === 'ko');
     document.getElementById('langJaBtn').classList.toggle('selected', currentLang === 'ja');
