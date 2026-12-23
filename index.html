@@ -1321,11 +1321,93 @@
     .test-reset-btns button { flex:1; padding:11px 0; border-radius:12px; border:none; font-size:14px; font-weight:800; cursor:pointer; }
     #testResetCancel { background:#e4e4e7; color:#27272a; }
     #testResetConfirm { background:#dc2626; color:#fff; }
+
+    /* ===== update: scroll fix ===== */
+    #shopModal .modal-card { height: min(92dvh, 760px); max-height: 92dvh; }
+    #shopTabContent { display:flex; flex-direction:column; touch-action:pan-y; padding-bottom:0; }
+    #shopTabContent > * { flex:0 0 auto; }
+    #shopTabContent > .shop-split-layout { flex:1 1 0; height:auto; min-height:200px; grid-template-rows:minmax(0,1fr); }
+    .shop-split-layout .shop-sidebar, .shop-split-layout .shop-grid { min-height:0; height:100%; overflow-y:auto; touch-action:pan-y; padding-bottom:28px; }
+    #equipModal .modal-card { max-height:94dvh; overflow-y:auto; touch-action:pan-y; }
+    #equipModal .equip-inv-scroll { flex:1 0 170px; height:170px; max-height:none; touch-action:pan-y; }
+    /* upload sheet: one screen */
+    #uploadModal .modal-sheet { display:flex; flex-direction:column; max-height:98dvh; overflow-y:auto; padding:12px 16px calc(env(safe-area-inset-bottom,0px) + 12px); }
+    #uploadModal .modal-sheet > * { flex-shrink:0; }
+    #uploadModal .modal-header { margin-bottom:6px; padding-bottom:6px; }
+    #uploadModal .form-label { margin:3px 0; }
+    #uploadModal .form-input { padding:8px 12px; margin-bottom:3px; }
+    #uploadModal .file-pick-btn { height:40px; margin-bottom:6px; }
+    #uploadPreviewWrap { min-height:0; padding:8px; margin:0 0 4px; }
+    #uploadModal .upload-preview-frame { height:min(216px, 26dvh); }
+    #uploadModal .upload-preview-actions { margin-top:6px; }
+    .upload-btn-row { display:flex; gap:8px; }
+    .upload-btn-row .primary-btn { margin-top:6px; flex:1; }
+    #cancelUploadBtn { flex:0 0 92px; background:#f4f4f5; color:#18181b; border:1px solid #d4d4d8; }
+    /* walls */
+    #app { background: var(--wall-tex, none), linear-gradient(180deg, var(--wall-bg) 0%, var(--wall-bg) 30%, var(--wall-bg2) 78%, var(--wall-bg2) 100%); }
+    body.wall-darkish .dot { background:rgba(255,255,255,0.28); }
+    body.wall-darkish .dot.active { background:#e6c98d; }
+    body.wall-darkish .upload-btn:not(.is-disabled) { background:#0c0c0e; border:1px solid rgba(230,201,141,0.55); color:#f6ead0; }
+    /* frame glow: give the light room so the scroller never cuts it */
+    body.frame-glow-on .gallery-viewport { padding-top:150px; padding-bottom:150px; margin-top:-142px; margin-bottom:-134px; }
+    body.frame-glow-on #uploadPreviewFrame { box-shadow:0 0 14px 3px rgba(255,224,170,0.7); }
+    body.frame-glow-on #uploadPreviewFrame::before { display:none; }
+    /* viewing one photograph */
+    #focusOverlay { padding:0; justify-content:flex-start; background:rgba(5,5,7,0); backdrop-filter:none; -webkit-backdrop-filter:none; opacity:1; transition:background 1.4s ease; }
+    #focusOverlay.open.lit { background:rgba(5,5,7,0.965); }
+    #focusSpotlight { transition:opacity 1.8s ease 0.5s; }
+    #focusOverlay:not(.lit) #focusSpotlight { opacity:0 !important; transition:none; }
+    .focus-scroll { position:relative; z-index:3; width:100%; height:100%; overflow-y:auto; touch-action:pan-y; display:flex; flex-direction:column; align-items:center; justify-content:safe center; padding:64px 24px 36px; }
+    .focus-scroll > * { flex-shrink:0; }
+    .focus-frame-wrap { max-height:none; }
+    #focusFrame { max-height:none; }
+    .focus-caption, .focus-reviews-head, .focus-review { opacity:0; transform:translateY(10px); transition:opacity 0.9s ease, transform 0.9s ease; }
+    #focusOverlay.lit .focus-caption { opacity:1; transform:none; transition-delay:0.9s; }
+    #focusOverlay.lit .focus-reviews-head { opacity:1; transform:none; transition-delay:1.3s; }
+    #focusOverlay.lit .focus-review { opacity:1; transform:none; }
+    .focus-caption { margin-top:30px; max-width:320px; }
+    .focus-caption-title { font-size:20px; letter-spacing:0.02em; margin-bottom:6px; }
+    .focus-caption-artist { color:#cdb27c; }
+    .focus-caption-desc { font-family:var(--exhibition-font); font-size:13px; line-height:1.7; margin-top:10px; color:#d9d5cc; word-break:keep-all; }
+    .focus-reviews { width:100%; max-width:300px; margin-top:22px; text-align:center; color:#ebe6da; font-family:var(--exhibition-font); }
+    .focus-reviews-head { font-size:11px; color:#8f8778; border-top:1px solid rgba(205,178,124,0.35); padding-top:12px; margin-bottom:4px; }
+    .focus-review { display:flex; justify-content:center; align-items:baseline; gap:10px; padding:6px 0; font-size:13.5px; }
+    .focus-review small { font-size:10.5px; color:#8f8778; }
+    /* weekly exhibition */
+    #weeklyOverlay { padding:0; background:radial-gradient(ellipse 90% 45% at 50% 0%, #3a352c 0%, #1b1a1e 55%, #101013 100%); color:#efe6d2; font-family:var(--exhibition-font); }
+    #weeklyOverlay.open { display:block; }
+    .wk-close { position:absolute; top:14px; right:14px; z-index:2; width:36px; height:36px; border-radius:50%; border:1px solid rgba(239,230,210,0.3); background:rgba(0,0,0,0.4); color:#efe6d2; font-size:20px; cursor:pointer; }
+    .wk-scroll { height:100%; overflow-y:auto; touch-action:pan-y; max-width:430px; margin:0 auto; padding:54px 28px 40px; text-align:center; }
+    .wk-title { font-size:32px; font-weight:400; letter-spacing:0.16em; margin:0 0 10px; }
+    .wk-period { font-size:12px; color:#cdb27c; }
+    .wk-summary { font-size:12px; color:#a49c8c; margin-top:6px; padding-bottom:26px; border-bottom:1px solid rgba(205,178,124,0.3); }
+    .wk-work { margin:46px 0; }
+    .wk-frame { display:inline-block; max-width:100%; padding:20px; background:#f8f5ee; border:7px solid #241d16; outline:1px solid #b08d4f; outline-offset:-9px; box-shadow:0 -12px 46px rgba(255,214,150,0.14), 0 26px 40px rgba(0,0,0,0.6); }
+    .wk-frame img { display:block; max-width:100%; max-height:320px; box-shadow:0 0 0 1px rgba(0,0,0,0.12); }
+    .wk-work figcaption { display:inline-flex; flex-direction:column; gap:4px; margin-top:20px; padding:0 0 0 12px; border-left:2px solid #b08d4f; text-align:left; min-width:160px; max-width:260px; }
+    .wk-work b { font-size:15px; font-weight:700; }
+    .wk-work span { font-size:11.5px; color:#b7af9f; line-height:1.5; }
+    .wk-work i { font-style:normal; font-size:10.5px; color:#8f8778; }
+    .wk-empty { padding:70px 0; font-size:13px; line-height:1.9; color:#a49c8c; }
+    .wk-save { width:100%; height:46px; border:1px solid #b08d4f; background:transparent; color:#efe6d2; font-family:var(--exhibition-font); font-size:14px; cursor:pointer; }
+    /* forced tutorial */
+    #tutLayer { position:fixed; inset:0; z-index:2147483000; pointer-events:none; display:none; font-family:var(--sans-font); }
+    #tutLayer.on { display:block; }
+    #tutHole { position:fixed; border-radius:16px; box-shadow:0 0 0 200vmax rgba(0,0,0,0.5); outline:2px solid rgba(253,230,138,0.9); }
+    #tutLayer.nohole #tutHole { outline:none; }
+    #tutTip { position:fixed; left:50%; transform:translateX(-50%); width:min(330px,88vw); background:#fffdf7; color:#1c1917; border-radius:16px; padding:13px 16px; text-align:center; font-size:14px; font-weight:700; line-height:1.55; word-break:keep-all; box-shadow:0 14px 34px rgba(0,0,0,0.45); }
+    #tutOk { pointer-events:auto; margin-top:9px; border:none; border-radius:999px; background:#18181b; color:#fde68a; padding:8px 30px; font-size:13px; font-weight:800; cursor:pointer; }
+    #tutSkip { position:fixed; z-index:2; right:max(10px, calc(50vw - 205px)); bottom:calc(env(safe-area-inset-bottom,0px) + 8px); pointer-events:auto; height:32px; padding:0 16px; border-radius:999px; border:1px solid rgba(255,255,255,0.5); background:rgba(12,12,14,0.88); color:#fff; font-family:var(--sans-font); font-size:12.5px; font-weight:800; cursor:pointer; }
+    .tut-finger { position:fixed; font-size:40px; line-height:1; filter:drop-shadow(0 4px 8px rgba(0,0,0,0.6)); animation:tutBob 0.8s ease-in-out infinite alternate; }
+    .tut-arrow { position:fixed; font-size:54px; font-weight:800; color:#fde68a; text-shadow:0 3px 10px rgba(0,0,0,0.7); animation:tutSide 0.8s ease-in-out infinite alternate; }
+    @keyframes tutBob { from { transform:translateY(0); } to { transform:translateY(9px); } }
+    @keyframes tutSide { from { transform:translateX(-5px); } to { transform:translateX(5px); } }
   </style>
 </head>
 <body>
 
 <div id="previewToast"></div>
+<div id="tutLayer"><div id="tutHole"></div><button type="button" id="tutSkip">Skip</button><div class="tut-arrow" id="tutLeft">‹</div><div class="tut-arrow" id="tutRight">›</div><div class="tut-finger" id="tutFinger"></div><div id="tutTip"><div id="tutText"></div><button type="button" id="tutOk">확인</button></div></div>
 <div id="pickAnchorPopup"></div>
 
 <div id="app">
@@ -1415,14 +1497,18 @@
 <div id="focusOverlay" role="dialog" aria-modal="true" aria-label="작품 집중 감상">
   <div id="focusSpotlight"></div>
   <button type="button" class="focus-close-btn" id="closeFocusBtn" aria-label="집중 감상 닫기">×</button>
-  <div class="focus-frame-wrap">
-    <div id="focusFrame" class="artwork-frame frame-modern-black">
-      <img id="focusImg" class="artwork-img" alt="" />
+  <div class="focus-scroll">
+    <div class="focus-frame-wrap">
+      <div id="focusFrame" class="artwork-frame frame-modern-black">
+        <img id="focusImg" class="artwork-img" alt="" />
+      </div>
     </div>
-  </div>
-  <div class="focus-caption">
-    <div class="focus-caption-title" id="focusTitle"></div>
-    <div class="focus-caption-artist" id="focusArtist"></div>
+    <div class="focus-caption">
+      <div class="focus-caption-title" id="focusTitle"></div>
+      <div class="focus-caption-artist" id="focusArtist"></div>
+      <div class="focus-caption-desc" id="focusDesc"></div>
+    </div>
+    <div class="focus-reviews" id="focusReviews"></div>
   </div>
 </div>
 
@@ -1713,8 +1799,8 @@
     </div>
     <label class="form-label">사진 선택</label>
     <div class="file-pick-btn" id="filePickBtn">
-      <span id="filePickLabel">📷 사진 고르기</span>
-      <input type="file" id="photoFileInput" accept="image/*" aria-label="사진 고르기" />
+      <span id="filePickLabel">📷 사진 선택하기</span>
+      <input type="file" id="photoFileInput" accept="image/*" aria-label="사진 선택하기" />
     </div>
     <div class="upload-preview-wrap" id="uploadPreviewWrap" style="display:none;">
       <div class="artwork-frame frame-modern-black upload-preview-frame" id="uploadPreviewFrame">
@@ -1725,27 +1811,11 @@
         <button type="button" class="rotate-upload-btn" id="rotateUploadBtn">↻ 회전</button>
       </div>
     </div>
-    <div class="recommend-panel" id="recommendPanel">
-      <div class="recommend-head">
-        <span class="recommend-head-title">✨ 사진 분석 추천</span>
-        <span class="recommend-tags" id="recommendTags"></span>
-        <button type="button" class="recommend-refresh" id="refreshRecommendBtn">↻ 다른 추천</button>
-      </div>
-      <div style="font-size:12px;font-weight:800;color:#52525b;margin-bottom:6px;">이 사진은 뭐예요? 눌러주면 제목이 딱 맞게 바뀌어요</div>
-      <div class="tag-chip-row" id="recommendTagChips">
-        <button type="button" class="tag-chip" data-photo-tag="food">🍚 음식</button>
-        <button type="button" class="tag-chip" data-photo-tag="landscape">🏞 풍경</button>
-        <button type="button" class="tag-chip" data-photo-tag="person">🧑 사람</button>
-        <button type="button" class="tag-chip" data-photo-tag="animal">🐾 동물</button>
-        <button type="button" class="tag-chip" data-photo-tag="daily">🏠 일상</button>
-      </div>
-      <div id="recommendCards"></div>
-    </div>
     <label class="form-label" for="uploadTitleInput">작품 제목</label>
     <input type="text" id="uploadTitleInput" class="form-input" placeholder="예: 퇴근길 노을" maxlength="20" />
     <label class="form-label" for="uploadDescInput">작품 설명</label>
     <input type="text" id="uploadDescInput" class="form-input" placeholder="짧은 감상을 남겨보세요" maxlength="50" />
-    <button class="primary-btn" id="submitUploadBtn">전시관에 걸기</button>
+    <div class="upload-btn-row"><button class="primary-btn" id="submitUploadBtn">전시관에 걸기</button><button type="button" class="primary-btn" id="cancelUploadBtn" style="display:none;">취소</button></div>
   </div>
 </div>
 
@@ -1792,14 +1862,18 @@
   <div class="intro-sign"><div class="big">우리들의 하루 전시회</div><div class="small">PRIVATE DAILY ARCHIVE</div></div>
 </div>
 <div id="weeklyOverlay" role="dialog" aria-label="주간 결산">
-  <div class="worn-preview-card" style="max-width:360px;">
-    <div class="worn-preview-name">🗓 이번 주 전시 결산</div>
-    <div class="worn-preview-sub" id="weeklySummary"></div>
-    <div class="weekly-grid" id="weeklyGrid"></div>
-    <button type="button" class="primary-btn" id="weeklyDownload">카드 이미지 저장</button>
-    <button type="button" class="primary-btn" id="weeklyClose" style="margin-top:8px;background:#f4f4f5;color:#18181b;">닫기</button>
+  <button type="button" class="wk-close" id="weeklyClose" aria-label="닫기">×</button>
+  <div class="wk-scroll">
+    <div class="wk-head">
+      <h2 class="wk-title">이레의 기록</h2>
+      <div class="wk-period" id="weeklyPeriod"></div>
+      <div class="wk-summary" id="weeklySummary"></div>
+    </div>
+    <div class="wk-hall" id="weeklyGrid"></div>
+    <button type="button" class="wk-save" id="weeklyDownload">전시 도록 저장하기</button>
   </div>
 </div>
+
 <script>
   const ANIMAL_POOL = [
     { id: 'rat', label: '쥐' }, { id: 'ox', label: '소' }, { id: 'tiger', label: '호랑이' },
@@ -2421,9 +2495,11 @@
   /* test 6.7: wall palettes curated so every pin light harmonises.
      bg = upper wall, bg2 = lower wall/floor falloff, card = caption card,
      vig = vignette tint (never pure black), warm = colour temperature -1..1 */
+  const BRICK_TEX = "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='48'%3E%3Crect width='96' height='48' fill='%232f3033'/%3E%3Cg fill='%2364666a'%3E%3Crect x='1' y='1' width='46' height='22' rx='1.5'/%3E%3Crect x='-23' y='25' width='46' height='22' rx='1.5'/%3E%3C/g%3E%3Crect x='49' y='1' width='46' height='22' rx='1.5' fill='%235a5c60'/%3E%3Crect x='25' y='25' width='46' height='22' rx='1.5' fill='%236c6e72'/%3E%3Crect x='73' y='25' width='46' height='22' rx='1.5' fill='%2364666a'/%3E%3Cg fill='%23fff' opacity='.07'%3E%3Crect x='1' y='1' width='46' height='2'/%3E%3Crect x='49' y='1' width='46' height='2'/%3E%3Crect x='25' y='25' width='46' height='2'/%3E%3C/g%3E%3C/svg%3E\")";
   const WALL_THEMES = [
+    { id: 'dark',  name: '다크 테마',   bg: '#232326', bg2: '#141416', title: '#f5f0e8', sub: '#b8b0a2', card: 'rgba(38,36,34,0.94)',   vig: [8, 8, 10],      warm: 0.1 },
     { id: 'white', name: '화이트 테마', bg: '#f7f4ee', bg2: '#e9e2d4', title: '#292524', sub: '#8a7f70', card: 'rgba(255,253,248,0.94)', vig: [120, 104, 84], warm: 0.25 },
-    { id: 'dark',  name: '다크 테마',   bg: '#232326', bg2: '#141416', title: '#f5f0e8', sub: '#b8b0a2', card: 'rgba(38,36,34,0.94)',   vig: [8, 8, 10],      warm: 0.1 }
+    { id: 'brick', name: '회색 벽돌 테마', bg: '#55575b', bg2: '#3a3b3f', title: '#f7f4ee', sub: '#d6d3cd', card: 'rgba(32,32,34,0.93)', vig: [14, 14, 16], warm: 0, tex: BRICK_TEX }
   ];
   const WALL_MIGRATE = { warm: 'white', concrete: 'dark', sage: 'dark', navy: 'dark' };
 
@@ -2456,7 +2532,8 @@
   const BGM_TRACKS = [
     { id: 'sunlit_gallery', name: '햇살 머무는 전시회', sub: '몽실이 창작 피아노곡 · 잔잔한 선율과 아르페지오' },
     { id: 'canon_piano', name: '파헬벨의 캐논 (피아노)', sub: '익숙한 캐논 선율을 피아노 연주로' },
-    { id: 'moonlit_room', name: '달빛 아래 작은 방', sub: '몽실이 창작 피아노곡 · 밤의 왈츠, 차분하고 몽환적인 느낌' }
+    { id: 'moonlit_room', name: '달빛 아래 작은 방', sub: '몽실이 창작 피아노곡 · 밤의 왈츠, 차분하고 몽환적인 느낌' },
+    { id: 'grand_hall', name: '대성당의 개막식', sub: '웅장한 현악과 팀파니 · 천천히 차오르는 선율' }
   ];
 
   /* Default example artworks: public-domain masterpieces recreated as
@@ -2569,7 +2646,7 @@
 
   const exhibitions = {
     [DATES[ARCHIVE_DAYS - 3]]: {
-      wall: 'warm', frame: 'frame-natural-wood', spotlight: 'warm', font: "'Gowun Batang', serif", bgmTrack: 'sunlit_gallery', picks: {}, theme: '',
+      wall: 'dark', frame: 'frame-natural-wood', spotlight: 'dramatic', font: "'Gowun Batang', serif", bgmTrack: 'sunlit_gallery', picks: {}, theme: '',
       artworks: [
         { id: 'p1', authorId: 'hwanjin', title: '해바라기', desc: '빈센트 반 고흐 · 1888 (퍼블릭 도메인)', time: '오전 08:15', img: createSunflowersSvg(), editCount: 0, comments: { yuri: '따뜻하다', insu: '구도좋네', hyanghee: '분위기굿' } }
       ]
@@ -2581,7 +2658,7 @@
       ]
     },
     [DATES[ARCHIVE_DAYS - 1]]: {
-      wall: 'white', frame: 'frame-modern-black', spotlight: 'warm', font: "'Gowun Batang', serif", bgmTrack: 'sunlit_gallery', picks: {}, theme: '',
+      wall: 'dark', frame: 'frame-modern-black', spotlight: 'dramatic', font: "'Gowun Batang', serif", bgmTrack: 'sunlit_gallery', picks: {}, theme: '',
       artworks: [
         { id: 'b1', authorId: 'yuri', title: '별이 빛나는 밤', desc: '빈센트 반 고흐 · 1889 (퍼블릭 도메인)', time: '오후 12:34', img: createStarryNightSvg(), editCount: 0, comments: { insu: '빛이좋다', hwanjin: '평화롭다', yuri: '산책가고싶어', hyanghee: '힐링된다', soonchul: '감성가득' } },
         { id: 'b2', authorId: 'soonchul', title: '수련', desc: '클로드 모네 · 1906 (퍼블릭 도메인)', time: '오후 07:45', img: createWaterLiliesSvg(), editCount: 0, comments: { insu: '집중잘되겠다', yuri: '멋있어요', hyanghee: '오늘의밤' } },
@@ -2592,7 +2669,7 @@
 
   DATES.forEach(date => {
     if (!exhibitions[date]) {
-      exhibitions[date] = { wall: 'white', frame: 'frame-modern-black', spotlight: 'warm', font: "'Gowun Batang', serif", bgmTrack: 'sunlit_gallery', picks: {}, theme: '', artworks: [] };
+      exhibitions[date] = { wall: 'dark', frame: 'frame-modern-black', spotlight: 'dramatic', font: "'Gowun Batang', serif", bgmTrack: 'sunlit_gallery', picks: {}, theme: '', artworks: [] };
     }
   });
 
@@ -2602,10 +2679,10 @@
   function getSlideItems() {
     const ex = getCurEx();
     if (!isToday()) return ex.artworks.map(art => ({ type: 'art', art, member: MEMBERS.find(m => m.id === art.authorId) || null }));
-    return MEMBERS.map(member => {
-      const art = ex.artworks.find(a => a.authorId === member.id) || null;
-      return art ? { type: 'art', art, member } : { type: 'empty', art: null, member };
-    });
+    /* 올린 순서대로 왼쪽부터, 아직 안 올린 자리는 뒤에 */
+    const hung = ex.artworks.map(art => ({ type: 'art', art, member: MEMBERS.find(m => m.id === art.authorId) || null })).filter(it => it.member);
+    const empty = MEMBERS.filter(m => !ex.artworks.some(a => a.authorId === m.id)).map(member => ({ type: 'empty', art: null, member }));
+    return hung.concat(empty);
   }
   function getCurrentSlideItem() { const items = getSlideItems(); return items[Math.max(0, Math.min(currentSlideIdx, items.length - 1))] || null; }
   function getCurrentArtwork() { const item = getCurrentSlideItem(); return item ? item.art : null; }
@@ -2626,7 +2703,7 @@
       const memberNames = {};
       MEMBERS.forEach(m => { memberNames[m.id] = m.name; });
       localStorage.setItem(EXHIBITION_STATE_KEY, JSON.stringify({
-        version: 2, commonTitle, commonSub, pickVisibility, memberNames, exhibitions: savedExhibitions, communalState, roomGuestbooks, roomVisits
+        version: 3, commonTitle, commonSub, pickVisibility, memberNames, exhibitions: savedExhibitions, communalState, roomGuestbooks, roomVisits
       }));
       return true;
     } catch (err) { return false; }
@@ -2658,11 +2735,11 @@
       const ex = savedEx[date];
       if (ex && typeof ex === 'object' && Array.isArray(ex.artworks)) {
         exhibitions[date] = {
-          wall: typeof ex.wall === 'string' ? ex.wall : 'white',
+          wall: (saved.version >= 3 && typeof ex.wall === 'string') ? ex.wall : 'dark',
           frame: typeof ex.frame === 'string' ? ex.frame : 'frame-modern-black',
-          spotlight: typeof ex.spotlight === 'string' ? ex.spotlight : 'warm',
+          spotlight: (saved.version >= 3 && typeof ex.spotlight === 'string') ? ex.spotlight : 'dramatic',
           font: typeof ex.font === 'string' ? ex.font : "'Gowun Batang', serif",
-          bgmTrack: ['sunlit_gallery', 'canon_piano', 'moonlit_room'].includes(ex.bgmTrack) ? ex.bgmTrack : 'sunlit_gallery',
+          bgmTrack: ['sunlit_gallery', 'canon_piano', 'moonlit_room', 'grand_hall'].includes(ex.bgmTrack) ? ex.bgmTrack : 'sunlit_gallery',
           picks: (ex.picks && typeof ex.picks === 'object') ? ex.picks : {},
           theme: typeof ex.theme === 'string' ? ex.theme.slice(0, 8) : '',
           artworks: ex.artworks.filter(a => a && typeof a === 'object').map(a => ({
@@ -2681,7 +2758,7 @@
       } else {
         /* A date with no saved record (e.g. a brand-new today) starts empty
            instead of re-seeding the sample artworks. */
-        exhibitions[date] = { wall: 'white', frame: 'frame-modern-black', spotlight: 'warm', font: "'Gowun Batang', serif", bgmTrack: 'sunlit_gallery', picks: {}, theme: '', artworks: [] };
+        exhibitions[date] = { wall: 'dark', frame: 'frame-modern-black', spotlight: 'dramatic', font: "'Gowun Batang', serif", bgmTrack: 'sunlit_gallery', picks: {}, theme: '', artworks: [] };
       }
     });
   }
@@ -2707,10 +2784,6 @@
       const log = pointLogFor(me, TODAY_DATE);
       if (!log.attendance) { log.attendance = true; setTimeout(() => awardPoints(me.id, POINT_RULES.attendance, '출석체크'), 900); }
     }
-  }
-  {
-    const firstArtIdx = MEMBERS.findIndex(m => exhibitions[TODAY_DATE].artworks.some(a => a.authorId === m.id));
-    if (firstArtIdx > 0) currentSlideIdx = firstArtIdx;
   }
 
   let anchorTimer = null;
@@ -2901,6 +2974,8 @@
     root.style.setProperty('--card-text', wall.title);
     root.style.setProperty('--card-sub', wall.sub);
     root.style.setProperty('--exhibition-font', fontVal);
+    root.style.setProperty('--wall-tex', wall.tex || 'none');
+    document.body.classList.toggle('wall-darkish', wall.id !== 'white');
 
     const backLight = document.getElementById('spotlightLayer');
     const foreLight = document.getElementById('foregroundSpotlight');
@@ -3032,14 +3107,14 @@
 
     const appWidth = document.getElementById('app').clientWidth || window.innerWidth;
     const vh = window.innerHeight || 720;
-    const maxFrameW = Math.min(Math.round(appWidth * 0.84), 340);
+    const maxFrameW = Math.min(Math.round(appWidth * 0.73), 300);
     const maxFrameH = Math.max(210, Math.round(vh * 0.37));
     slideStepW = maxFrameW + (isFrameless ? 14 : 10);
     lastMaxFrameW = maxFrameW; lastMaxFrameH = maxFrameH;
     track.style.height = `${maxFrameH + 26}px`;
     /* test 6.7: each slide is exactly its frame width + a small gap, so a
        portrait frame hugs the photo yet still peeks in from the side */
-    const GAP = 26;
+    const GAP = 14;
     slideWidths = items.map(item => {
       const sz = item.type === 'empty'
         ? computeFittedFrameSize(400, 300, maxFrameW, maxFrameH, isFrameless)
@@ -3091,8 +3166,8 @@
             const fitted = computeFittedFrameSize(img.naturalWidth, img.naturalHeight, maxFrameW, maxFrameH, isFrameless);
             frame.style.width = `${fitted.width}px`; frame.style.height = `${fitted.height}px`;
             /* keep slide width/offsets in sync so portrait frames peek */
-            if (slideWidths[idx] !== fitted.width + 26) {
-              slideWidths[idx] = fitted.width + 26;
+            if (slideWidths[idx] !== fitted.width + 14) {
+              slideWidths[idx] = fitted.width + 14;
               slide.style.width = `${slideWidths[idx]}px`;
               const appW2 = document.getElementById('app').clientWidth || window.innerWidth;
               const padL2 = Math.max(0, Math.round((appW2 - slideWidths[0]) / 2));
@@ -3208,9 +3283,9 @@
 
   let isMouseDown = false, dragStartX = 0, dragStartScrollLeft = 0;
   viewport.addEventListener('touchstart', () => { dragMovedDistance = 0; }, { passive: true });
-  viewport.addEventListener('mousedown', e => { isMouseDown = true; dragStartX = e.clientX; dragStartScrollLeft = viewport.scrollLeft; dragMovedDistance = 0; });
+  viewport.addEventListener('mousedown', e => { isMouseDown = true; viewport.style.scrollSnapType = 'none'; viewport.style.scrollBehavior = 'auto'; dragStartX = e.clientX; dragStartScrollLeft = viewport.scrollLeft; dragMovedDistance = 0; });
   window.addEventListener('mousemove', e => { if (!isMouseDown) return; const dx = e.clientX - dragStartX; dragMovedDistance = Math.max(dragMovedDistance, Math.abs(dx)); viewport.scrollLeft = dragStartScrollLeft - dx; });
-  window.addEventListener('mouseup', () => { if (!isMouseDown) return; isMouseDown = false; const items = getSlideItems(); if (items.length === 0) return; scrollToSlide(Math.max(0, Math.min(items.length - 1, slideIndexAtScrollLeft(viewport.scrollLeft))), true); });
+  window.addEventListener('mouseup', () => { if (!isMouseDown) return; isMouseDown = false; viewport.style.scrollSnapType = ''; viewport.style.scrollBehavior = ''; const items = getSlideItems(); if (items.length === 0) return; scrollToSlide(Math.max(0, Math.min(items.length - 1, slideIndexAtScrollLeft(viewport.scrollLeft))), true); });
 
   const focusOverlay = document.getElementById('focusOverlay');
   const focusFrame = document.getElementById('focusFrame');
@@ -3220,16 +3295,33 @@
     const ex = getCurEx();
     const isFrameless = frameClass === 'frame-frameless';
     const author = MEMBERS.find(m => m.id === art.authorId);
+    const source = [...document.querySelectorAll('#galleryTrack .artwork-frame')].find(f => f.dataset.artId === art.id);
+    const from = source ? source.getBoundingClientRect() : null;
     focusFrame.className = `artwork-frame ${frameClass}`;
     focusImg.src = art.img; focusImg.alt = art.title;
-    const fitted = computeFittedFrameSize(art.natW || 400, art.natH || 300, Math.round(window.innerWidth * 0.90), Math.round(window.innerHeight * 0.72), isFrameless);
+    const fitted = computeFittedFrameSize(art.natW || 400, art.natH || 300, Math.min(400, Math.round(window.innerWidth * 0.86)), Math.round(window.innerHeight * 0.54), isFrameless);
     focusFrame.style.width = `${fitted.width}px`; focusFrame.style.height = `${fitted.height}px`;
     document.getElementById('focusTitle').textContent = art.title;
-    document.getElementById('focusArtist').textContent = author ? author.name : '';
-    applyFocusSpotlight(ex.spotlight || 'warm');
+    document.getElementById('focusArtist').textContent = [author ? author.name : '', art.time].filter(Boolean).join(' · ');
+    document.getElementById('focusDesc').textContent = art.desc || '';
+    const rows = Object.entries(art.comments || {}).map(([id, text]) => ({ m: MEMBERS.find(x => x.id === id), text })).filter(r => r.m && r.text);
+    document.getElementById('focusReviews').innerHTML = '<div class="focus-reviews-head">관람평</div>' + (rows.length
+      ? rows.map((r, i) => `<div class="focus-review" style="transition-delay:${1.5 + i * 0.18}s"><span class="comment-text">${escapeHtmlText(r.text)}</span><small>${escapeHtmlText(r.m.name)}</small></div>`).join('')
+      : '<div class="focus-review" style="transition-delay:1.5s"><small>아직 남겨진 관람평이 없어요</small></div>');
+    applyFocusSpotlight(ex.spotlight || 'dramatic');
+    focusOverlay.querySelector('.focus-scroll').scrollTop = 0;
+    focusOverlay.classList.remove('lit');
     focusOverlay.classList.add('open');
+    const to = focusFrame.getBoundingClientRect();
+    if (from && focusFrame.animate && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      focusFrame.animate([
+        { transform: `translate(${from.left + from.width / 2 - to.left - to.width / 2}px, ${from.top + from.height / 2 - to.top - to.height / 2}px) scale(${from.width / to.width})` },
+        { transform: 'none' }
+      ], { duration: 1100, easing: 'cubic-bezier(.22,.8,.2,1)' });
+    }
+    requestAnimationFrame(() => requestAnimationFrame(() => focusOverlay.classList.add('lit')));
   }
-  function closeFocusLightbox() { focusOverlay.classList.remove('open'); }
+  function closeFocusLightbox() { focusOverlay.classList.remove('open', 'lit'); }
   document.getElementById('closeFocusBtn').onclick = (e) => { e.stopPropagation(); closeFocusLightbox(); };
   focusOverlay.addEventListener('click', () => closeFocusLightbox());
 
@@ -3785,7 +3877,6 @@
     document.getElementById('roomPreviewTitle').textContent = previewItem
       ? `🔍 ${previewItem.name} 미리보기`
       : specialPreview ? `🔍 ${curUser ? curUser.name : '내'}님의 ${specialPreview.name}` : `🔍 ${curUser ? curUser.name : '내'}님의 ${getRoomCells()}칸 방 미리보기`;
-    shopModal.classList.remove('open');
     roomPreviewOverlay.classList.add('open');
     applyActiveRoomTheme();
     drawPixelRoomFrame(performance.now(), document.getElementById('pixelRoomPreviewCanvas'), true);
@@ -3901,7 +3992,19 @@
     if (ev !== 'touchstart') document.getElementById('modalPickBtn').addEventListener(ev, e => { e.preventDefault(); }, { passive: false });
   });
 
+  let shopViewKey = '';
   function renderShopTabContent() {
+    const box = document.getElementById('shopTabContent');
+    const parts = () => [box, box.querySelector('.shop-grid'), box.querySelector('.shop-sidebar')];
+    const key = [currentShopTab, currentCharCategory, currentRoomCategory].join('|');
+    const tops = parts().map(el => el ? el.scrollTop : 0);
+    const sameTab = shopViewKey.split('|')[0] === currentShopTab;
+    const sameList = shopViewKey === key;
+    buildShopTabContent();
+    shopViewKey = key;
+    parts().forEach((el, i) => { if (el) el.scrollTop = (i === 2 ? sameTab : sameList) ? tops[i] : 0; });
+  }
+  function buildShopTabContent() {
     const curUser = MEMBERS.find(m => m.id === currentUserId);
     const box = document.getElementById('shopTabContent');
     if (curUser) document.getElementById('shopPointVal').textContent = `보유 포인트: ${formatMemberPoints(curUser)}`;
@@ -5546,229 +5649,17 @@
     uploadRotation = (uploadRotation + 90) % 360;
     applyUploadPreviewRotation();
   };
-  /* Simple photo analysis -> title/description suggestions.
-     Reads average brightness, saturation, dominant colour family,
-     contrast and top/bottom balance from a tiny downscale. */
-  let lastPhotoAnalysis = null, recommendSeed = 0, lastPhotoTag = null, lastPhotoMeta = {};
-  function analyzePhoto(src, done) {
-    /* test 6.7: analyse what is actually in the photo — dominant colours
-       (hue histogram), where they sit (top/centre/bottom), light and
-       vividness — so recommendations match the picture, not a guess. */
-    const probe = new Image();
-    probe.onerror = () => done(null);
-    probe.onload = () => {
-      try {
-        const W = 64, H = 64, cv = document.createElement('canvas');
-        cv.width = W; cv.height = H;
-        const cx = cv.getContext('2d');
-        cx.drawImage(probe, 0, 0, W, H);
-        const data = cx.getImageData(0, 0, W, H).data;
-        const FAMS = ['red', 'orange', 'yellow', 'green', 'teal', 'blue', 'purple', 'pink', 'brown'];
-        const famCount = {}; FAMS.forEach(f => famCount[f] = 0);
-        const zoneFam = [{}, {}, {}]; /* top, centre, bottom */
-        let lum = 0, sat = 0, n = 0, white = 0, black = 0, skin = 0, coloured = 0;
-        const lums = [];
-        const famOf = (R, G, B) => {
-          const mx = Math.max(R, G, B), mn = Math.min(R, G, B), d = mx - mn;
-          if (d < 26) return null; /* grey/white/black: no hue */
-          let h;
-          if (mx === R) h = ((G - B) / d) % 6; else if (mx === G) h = (B - R) / d + 2; else h = (R - G) / d + 4;
-          h *= 60; if (h < 0) h += 360;
-          if (h < 14 || h >= 345) return (mx > 150 && d < 110) ? 'pink' : 'red';
-          if (h < 42) return (mx < 150 && d > 40) ? 'brown' : 'orange';
-          if (h < 72) return 'yellow';
-          if (h < 158) return 'green';
-          if (h < 196) return 'teal';
-          if (h < 258) return 'blue';
-          if (h < 300) return 'purple';
-          return 'pink';
-        };
-        for (let i = 0; i < data.length; i += 4) {
-          const R = data[i], G = data[i + 1], B = data[i + 2];
-          const L = 0.299 * R + 0.587 * G + 0.114 * B;
-          lum += L; lums.push(L);
-          sat += (Math.max(R, G, B) - Math.min(R, G, B)) / 255;
-          if (L > 215) white++; if (L < 42) black++;
-          if (R > 95 && R < 245 && R > G + 14 && G > B + 8 && R - B > 30 && R - B < 130) skin++;
-          const y = Math.floor((i / 4) / W);
-          const zone = y < H / 3 ? 0 : y > H * 2 / 3 ? 2 : 1;
-          const f = famOf(R, G, B);
-          if (f) { famCount[f]++; zoneFam[zone][f] = (zoneFam[zone][f] || 0) + 1; coloured++; }
-          n++;
-        }
-        lum /= n; sat /= n;
-        const variance = lums.reduce((acc, L) => acc + (L - lum) * (L - lum), 0) / n;
-        const ranked = FAMS.map(f => [f, famCount[f] / Math.max(1, coloured)]).sort((a, b) => b[1] - a[1]);
-        const zoneTop = z => {
-          const e = Object.entries(zoneFam[z]).sort((a, b) => b[1] - a[1])[0];
-          return e && e[1] > (W * H / 3) * 0.16 ? e[0] : null;
-        };
-        done({
-          lum, sat, contrast: Math.sqrt(variance),
-          dominant: coloured / n > 0.14 ? ranked[0][0] : null,
-          dominantShare: ranked[0][1],
-          second: ranked[1] && ranked[1][1] > 0.18 ? ranked[1][0] : null,
-          topFam: zoneTop(0), centreFam: zoneTop(1), bottomFam: zoneTop(2),
-          whiteShare: white / n, blackShare: black / n, skinShare: skin / n,
-          portrait: probe.naturalHeight > probe.naturalWidth * 1.15,
-          wide: probe.naturalWidth > probe.naturalHeight * 1.3
-        });
-      } catch (err) { done(null); }
-    };
-    probe.src = src;
-  }
-  const FAM_WORDS = {
-    ko: { red: ['붉은빛', '빨강'], orange: ['주황빛', '주황'], yellow: ['노란빛', '노랑'], green: ['초록빛', '초록'], teal: ['청록빛', '청록'], blue: ['푸른빛', '파랑'], purple: ['보랏빛', '보라'], pink: ['분홍빛', '분홍'], brown: ['갈색빛', '갈색'] },
-    ja: { red: ['赤い光', '赤'], orange: ['橙色の光', '橙'], yellow: ['黄色い光', '黄'], green: ['緑の光', '緑'], teal: ['青緑の光', '青緑'], blue: ['青い光', '青'], purple: ['紫の光', '紫'], pink: ['桃色の光', '桃色'], brown: ['茶色の光', '茶色'] }
-  };
-  function buildRecommendations(a, lang) {
-    const ja = lang === 'ja';
-    const W = FAM_WORDS[ja ? 'ja' : 'ko'];
-    const out = [];
-    const light = a.lum < 72 ? 'dark' : a.lum > 182 ? 'bright' : 'soft';
-    /* scene guesses only when the colour layout really supports them */
-    if (a.skinShare > 0.13 && a.centreFam !== 'green') {
-      out.push(ja ? ['今日の笑顔', '人物が中心にある、あたたかい一枚。'] : ['오늘의 얼굴', '인물이 중심에 있는 따뜻한 한 장.']);
-    }
-    if ((a.topFam === 'blue' || a.topFam === 'teal') && (a.bottomFam === 'green')) {
-      out.push(ja ? ['空の下の緑', '青い空と緑が上下に広がる景色。'] : ['하늘 아래 초록', '푸른 하늘과 초록이 위아래로 펼쳐진 풍경.']);
-    } else if (a.topFam === 'blue' || a.topFam === 'teal') {
-      out.push(ja ? ['空が広い日', '画面の上が青く開けた一枚。'] : ['하늘이 넓은 날', '화면 위쪽이 푸르게 트인 한 장.']);
-    }
-    if (a.dominant === 'green' && a.dominantShare > 0.42) {
-      out.push(ja ? ['緑に包まれて', '緑が画面いっぱいに広がる場面。'] : ['초록에 둘러싸여', '초록이 화면 가득 번지는 장면.']);
-    }
-    if (a.dominant) {
-      const [glow, colour] = W[a.dominant];
-      out.push(ja ? [`${glow}が広がる日`, `${colour}が一番多く残った今日の一枚。`] : [`${glow}이 번지는 날`, `${colour}이 가장 많이 남은 오늘의 한 장.`]);
-      if (a.second && a.second !== a.dominant) {
-        out.push(ja ? [`${colour}と${W[a.second][1]}の間`, `二つの色が並んで残った場面。`] : [`${colour}과 ${W[a.second][1]} 사이`, `두 가지 색이 나란히 남은 장면.`]);
-      }
-      out.push(ja ? [`${colour}の記録`, `${glow}を中心に残した今日。`] : [`${colour}의 기록`, `${glow}을 중심으로 남긴 오늘.`]);
-    }
-    if (light === 'bright' && a.whiteShare > 0.3) {
-      out.push(ja ? ['まぶしい白', '明るい白が画面を満たす一枚。'] : ['눈부신 하양', '밝은 하얀빛이 화면을 채운 한 장.']);
-    } else if (light === 'bright') {
-      out.push(ja ? ['光がいっぱいの日', '明るい光が画面いっぱいに広がる瞬間。'] : ['빛이 가득한 날', '밝은 빛이 화면 가득 번지는 순간.']);
-    } else if (light === 'dark' || a.blackShare > 0.34) {
-      out.push(ja ? ['夜の空気', '暗い光の中で残した静かな場面。'] : ['밤의 공기', '어둑한 빛 속에서 남긴 조용한 장면.']);
-    }
-    if (a.sat > 0.34) out.push(ja ? ['鮮やかな色の今日', '色がはっきり残った一枚。'] : ['선명한 색의 오늘', '색이 또렷하게 남은 한 장.']);
-    else if (a.sat < 0.1) out.push(ja ? ['穏やかな色合い', '淡い色で静かに残した今日。'] : ['차분한 색감', '옅은 색으로 조용히 남긴 오늘.']);
-    if (!out.length) out.push(ja ? ['今日の場面', '通り過ぎるのが惜しかった今日の一枚。'] : ['오늘의 장면', '그냥 지나치기 아쉬웠던 오늘의 한 컷.']);
-    return out;
-  }
-  const RECOMMEND_POOL = {
-    ko: {
-      bright: [['햇살이 머무는 자리', '밝은 빛이 화면 가득 번지는 순간.'], ['눈부신 하루의 조각', '환하게 빛나던 오늘의 한 장면.'], ['빛으로 쓴 일기', '햇빛이 먼저 말을 걸어온 날.'], ['환한 오후', '밝음이 오래 남는 한 장.'], ['빛나는 틈', '빛이 스며든 자리를 담은 사진.']],
-      dark: [['밤의 온기', '조용히 하루를 마무리하는 어둑한 빛.'], ['달빛 아래 기록', '깊은 밤 공기 속에 남은 작은 장면.'], ['밤의 결', '어둠 속에서 더 또렷해지는 것들.'], ['조용한 어둠', '낮은 빛이 만든 차분한 분위기.'], ['그림자가 쉬는 곳', '빛보다 그림자가 먼저 보이는 시간.']],
-      green: [['초록의 숨', '싱그러운 초록이 가득한 장면.'], ['숲의 초대', '초록 사이로 스며든 오늘의 바람.'], ['풀잎의 인사', '가까이서 본 초록의 표정.'], ['초록이 번지는 날', '눈이 쉬어 가는 초록빛 한 장.'], ['잎새 사이에서', '초록 그늘 아래 머문 순간.']],
-      blue: [['푸른 여백', '시원한 푸른빛이 마음을 비워주는 장면.'], ['하늘을 닮은 색', '푸르게 번지는 오늘의 공기.'], ['물빛 기록', '푸른빛에 잠시 머물렀던 순간.'], ['맑은 푸름', '차분하게 번지는 푸른빛.'], ['파란 숨결', '시원한 공기가 느껴지는 한 장.']],
-      warm: [['따뜻한 온도', '노란빛이 포근하게 감싸는 장면.'], ['노을의 잔향', '따뜻하게 물든 하루의 끝자락.'], ['온기가 남는 자리', '따뜻한 색이 오래 남는 사진.'], ['포근한 빛', '따뜻함이 천천히 번지는 순간.'], ['황혼의 색', '하루가 따뜻하게 접히는 시간.']],
-      neutral: [['오늘의 장면', '그냥 지나치기 아쉬웠던 오늘의 한 컷.'], ['하루의 기록', '평범해서 더 소중한 오늘의 모습.'], ['잠시 멈춘 시간', '천천히 바라보게 되는 장면.'], ['소소한 발견', '작지만 오래 기억날 오늘.'], ['담담한 하루', '차분히 남겨 둔 오늘의 표정.']]
-    },
-    ja: {
-      bright: [['日差しの居場所', '明るい光が画面いっぱいに広がる瞬間。'], ['まぶしい一日の欠片', 'きらめいていた今日のワンシーン。'], ['光で書いた日記', '日差しが先に話しかけてきた日。'], ['明るい午後', '明るさが長く残る一枚。'], ['光る隙間', '光が染み込んだ場所を写した写真。']],
-      dark: [['夜の温もり', '静かに一日を終える薄暗い光。'], ['月明かりの下の記録', '深い夜の空気の中に残った小さな場面。'], ['夜の手触り', '暗闇の中でより鮮明になるもの。'], ['静かな暗さ', '低い光が作る穏やかな雰囲気。'], ['影が休む場所', '光より影が先に見える時間。']],
-      green: [['緑の息吹', 'みずみずしい緑が満ちた場面。'], ['森からの招待', '緑の間を吹き抜けた今日の風。'], ['草葉の挨拶', '近くで見た緑の表情。'], ['緑が広がる日', '目が休まる緑色の一枚。'], ['葉の間で', '緑の影の下に留まった瞬間。']],
-      blue: [['青い余白', '涼しい青が心を空っぽにしてくれる場面。'], ['空に似た色', '青く広がる今日の空気。'], ['水色の記録', '青い光にしばらく留まった瞬間。'], ['澄んだ青', '穏やかに広がる青い光。'], ['青い息吹', '涼しい空気が感じられる一枚。']],
-      warm: [['あたたかい温度', '黄色い光がやさしく包む場面。'], ['夕焼けの余韻', 'あたたかく染まった一日の終わり。'], ['温もりの残る場所', 'あたたかい色が長く残る写真。'], ['ほのかな光', 'あたたかさがゆっくり広がる瞬間。'], ['黄昏の色', '一日があたたかく閉じていく時間。']],
-      neutral: [['今日の場面', '通り過ぎるのが惜しかった今日の一枚。'], ['一日の記録', '平凡だからこそ大切な今日の姿。'], ['少し止まった時間', 'ゆっくり眺めたくなる場面。'], ['小さな発見', '小さいけれど長く覚えている今日。'], ['淡々とした一日', '穏やかに残しておいた今日の表情。']]
-    }
-  };
-  function recommendTagsFor(a, lang) {
-    const ja = lang === 'ja';
-    const tags = [];
-    if (a.dominant) tags.push(FAM_WORDS[ja ? 'ja' : 'ko'][a.dominant][1] + (ja ? '中心' : ' 중심'));
-    tags.push(a.lum < 72 ? (ja ? '夜・暗め' : '야간·어둑') : a.lum > 182 ? (ja ? '明るい' : '밝음') : (ja ? 'やわらかい光' : '부드러운 빛'));
-    tags.push(a.sat > 0.34 ? (ja ? '鮮やか' : '선명') : a.sat < 0.1 ? (ja ? '穏やか' : '차분') : (ja ? '自然な色' : '자연스러운 색'));
-    tags.push(a.portrait ? (ja ? '縦' : '세로') : a.wide ? (ja ? '横' : '가로') : (ja ? '正方形' : '정사각'));
-    return tags;
-  }
-  function showRecommendPanel(analysis) {
-    const panel = document.getElementById('recommendPanel');
-    if (!analysis) { panel.classList.remove('show'); return; }
-    lastPhotoAnalysis = analysis;
-    const lang = currentLang === 'ja' ? 'ja' : 'ko';
-    const pool = buildRecommendations(analysis, lang);
-    /* test 6.7: tag / filename / capture-hour recommendations go first */
-    const TAG_TITLES = {
-      food: [['오늘의 한 끼', '맛있게 먹은 오늘의 기록.'], ['식탁 위의 행복', '한 입에 기분이 좋아지는 맛.']],
-      landscape: [['멀리 보이는 풍경', '눈이 시원해지는 오늘의 경치.'], ['바람이 지나는 곳', '풍경 속에 잠시 머문 순간.']],
-      person: [['오늘의 얼굴', '함께해서 더 좋은 오늘.'], ['웃음이 남은 날', '표정이 오래 기억날 한 장.']],
-      animal: [['귀여운 친구', '보고만 있어도 웃음이 나는 순간.'], ['작은 발걸음', '동물 친구와 함께한 오늘.']],
-      daily: [['소소한 하루', '평범해서 더 소중한 오늘의 모습.'], ['일상의 조각', '그냥 지나치기 아쉬웠던 장면.']]
-    };
-    if (lastPhotoTag && TAG_TITLES[lastPhotoTag]) pool.unshift(...TAG_TITLES[lastPhotoTag]);
-    const fname = (lastPhotoMeta.name || '').toLowerCase();
-    const KEYWORDS = [['cat', '고양이'], ['dog', '강아지'], ['food', '음식'], ['coffee', '커피'], ['sea', '바다'], ['sky', '하늘'], ['flower', '꽃'], ['snow', '눈'], ['rain', '비'], ['sunset', '노을']];
-    const kw = KEYWORDS.find(([k]) => fname.includes(k));
-    if (kw) pool.unshift([`${kw[1]}의 기록`, `${kw[1]}이 담긴 오늘의 한 장.`]);
-    if (typeof lastPhotoMeta.hour === 'number' && (lastPhotoMeta.hour >= 21 || lastPhotoMeta.hour < 5)) {
-      pool.unshift(['밤에 찍은 사진', '조용한 밤공기 속에서 남긴 장면.']);
-    } else if (typeof lastPhotoMeta.hour === 'number' && lastPhotoMeta.hour < 8) {
-      pool.unshift(['이른 아침의 빛', '하루가 시작되는 시간의 기록.']);
-    }
-    const tagsEl = document.getElementById('recommendTags');
-    tagsEl.innerHTML = '';
-    recommendTagsFor(analysis, lang).forEach(tag => {
-      const chip = document.createElement('span');
-      chip.className = 'recommend-tag'; chip.textContent = tag;
-      tagsEl.appendChild(chip);
-    });
-    const cardsEl = document.getElementById('recommendCards');
-    cardsEl.innerHTML = '';
-    [0, 1].forEach(offset => {
-      const pick = pool[(recommendSeed + offset) % pool.length];
-      const desc = pick[1];
-      const card = document.createElement('button');
-      card.type = 'button'; card.className = 'recommend-card';
-      const title = document.createElement('div');
-      title.className = 'recommend-card-title'; title.textContent = pick[0];
-      const descEl = document.createElement('div');
-      descEl.className = 'recommend-card-desc'; descEl.textContent = desc;
-      card.append(title, descEl);
-      card.onclick = () => {
-        document.getElementById('uploadTitleInput').value = pick[0].slice(0, 20);
-        document.getElementById('uploadDescInput').value = desc.slice(0, 50);
-        cardsEl.querySelectorAll('.recommend-card').forEach(c => c.classList.remove('selected'));
-        card.classList.add('selected');
-      };
-      cardsEl.appendChild(card);
-    });
-    panel.classList.add('show');
-  }
-  document.querySelectorAll('#recommendTagChips .tag-chip').forEach(chip => {
-    chip.onclick = () => {
-      lastPhotoTag = lastPhotoTag === chip.dataset.photoTag ? null : chip.dataset.photoTag;
-      document.querySelectorAll('#recommendTagChips .tag-chip').forEach(c => c.classList.toggle('selected', c.dataset.photoTag === lastPhotoTag));
-      recommendSeed = 0;
-      if (lastPhotoAnalysis) showRecommendPanel(lastPhotoAnalysis);
-    };
-  });
-  document.getElementById('refreshRecommendBtn').onclick = () => {
-    if (!lastPhotoAnalysis) return;
-    recommendSeed++;
-    showRecommendPanel(lastPhotoAnalysis);
-  };
   document.getElementById('photoFileInput').addEventListener('change', e => {
     const file = e.target.files && e.target.files[0];
     if (!file) return;
+    if (e.target.files.length > 1) showToast('사진은 1장만 선택돼요. 첫 번째 사진을 사용할게요.');
     document.getElementById('filePickLabel').textContent = `📷 ${file.name}`;
     if (!file.type || !file.type.startsWith('image/')) { showToast('이미지 파일만 올릴 수 있어요.'); e.target.value = ''; return; }
     if (file.size > 15 * 1024 * 1024) { showToast('사진이 너무 커요. 15MB 이하로 올려주세요.'); e.target.value = ''; return; }
-    lastPhotoMeta = { name: file.name, hour: file.lastModified ? new Date(file.lastModified).getHours() : null };
-    lastPhotoTag = null;
-    document.querySelectorAll('#recommendTagChips .tag-chip').forEach(c => c.classList.remove('selected'));
     const reader = new FileReader();
     reader.onerror = () => showToast('사진을 읽을 수 없어요. 다른 사진을 선택해주세요.');
     reader.onload = ev => {
       setUploadPreview(ev.target.result);
-      lastPhotoAnalysis = null; recommendSeed = 0;
-      analyzePhoto(ev.target.result, analysis => {
-        if (analysis) showRecommendPanel(analysis);
-        else showToast('사진을 분석할 수 없어요.');
-      });
     };
     reader.readAsDataURL(file);
   });
@@ -5777,9 +5668,7 @@
     const myArt = getMyArtworkToday();
     if (myArt && myArt.editCount >= 1) { showToast('오늘 수정 가능 횟수(1회)를 모두 사용했습니다.'); return; }
     document.getElementById('photoFileInput').value = '';
-    document.getElementById('recommendPanel').classList.remove('show');
-    lastPhotoAnalysis = null; recommendSeed = 0;
-    document.getElementById('filePickLabel').textContent = myArt ? '📷 사진 바꾸기' : '📷 사진 고르기';
+    document.getElementById('filePickLabel').textContent = myArt ? '📷 사진 바꾸기' : '📷 사진 선택하기';
     if (myArt) {
       document.getElementById('uploadModalEyebrow').textContent = 'EDIT ARTWORK (1/1 LEFT)';
       document.getElementById('uploadModalTitle').textContent = '오늘의 작품 수정 (마지막 1회)';
@@ -5799,8 +5688,10 @@
       document.getElementById('submitUploadBtn').textContent = '전시관에 걸기';
       setUploadPreview(null);
     }
+    document.getElementById('cancelUploadBtn').style.display = myArt ? 'block' : 'none';
     uploadModal.classList.add('open');
   };
+  document.getElementById('cancelUploadBtn').onclick = () => uploadModal.classList.remove('open');
   document.getElementById('closeUploadBtn').onclick = () => uploadModal.classList.remove('open');
   document.getElementById('submitUploadBtn').onclick = () => {
     if (!isToday()) return;
@@ -5825,7 +5716,7 @@
         }
         showToast('오늘의 작품이 전시관에 걸렸습니다. (수정 1회 가능)');
       }
-      currentSlideIdx = Math.max(0, MEMBERS.findIndex(m => m.id === currentUserId));
+      currentSlideIdx = Math.max(0, getSlideItems().findIndex(it => it.member && it.member.id === currentUserId));
       fileInput.value = ''; uploadModal.classList.remove('open');
       if (!saveExhibitionState()) showToast('저장 공간이 부족해 새로고침하면 사라질 수 있어요.');
       renderAll();
@@ -6027,6 +5918,43 @@
         ]
       }
     };
+    SONGS.grand_hall = {
+      title: '대성당의 개막식 (웅장한 창작곡)', beat: 0.9, beatsPerBar: 4, style: 'grand',
+      chords: {
+        Dm: { bass: 38, tones: [50, 57, 62, 65] }, Bb: { bass: 34, tones: [50, 53, 58, 65] },
+        F:  { bass: 41, tones: [53, 57, 60, 65] }, C:  { bass: 36, tones: [52, 55, 60, 64] },
+        Gm: { bass: 43, tones: [50, 55, 58, 62] }, A:  { bass: 33, tones: [49, 52, 57, 64] }
+      },
+      bars: [
+        { chord: 'Dm', melody: [[74, 0, 3], [69, 3, 1]] }, { chord: 'Bb', melody: [[77, 0, 2], [74, 2, 2]] },
+        { chord: 'F',  melody: [[81, 0, 3], [79, 3, 1]] }, { chord: 'C',  melody: [[79, 0, 2], [76, 2, 2]] },
+        { chord: 'Gm', melody: [[82, 0, 2], [81, 2, 1], [79, 3, 1]] }, { chord: 'Dm', melody: [[81, 0, 4]] },
+        { chord: 'Bb', melody: [[77, 0, 1], [79, 1, 1], [81, 2, 2]] }, { chord: 'A',  melody: [[76, 0, 2], [73, 2, 2]] }
+      ]
+    };
+    const playString = (freq, duration, volume) => {
+      const now = audioCtx.currentTime;
+      const lp = audioCtx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 1300;
+      const env = audioCtx.createGain();
+      env.gain.setValueAtTime(0.0001, now);
+      env.gain.linearRampToValueAtTime(volume, now + duration * 0.35);
+      env.gain.linearRampToValueAtTime(volume * 0.8, now + duration * 0.8);
+      env.gain.linearRampToValueAtTime(0.0001, now + duration + 0.6);
+      lp.connect(env); env.connect(trackGain);
+      [-7, 7].forEach(cents => {
+        const o = audioCtx.createOscillator(); o.type = 'sawtooth'; o.frequency.value = freq; o.detune.value = cents;
+        o.connect(lp); o.start(now); o.stop(now + duration + 0.7);
+      });
+    };
+    const playTimpani = (freq, delay, volume) => {
+      const at = audioCtx.currentTime + delay;
+      const o = audioCtx.createOscillator(); o.type = 'sine';
+      o.frequency.setValueAtTime(freq * 1.5, at); o.frequency.exponentialRampToValueAtTime(freq, at + 0.12);
+      const env = audioCtx.createGain();
+      env.gain.setValueAtTime(0.0001, at); env.gain.linearRampToValueAtTime(volume, at + 0.02);
+      env.gain.exponentialRampToValueAtTime(0.0001, at + 1.4);
+      o.connect(env); env.connect(trackGain); o.start(at); o.stop(at + 1.5);
+    };
     const song = SONGS[trackId] || SONGS.sunlit_gallery;
     const BEAT_SEC = song.beat;
     const midiFreq = m => 440 * Math.pow(2, (m - 69) / 12);
@@ -6034,7 +5962,15 @@
     const runBar = () => {
       const bar = song.bars[step % song.bars.length];
       const chord = song.chords[bar.chord];
-      if (song.style === 'waltz') {
+      if (song.style === 'grand') {
+        const len = BEAT_SEC * song.beatsPerBar;
+        chord.tones.forEach(t => playString(midiFreq(t), len, 0.014));
+        playString(midiFreq(chord.bass), len, 0.034);
+        playString(midiFreq(chord.bass + 12), len, 0.022);
+        playTimpani(midiFreq(chord.bass), 0, 0.13);
+        if (step % 4 === 3) [2.5, 3, 3.5].forEach(b => playTimpani(midiFreq(chord.bass), BEAT_SEC * b, 0.07));
+        bar.melody.forEach(([midi]) => playFeltPiano(midiFreq(midi - 12), 0, len, 0.035, trackGain));
+      } else if (song.style === 'waltz') {
         /* night waltz: deep bass, then two soft chord sighs */
         playFeltPiano(midiFreq(chord.bass), 0, BEAT_SEC * 2.8, 0.066, trackGain);
         [1, 2].forEach(beat => {
@@ -6222,51 +6158,60 @@
   /* weekly summary card */
   function openWeeklyCard() {
     const days = DATES.slice(-7);
-    const mine = days.map(d => (exhibitions[d].artworks || []).find(a => a.authorId === currentUserId) || null);
-    let picks = 0, reacts = 0;
+    const me = MEMBERS.find(m => m.id === currentUserId);
+    const works = [];
+    let picks = 0, notes = 0;
     days.forEach(d => {
       const ex = exhibitions[d];
-      Object.values(ex.picks || {}).forEach(v => { const art = (ex.artworks || []).find(a => a.id === v); if (art && art.authorId === currentUserId) picks++; });
-      mine.forEach(a => { if (a && a.reactions) reacts += Object.values(a.reactions).flat().length; });
+      const art = (ex.artworks || []).find(a => a.authorId === currentUserId);
+      if (!art) return;
+      works.push({ art, date: d });
+      notes += Object.keys(art.comments || {}).length;
+      picks += Object.values(ex.picks || {}).filter(v => v === art.id).length;
     });
-    const me = MEMBERS.find(m => m.id === currentUserId);
-    document.getElementById('weeklySummary').textContent =
-      `${me ? me.name : ''}님 · 출품 ${mine.filter(Boolean).length}장 · 받은 픽 ${picks}개 · 반응 ${reacts}개 · 🔥 ${streakDays(me)}일째`;
-    const grid = document.getElementById('weeklyGrid');
-    grid.innerHTML = '';
-    mine.concat([null]).slice(0, 8).forEach((a, i) => {
-      if (a && a.img) { const img = document.createElement('img'); img.src = a.img; img.alt = a.title || ''; grid.appendChild(img); }
-      else { const d = document.createElement('div'); d.className = 'weekly-empty'; d.textContent = i < 7 ? days[i].slice(6) : '우리들의 하루'; grid.appendChild(d); }
-    });
+    document.getElementById('weeklyPeriod').textContent = `${days[0]} – ${days[6]}`;
+    document.getElementById('weeklySummary').textContent = `${me ? me.name : ''} 개인전 · 출품 ${works.length}점 · 받은 픽 ${picks} · 관람평 ${notes}`;
+    const hall = document.getElementById('weeklyGrid');
+    hall.innerHTML = works.length ? works.map((w, i) => `
+      <figure class="wk-work">
+        <div class="wk-frame"><img src="${w.art.img}" alt="${escapeHtmlText(w.art.title)}"></div>
+        <figcaption><b>${escapeHtmlText(w.art.title)}</b><span>${escapeHtmlText(w.art.desc || '')}</span><i>No. ${i + 1} · ${w.date}</i></figcaption>
+      </figure>`).join('') : '<div class="wk-empty">이번 주에 건 작품이 아직 없어요.<br>첫 작품을 출품하면 이곳에 전시됩니다.</div>';
     document.getElementById('weeklyOverlay').classList.add('open');
-    window.__weeklyMine = mine;
+    document.querySelector('#weeklyOverlay .wk-scroll').scrollTop = 0;
+    window.__weeklyMine = works;
   }
   document.getElementById('weeklyCardBtn').onclick = openWeeklyCard;
   document.getElementById('weeklyClose').onclick = () => document.getElementById('weeklyOverlay').classList.remove('open');
   document.getElementById('weeklyDownload').onclick = async () => {
-    const cv = document.createElement('canvas'); cv.width = 720; cv.height = 900;
+    const works = window.__weeklyMine || [];
+    if (!works.length) { showToast('저장할 작품이 아직 없어요.'); return; }
+    const ROW = 640, cv = document.createElement('canvas'); cv.width = 900; cv.height = 300 + works.length * ROW;
     const c = cv.getContext('2d');
-    c.fillStyle = '#fdf6ec'; c.fillRect(0, 0, 720, 900);
-    c.fillStyle = '#292524'; c.font = 'bold 40px sans-serif'; c.textAlign = 'center';
-    c.fillText('우리들의 하루 전시회', 360, 80);
-    c.font = '24px sans-serif'; c.fillStyle = '#78716c';
-    c.fillText(document.getElementById('weeklySummary').textContent, 360, 125);
-    const mine = window.__weeklyMine || [];
-    for (let i = 0; i < 7; i++) {
-      const x = 60 + (i % 4) * 155, y = 170 + Math.floor(i / 4) * 300;
-      const a = mine[i];
-      if (a && a.img) {
-        await new Promise(res => { const im = new Image(); im.onload = () => { c.drawImage(im, x, y, 140, 210); res(); }; im.onerror = res; im.src = a.img; });
-        c.fillStyle = '#292524'; c.font = 'bold 19px sans-serif';
-        c.fillText((a.title || '').slice(0, 9), x + 70, y + 240);
-      } else {
-        c.fillStyle = '#ede6d9'; c.fillRect(x, y, 140, 210);
-        c.fillStyle = '#a8a29e'; c.font = '20px sans-serif'; c.fillText('빈 자리', x + 70, y + 110);
-      }
+    c.fillStyle = '#17161a'; c.fillRect(0, 0, cv.width, cv.height);
+    c.textAlign = 'center'; c.fillStyle = '#efe6d2'; c.font = '64px serif'; c.fillText('이레의 기록', 450, 130);
+    c.font = '24px serif'; c.fillStyle = '#b9a57c';
+    c.fillText(document.getElementById('weeklyPeriod').textContent, 450, 180);
+    c.fillText(document.getElementById('weeklySummary').textContent, 450, 220);
+    for (let i = 0; i < works.length; i++) {
+      const w = works[i], top = 290 + i * ROW;
+      await new Promise(res => {
+        const im = new Image();
+        im.onload = () => {
+          const k = Math.min(600 / im.width, 440 / im.height), dw = im.width * k, dh = im.height * k, x = 450 - dw / 2;
+          c.fillStyle = '#b08d4f'; c.fillRect(x - 40, top - 10, dw + 80, dh + 80);
+          c.fillStyle = '#f8f5ee'; c.fillRect(x - 30, top, dw + 60, dh + 60);
+          c.drawImage(im, x, top + 30, dw, dh);
+          c.fillStyle = '#efe6d2'; c.font = '30px serif'; c.fillText(w.art.title || '', 450, top + dh + 120);
+          c.fillStyle = '#8f8778'; c.font = '20px serif'; c.fillText(w.date, 450, top + dh + 155);
+          res();
+        };
+        im.onerror = res; im.src = w.art.img;
+      });
     }
     const a = document.createElement('a');
-    a.href = cv.toDataURL('image/png'); a.download = '주간전시결산.png'; a.click();
-    showToast('결산 카드 이미지를 저장했어요.');
+    a.href = cv.toDataURL('image/png'); a.download = '주간전시도록.png'; a.click();
+    showToast('전시 도록 이미지를 저장했어요.');
   };
   /* backup from MY too, with size warning */
   document.getElementById('myBackupExportBtn').onclick = () => {
@@ -6291,8 +6236,140 @@
     setTimeout(() => {
       doors.classList.remove('show', 'open');
       document.body.classList.remove('intro-lock', 'intro-brighten');
+      startTutorial();
     }, 1150 + 2500);
   };
+
+  /* ===== forced tutorial (runs once, after the doors open) ===== */
+  const TUT_KEY = 'daily_exhibition_tutorial_done';
+  let tut = null;
+  const $q = sel => document.querySelector(sel);
+  const isOpen = id => document.getElementById(id).classList.contains('open');
+  const me = () => MEMBERS.find(m => m.id === currentUserId);
+  function startTutorial() {
+    let done = false;
+    try { done = localStorage.getItem(TUT_KEY) === '1'; } catch (err) {}
+    if (done || tut || !isToday()) return;
+    const hasCrown = () => me().inventory.includes('head_crown');
+    const hadCrown = hasCrown();
+    let startSlide = currentSlideIdx, seenSettings = false, seenRoom = false, roomOk = false, okPressed = false;
+    const steps = [
+      { text: '좌우로 슬라이딩 해보세요', arrows: true, target: () => $q('#galleryViewport .slide-item:nth-child(' + (currentSlideIdx + 1) + ') .artwork-frame'),
+        allow: () => [$q('#galleryViewport')], noClick: true, done: () => currentSlideIdx !== startSlide },
+      { skip: () => { const a = getMyArtworkToday(); return !!a; },
+        text: () => !isOpen('uploadModal') ? '사진을 출품해보세요' : (document.getElementById('uploadPreviewImg').getAttribute('src') ? '제목을 적고 ‘전시관에 걸기’를 눌러주세요' : '‘사진 선택하기’를 눌러주세요'),
+        target: () => !isOpen('uploadModal') ? $q('#openUploadBtn') : (document.getElementById('uploadPreviewImg').getAttribute('src') ? $q('#submitUploadBtn') : $q('#filePickBtn')),
+        allow: () => !isOpen('uploadModal') ? [$q('#openUploadBtn')] : [$q('#uploadModal .modal-sheet')],
+        deny: '#closeUploadBtn, #cancelUploadBtn', done: () => !!getMyArtworkToday() && !isOpen('uploadModal') },
+      { skip: () => !me().isAdmin,
+        text: () => isOpen('settingsModal') ? '여러 가지 눌러보고 ‘설정 완료’를 눌러주세요' : '설정에서 여러 가지 눌러보세요',
+        target: () => isOpen('settingsModal') ? $q('#adminDoneBtn') : $q('#settingsBtn'),
+        allow: () => isOpen('settingsModal') ? [$q('#settingsModal .modal-card')] : [$q('#settingsBtn')],
+        deny: '.curate-remove-btn, #backupImportBtn, #backupExportBtn', whole: () => isOpen('settingsModal') && $q('#settingsModal .modal-card'),
+        done: () => { if (isOpen('settingsModal')) seenSettings = true; return seenSettings && !isOpen('settingsModal'); } },
+      { text: 'MY, 이곳을 눌러보세요', target: () => $q('#myBtn'), done: () => isOpen('myModal') },
+      { text: () => !seenRoom ? '‘내 방’을 눌러보세요' : (!roomOk ? '가구들을 이리저리 드래그해서 배치해보세요' : '‘돌아가기’를 눌러주세요'),
+        ok: () => seenRoom && !roomOk, onOk: () => { roomOk = true; },
+        target: () => !seenRoom ? $q('#openMyRoomBtn') : (!roomOk ? $q('#pixelRoomCanvas') : $q('#closeMyRoomBtn')),
+        allow: () => !seenRoom ? [$q('#openMyRoomBtn')] : (!roomOk ? [$q('#pixelRoomCanvas'), $q('#roomLegend'), $q('#rotateRoomBtn')] : [$q('#closeMyRoomBtn')]),
+        noFinger: () => seenRoom && !roomOk,
+        done: () => { if (isOpen('myRoomOverlay')) seenRoom = true; return roomOk && !isOpen('myRoomOverlay'); } },
+      { skip: () => hadCrown, text: '상점을 눌러보세요', target: () => $q('#openShopBtn'),
+        enter: () => { currentShopTab = 'char'; currentCharCategory = 'head'; document.querySelectorAll('.shop-tab-pill').forEach(t => t.classList.toggle('active', t.dataset.shopTab === 'char')); },
+        done: () => isOpen('shopModal') },
+      { skip: () => hadCrown, text: '미니 왕관의 ‘구매’를 눌러보세요', target: () => $q('[data-buy-id="head_crown"]'), done: hasCrown },
+      { skip: () => hadCrown, text: '아래의 ‘닫기’를 눌러보세요', target: () => $q('#shopDoneBtn'), done: () => !isOpen('shopModal') },
+      { text: '왼쪽의 캐릭터를 눌러보세요', target: () => $q('#myProfileAvatar'), done: () => isOpen('equipModal') },
+      { skip: () => (me().equipped || {}).head === 'head_crown', text: '미니 왕관을 눌러보세요',
+        target: () => $q('.equip-inv-card[data-item-id="head_crown"]'), done: () => (me().equipped || {}).head === 'head_crown' },
+      { text: '이제부터 자유롭게 상점을 이용하거나 옵션으로 여러 가지 설정해보세요', ok: () => true, onOk: () => { okPressed = true; },
+        target: () => null, allow: () => [], done: () => okPressed }
+    ];
+    tut = { steps, i: -1, enterNext() {
+      do { this.i++; } while (this.steps[this.i] && this.steps[this.i].skip && this.steps[this.i].skip());
+      const st = this.steps[this.i];
+      if (!st) return endTutorial();
+      startSlide = currentSlideIdx;
+      if (st.enter) st.enter();
+      this.scrolled = null;
+    } };
+    document.getElementById('tutLayer').classList.add('on');
+    document.getElementById('tutOk').onclick = () => { const st = tut && tut.steps[tut.i]; if (st && st.onOk) st.onOk(); };
+    document.getElementById('tutSkip').onclick = endTutorial;
+    tut.enterNext();
+    tut.timer = setInterval(drawTutorial, 120);
+    drawTutorial();
+  }
+  function endTutorial() {
+    if (!tut) return;
+    clearInterval(tut.timer); tut = null;
+    document.getElementById('tutLayer').classList.remove('on');
+    try { localStorage.setItem(TUT_KEY, '1'); } catch (err) {}
+  }
+  function drawTutorial() {
+    if (!tut) return;
+    let st = tut.steps[tut.i];
+    if (st.done()) { tut.enterNext(); if (!tut) return; st = tut.steps[tut.i]; }
+    const layer = document.getElementById('tutLayer'), hole = document.getElementById('tutHole');
+    const tip = document.getElementById('tutTip'), finger = document.getElementById('tutFinger');
+    const target = st.target();
+    if (target && tut.scrolled !== target) { tut.scrolled = target; if (!st.arrows) target.scrollIntoView({ block: 'nearest', inline: 'nearest' }); }
+    const text = typeof st.text === 'function' ? st.text() : st.text;
+    const textEl = document.getElementById('tutText');
+    if (textEl.textContent !== text) textEl.textContent = text;
+    document.getElementById('tutOk').style.display = st.ok && st.ok() ? 'inline-block' : 'none';
+    const lit = (st.whole && st.whole()) || target;
+    const r = lit ? lit.getBoundingClientRect() : null;
+    layer.classList.toggle('nohole', !r);
+    Object.assign(hole.style, r ? { left: r.left - 6 + 'px', top: r.top - 6 + 'px', width: r.width + 12 + 'px', height: r.height + 12 + 'px' }
+      : { left: '50%', top: '50%', width: '0px', height: '0px' });
+    const H = window.innerHeight, W = window.innerWidth;
+    const t = target ? target.getBoundingClientRect() : null;
+    const showFinger = t && !st.arrows && !(st.noFinger && st.noFinger());
+    finger.style.display = showFinger ? 'block' : 'none';
+    let fingerAbove = false;
+    if (showFinger) {
+      fingerAbove = t.bottom + 56 > H;
+      finger.textContent = fingerAbove ? '👇' : '👆';
+      finger.style.left = Math.min(W - 46, Math.max(4, t.left + t.width / 2 - 20)) + 'px';
+      finger.style.top = (fingerAbove ? t.top - 56 : t.bottom + 2) + 'px';
+    }
+    const h = tip.offsetHeight || 80;
+    let top;
+    if (!r) top = (H - h) / 2;
+    else {
+      const above = r.top - h - (fingerAbove ? 64 : 16), below = r.bottom + (showFinger && !fingerAbove ? 58 : 16);
+      if (below + h < H - 8) top = below; else if (above > 8) top = above; else top = r.top + r.height / 2 > H / 2 ? 8 : H - h - 8;
+    }
+    if (isOpen('uploadModal') && document.getElementById('uploadPreviewImg').getAttribute('src')) top = 8;
+    tip.style.top = top + 'px';
+    /* 가리키는 버튼을 가리면 그 위로 비켜요 */
+    const skip = document.getElementById('tutSkip');
+    skip.style.bottom = '';
+    const k = skip.getBoundingClientRect();
+    if (t && t.right > k.left && t.left < k.right && t.bottom > k.top && t.top < k.bottom) skip.style.bottom = (H - t.top + 10) + 'px';
+    ['tutLeft', 'tutRight'].forEach((id, k) => {
+      const el = document.getElementById(id), app = document.getElementById('app').getBoundingClientRect();
+      el.style.display = st.arrows && t ? 'block' : 'none';
+      if (st.arrows && t) { el.style.left = (k ? app.right - 30 : app.left + 8) + 'px'; el.style.top = (t.top + t.height / 2 - 34) + 'px'; }
+    });
+  }
+  /* everything except what the current step points at is inert */
+  ['pointerdown', 'pointerup', 'mousedown', 'mouseup', 'click', 'dblclick', 'touchstart', 'touchmove', 'wheel', 'keydown'].forEach(type => {
+    window.addEventListener(type, e => {
+      if (!tut) return;
+      const node = e.target && e.target.nodeType === 1 ? e.target : null;
+      if (node && (node.id === 'tutOk' || node.id === 'tutSkip')) return;
+      const st = tut.steps[tut.i];
+      const allowed = st.allow ? st.allow() : [st.target()];
+      let ok = !!node && allowed.some(el => el && el.contains(node)) && !(st.deny && node.closest(st.deny));
+      if (type === 'keydown') ok = !!node && node.tagName === 'INPUT' && e.key !== 'Escape';
+      if (ok && st.noClick && (type === 'click' || type === 'dblclick')) ok = false;
+      if (ok) return;
+      e.stopImmediatePropagation();
+      if (e.cancelable) e.preventDefault();
+    }, { capture: true, passive: false });
+  });
 
   function renderAll() {
     const curUser = MEMBERS.find(m => m.id === currentUserId);
@@ -6367,12 +6444,12 @@
   renderAll();
 
   /* ---------- Language: 한국어 / 日本語 ---------- */
-  const JA_DICT = {'봄':'春','여름':'夏','가을':'秋','겨울':'冬','전시 기록·포인트·방 꾸미기를 파일 하나로 저장해요. 가져오면 현재 기록을 덮어써요.':'展示記録・ポイント・部屋飾りを1つのファイルに保存します。読み込むと現在の記録を上書きします。','테스트 모드!!!!':'テストモード!!!!','작품 출품해보기':'作品を出品してみる','좌우 슬라이딩해서 다른작품 봐보기':'左右にスライドして他の作品を見る','설정에서 이것저것 만져보기':'設定でいろいろ触ってみる','MY를 눌러 케릭터. 방꾸미기 해보기':'MYを押してキャラクター・部屋飾りをしてみる','아이디어 인수에게 알려주기~~~!!!':'アイデアをインスに教えてね~~~!!!','확인':'確認','취소':'キャンセル','초기화':'リセット','테스트모드입니다':'テストモードです','처음상태로 되돌리겠습니까?':'最初の状態に戻しますか？','일째':'日目','주간 결산':'週間まとめ','🗓 주간 결산':'🗓 週間まとめ','백업':'バックアップ','⬇ 백업':'⬇ バックアップ','⬆ 가져오기':'⬆ インポート','⬇ 백업 내보내기':'⬇ バックアップを書き出す','⬆ 백업 가져오기':'⬆ バックアップを読み込む','전시 기록·포인트·방꾸미기를 파일 하나로 저장해요. 가져오면 현재 기록을 덮어써요.':'展示記録・ポイント・部屋飾りを1つのファイルに保存します。読み込むと現在の記録を上書きします。','이펙트':'エフェクト','🔒 정원':'🔒 庭','내 사진 액자':'私の写真フレーム','내가 출품한 최신 사진이 방 액자에 걸려요':'出品した最新の写真が部屋のフレームに飾られます','반짝반짝 이펙트':'キラキラエフェクト','캐릭터 주변에 별빛이 반짝였다 부드럽게 사라져요':'キャラクターの周りで星の光がきらめいて、やさしく消えます','하트 뿅뿅 이펙트':'ハートぽんぽんエフェクト','캐릭터 주변에 하트가 떠올랐다 사라져요':'キャラクターの周りにハートが浮かんで消えます','음표 룰루 이펙트':'音符ルルルエフェクト','캐릭터 주변에 음표가 살랑살랑 떠다녀요':'キャラクターの周りを音符がゆらゆら漂います','비눗방울 이펙트':'シャボン玉エフェクト','캐릭터 주변에 비눗방울이 몽글몽글 떠올라요':'キャラクターの周りにシャボン玉がもこもこ浮かびます','💡 조명':'💡 照明','📚 책장':'📚 本棚','조명':'照明','책장':'本棚','아직 올린 사진이 없어요':'まだアップした写真がありません','눈':'雪','빛':'光','미리보기':'プレビュー','화이트 테마':'ホワイトテーマ','다크 테마':'ダークテーマ','드라마틱 앰버':'ドラマチックアンバー','문라이트 블루':'ムーンライトブルー','프레임 글로우':'フレームグロー','끄기':'オフ','벽지·벽화':'壁紙・壁画','책상·의자':'机・椅子','정원':'庭','스페셜':'スペシャル','오늘의 픽':'今日のピック','방':'部屋','평':'評','우리들의 하루 전시회':'私たちの一日展覧会','전시회 관리자 설정':'展覧会の管理者設定','전시회 설정':'展覧会の設定','전시회 메인 제목':'展覧会のメインタイトル','전시회 영문/부제':'展覧会の英語・サブタイトル','기본 & 관리':'基本＆管理','기본 &amp; 관리':'基本＆管理','프레임':'フレーム','핀조명':'ピンスポット','글꼴':'フォント','캐릭터':'キャラクター','설정 완료':'設定完了','오늘의 주제':'今日のテーマ','이 날의 주제':'この日のテーマ','예: 오늘은 빨간 것':'例：今日は赤いもの','오늘의 픽 보이기':'今日のピックの表示','선택받은 사람에게만':'選ばれた人にだけ','모두에게 보이기':'全員に見せる','오늘의 픽은 선택받은 사람에게만 보여요.':'今日のピックは選ばれた人にだけ見えます。','오늘의 픽이 모두에게 보여요.':'今日のピックが全員に見えます。','당일 전시관 작품 큐레이팅':'当日の展示作品キュレーション','전시된 작품이 없습니다.':'展示された作品がありません。','전시된 작품이 없습니다':'展示された作品がありません','전시 내리기':'展示を下げる','벽면 테마나 액자를 선택하면 0.5초 동안 설정 창이 숨겨져 실제 전시관을 미리 볼 수 있습니다.':'壁面テーマや額縁を選ぶと0.5秒間設定画面が隠れて実際の展示室をプレビューできます。','갤러리 벽면 테마':'ギャラリー壁面テーマ','액자 프레임 스타일':'額縁フレームスタイル','조명을 선택하면 0.5초 동안 설정 창이 숨겨져 6종의 핀조명 연출을 즉시 확인할 수 있습니다.':'照明を選ぶと0.5秒間設定画面が隠れて6種のピンスポット演出をすぐ確認できます。','글꼴을 선택하면 0.5초 동안 설정 창이 숨겨져 타이틀과 명패 서체를 바로 미리 볼 수 있습니다.':'フォントを選ぶと0.5秒間設定画面が隠れてタイトルとプレートの書体をすぐプレビューできます。','트랙을 한 번 누르면 미리듣기가 재생되고, 재생 중인 트랙을 다시 누르면 즉시 정지됩니다. (다른 곡 전환 시 자동 크로스페이드)':'トラックを一度押すと試聴が再生され、再生中のトラックをもう一度押すとすぐ止まります。（曲の切替時は自動クロスフェード）','전시회 참여 멤버':'展覧会の参加メンバー','종 랜덤':'種ランダム','🎲 캐릭터 랜덤 재추첨':'🎲 キャラクター再抽選','50종 캐릭터가 새로 랜덤 배정되었습니다.':'50種のキャラクターが新しくランダムに割り当てられました。','프레임·핀조명·글꼴·BGM은':'フレーム・ピンスポット・フォント・BGMは','당일에만 적용됩니다':'当日にだけ適用されます','관리자':'管理者','오늘':'今日','읽기 전용':'読み取り専用','이전 날짜':'前の日付','다음 날짜':'次の日付','★ 전시 완성':'★ 展示完成','+ 오늘의 작품 출품하기':'+ 今日の作品を出品する','✎ 오늘의 작품 수정하기 (남은 1회)':'✎ 今日の作品を修正する（残り1回）','오늘 수정 완료 (1/1)':'今日の修正完了（1/1）','지난 전시회는 편집할 수 없습니다':'過去の展覧会は編集できません','지난 전시회는 편집할 수 없습니다.':'過去の展覧会は編集できません。','과거 날짜의 전시회는 읽기 전용으로 열람만 가능합니다.':'過去の日付の展覧会は読み取り専用で閲覧のみ可能です。','작품을 눌러 크게 감상하고, 내 캐릭터는 한줄평, 친구 캐릭터는 방 놀러 가기예요.':'作品を押して大きく鑑賞し、自分のキャラクターは一言コメント、友達のキャラクターは部屋へ遊びに行けます。','올린 작품은 오늘 딱 한 번만 수정할 수 있어요.':'投稿した作品は今日一度だけ修正できます。','오늘의 작품 수정 횟수(1회)를 모두 사용했습니다.':'今日の作品の修正回数（1回）をすべて使いました。','오늘 수정 가능 횟수(1회)를 모두 사용했습니다.':'今日の修正可能回数（1回）をすべて使いました。','오늘의 픽 ♡':'今日のピック ♡','오늘의 픽 ♥':'今日のピック ♥','★ 오늘의 명작':'★ 今日の名作','아직 미출품 작품이에요.':'まだ未出品の作品です。','내 작품은 픽할 수 없어요.':'自分の作品はピックできません。','자신의 작품에는 오늘의 픽을 누를 수 없습니다.':'自分の作品に今日のピックは押せません。','지난 날짜의 전시회는 오늘의 픽을 변경할 수 없습니다.':'過去の日付の展覧会では今日のピックを変更できません。','오늘의 픽을 취소했습니다.':'今日のピックを取り消しました。','이미 다른 작품에 누르셨습니다.':'すでに他の作品に押しています。','오늘의 픽으로 선택했습니다! ♥':'今日のピックに選びました！♥','빈 액자 · 오늘':'空の額縁 · 今日','빈 자리':'空きスペース','아직 작품이 걸리지 않은 자리예요.':'まだ作品が掛かっていない場所です。','아직 출품 전이에요. 빈 액자에 조명이 켜지길 기다리고 있어요.':'まだ出品前です。空の額縁に明かりが灯るのを待っています。','이 날의 전시 기록이 비어 있습니다.':'この日の展示記録は空です。','관람객':'観覧客','내 시점':'自分の視点','오전':'午前','오후':'午後','방금 전':'たった今','방금 수정됨':'たった今修正','오늘의 작품 출품':'今日の作品の出品','오늘의 작품 수정 (마지막 1회)':'今日の作品の修正（最後の1回）','오늘 하루 1작품을 올리고, 이후 딱 1번만 수정할 수 있습니다.':'今日1作品を投稿し、その後一度だけ修正できます。','수정하면 오늘 더 이상 변경할 수 없습니다.':'修正すると今日はもう変更できません。','사진 선택':'写真の選択','📷 사진 고르기':'📷 写真を選ぶ','📷 사진 바꾸기':'📷 写真を変える','사진 고르기':'写真を選ぶ','액자에 걸린 모습이에요':'額縁に掛かった姿です','↻ 회전':'↻ 回転','✨ 사진 분석 추천':'✨ 写真分析おすすめ','사진 분석 추천':'写真分析おすすめ','↻ 다른 추천':'↻ 別のおすすめ','작품 제목':'作品タイトル','작품 설명':'作品の説明','예: 퇴근길 노을':'例：帰り道の夕焼け','짧은 감상을 남겨보세요':'短い感想を残してみてください','전시관에 걸기':'展示室に掛ける','수정 완료하기 (1회 소진)':'修正を完了する（1回消費）','먼저 사진을 선택해주세요.':'先に写真を選んでください。','사진을 먼저 선택해주세요.':'先に写真を選んでください。','사진을 분석할 수 없어요.':'写真を分析できません。','사진을 분석해 제목과 설명을 추천했어요.':'写真を分析してタイトルと説明をおすすめしました。','이미지 파일만 올릴 수 있어요.':'画像ファイルだけ投稿できます。','사진이 너무 커요. 15MB 이하로 올려주세요.':'写真が大きすぎます。15MB以下で投稿してください。','사진을 읽을 수 없어요. 다른 사진을 선택해주세요.':'写真を読み込めません。別の写真を選んでください。','이미지를 열 수 없어요. 다른 사진을 선택해주세요.':'画像を開けません。別の写真を選んでください。','오늘의 순간':'今日の瞬間','기록으로 남긴 하루의 장면.':'記録として残した一日の場面。','작품이 수정되었습니다. (오늘 수정 완료 1/1)':'作品が修正されました。（今日の修正完了 1/1）','오늘의 작품이 전시관에 걸렸습니다. (수정 1회 가능)':'今日の作品が展示室に掛かりました。（修正1回可能）','저장 공간이 부족해 새로고침하면 사라질 수 있어요.':'保存容量が不足して、再読み込みすると消えるかもしれません。','★ 전원 출품 완료! 오늘 전시가 완성됐어요.':'★ 全員出品完了！今日の展示が完成しました。','전원 출품 완료!':'全員出品完了！','업로드 미리보기':'アップロードプレビュー','관람 한줄평 남기기':'観覧一言コメントを残す','최대 6글자까지 입력할 수 있어요.':'最大6文字まで入力できます。','최대 6글자 입력':'最大6文字入力','한줄평 등록':'一言コメント登録','한줄평을 입력해주세요.':'一言コメントを入力してください。','한줄평이 등록되었습니다.':'一言コメントが登録されました。','지난 전시회에는 한줄평을 남길 수 없습니다.':'過去の展覧会には一言コメントを残せません。','✎평':'✎評','🏠방':'🏠部屋','작품 집중 감상':'作品の集中鑑賞','집중 감상 닫기':'集中鑑賞を閉じる','닫기':'閉じる','닫기 ×':'閉じる ×','내 개인 창':'自分の個人画面','연주회 BGM':'演奏会BGM','배경음악 토글':'背景音楽トグル','BGM 일시 정지':'BGM一時停止','BGM 정지됨':'BGM停止','■ 재생 중':'■ 再生中','▶ 재생':'▶ 再生','선택':'選択','완료':'完了','초기화':'初期化','끄기':'オフ','전체':'全体','준비 중':'準備中','무료':'無料','구매':'購入','선물':'プレゼント','선물하기':'プレゼントする','보유 중':'所持中','이미 보유 중':'すでに所持中','적용':'適用','적용 중 · 해제':'適用中 · 解除','적용 중':'適用中','미리보기':'プレビュー','장착 중':'装着中','장비':'装備','장비 해제됨':'装備解除','이름 변경':'名前変更','이름 저장하기':'名前を保存','새 이름 입력 (최대 6글자)':'新しい名前を入力（最大6文字）','이름을 입력해주세요.':'名前を入力してください。','이름이 변경되었습니다.':'名前が変更されました。','현재 내 포인트':'現在の自分のポイント','보유 포인트:':'所持ポイント：','포인트 현황':'ポイント状況','포인트 상점':'ポイントショップ','🛍️ 상점':'🛍️ ショップ','🏠 내 방':'🏠 自分の部屋','📸 내 사진 모아보기':'📸 自分の写真まとめ','내 사진 모아보기':'自分の写真まとめ','최근 7일 내가 올린 사진 · 휘리릭 콜라주':'最近7日間に投稿した写真 · くるくるコラージュ','아직 올린 사진이':'まだ投稿した写真が','없어요':'ありません','사진 출품 (+15P)':'写真出品（+15P）','관람평 작성 (개당 +3P)':'観覧コメント作成（1件+3P）','출석체크 (+10P)':'出席チェック（+10P）','오늘의 픽 (+3P)':'今日のピック（+3P）','오늘 가능':'今日可能','오늘 완료':'今日完了','개 완료':'件完了','획득!':'獲得！','보유':'所持','포인트가 부족해요.':'ポイントが不足しています。','필요, 보유':'必要、所持','캐릭터 꾸미기':'キャラクター着せ替え','캐릭터 장비 장착':'キャラクター装備装着','캐릭터 눌러서 장비 장착':'キャラクターを押して装備装着','캐릭터를 눌러 아이템을 장착하세요':'キャラクターを押してアイテムを装着してください','장착된 슬롯을 누르면 해제되고, 아래 아이템을 누르면 장착됩니다.':'装着中のスロットを押すと解除され、下のアイテムを押すと装着されます。','착용 중인 장비를 모두 초기화했습니다.':'着用中の装備をすべて初期化しました。','비어있음':'空っぽ','머리':'頭','몸':'体','다리':'脚','신발':'靴','악세사리':'アクセサリー','보유한 캐릭터 아이템이 없습니다.':'所持しているキャラクターアイテムがありません。','상점에서 구매해보세요!':'ショップで購入してみてください！','부위에 보유한 아이템이 없습니다.':'部位に所持しているアイテムがありません。','왼쪽 카테고리를 눌러 캐릭터·방 아이템을 자유롭게 꾸며보세요.':'左のカテゴリーを押してキャラクター・部屋アイテムを自由に飾ってみてください。','구매 기능은 준비 중입니다.':'購入機能は準備中です。','구매 완료! MY → 캐릭터에서 장착하세요.':'購入完了！MY → キャラクターで装着してください。','구매 및 적용 완료!':'購入と適用が完了しました！','장착 완료!':'装着完了！','장착 해제':'装着解除','누구에게 선물할까요?':'誰にプレゼントしますか？','을(를) 선물했어요 🎁':'をプレゼントしました 🎁','선물하기 🎁':'プレゼントする 🎁','이미 보유한 아이템이에요.':'すでに所持しているアイテムです。','친구':'友達','누군가':'誰か','🏠 방':'🏠 部屋','아직 출품 전이에요.':'まだ出品前です。','빈 액자에':'空の額縁に','조명이 켜지길 기다리고 있어요.':'明かりが灯るのを待っています。','언어 선택':'言語選択',
+  const JA_DICT = {'봄':'春','여름':'夏','가을':'秋','겨울':'冬','전시 기록·포인트·방 꾸미기를 파일 하나로 저장해요. 가져오면 현재 기록을 덮어써요.':'展示記録・ポイント・部屋飾りを1つのファイルに保存します。読み込むと現在の記録を上書きします。','테스트 모드!!!!':'テストモード!!!!','작품 출품해보기':'作品を出品してみる','좌우 슬라이딩해서 다른작품 봐보기':'左右にスライドして他の作品を見る','설정에서 이것저것 만져보기':'設定でいろいろ触ってみる','MY를 눌러 케릭터. 방꾸미기 해보기':'MYを押してキャラクター・部屋飾りをしてみる','아이디어 인수에게 알려주기~~~!!!':'アイデアをインスに教えてね~~~!!!','확인':'確認','취소':'キャンセル','초기화':'リセット','테스트모드입니다':'テストモードです','처음상태로 되돌리겠습니까?':'最初の状態に戻しますか？','일째':'日目','주간 결산':'週間まとめ','🗓 주간 결산':'🗓 週間まとめ','백업':'バックアップ','⬇ 백업':'⬇ バックアップ','⬆ 가져오기':'⬆ インポート','⬇ 백업 내보내기':'⬇ バックアップを書き出す','⬆ 백업 가져오기':'⬆ バックアップを読み込む','전시 기록·포인트·방꾸미기를 파일 하나로 저장해요. 가져오면 현재 기록을 덮어써요.':'展示記録・ポイント・部屋飾りを1つのファイルに保存します。読み込むと現在の記録を上書きします。','이펙트':'エフェクト','🔒 정원':'🔒 庭','내 사진 액자':'私の写真フレーム','내가 출품한 최신 사진이 방 액자에 걸려요':'出品した最新の写真が部屋のフレームに飾られます','반짝반짝 이펙트':'キラキラエフェクト','캐릭터 주변에 별빛이 반짝였다 부드럽게 사라져요':'キャラクターの周りで星の光がきらめいて、やさしく消えます','하트 뿅뿅 이펙트':'ハートぽんぽんエフェクト','캐릭터 주변에 하트가 떠올랐다 사라져요':'キャラクターの周りにハートが浮かんで消えます','음표 룰루 이펙트':'音符ルルルエフェクト','캐릭터 주변에 음표가 살랑살랑 떠다녀요':'キャラクターの周りを音符がゆらゆら漂います','비눗방울 이펙트':'シャボン玉エフェクト','캐릭터 주변에 비눗방울이 몽글몽글 떠올라요':'キャラクターの周りにシャボン玉がもこもこ浮かびます','💡 조명':'💡 照明','📚 책장':'📚 本棚','조명':'照明','책장':'本棚','아직 올린 사진이 없어요':'まだアップした写真がありません','눈':'雪','빛':'光','미리보기':'プレビュー','화이트 테마':'ホワイトテーマ','다크 테마':'ダークテーマ','드라마틱 앰버':'ドラマチックアンバー','문라이트 블루':'ムーンライトブルー','프레임 글로우':'フレームグロー','끄기':'オフ','벽지·벽화':'壁紙・壁画','책상·의자':'机・椅子','정원':'庭','스페셜':'スペシャル','오늘의 픽':'今日のピック','방':'部屋','평':'評','우리들의 하루 전시회':'私たちの一日展覧会','전시회 관리자 설정':'展覧会の管理者設定','전시회 설정':'展覧会の設定','전시회 메인 제목':'展覧会のメインタイトル','전시회 영문/부제':'展覧会の英語・サブタイトル','기본 & 관리':'基本＆管理','기본 &amp; 관리':'基本＆管理','프레임':'フレーム','핀조명':'ピンスポット','글꼴':'フォント','캐릭터':'キャラクター','설정 완료':'設定完了','오늘의 주제':'今日のテーマ','이 날의 주제':'この日のテーマ','예: 오늘은 빨간 것':'例：今日は赤いもの','오늘의 픽 보이기':'今日のピックの表示','선택받은 사람에게만':'選ばれた人にだけ','모두에게 보이기':'全員に見せる','오늘의 픽은 선택받은 사람에게만 보여요.':'今日のピックは選ばれた人にだけ見えます。','오늘의 픽이 모두에게 보여요.':'今日のピックが全員に見えます。','당일 전시관 작품 큐레이팅':'当日の展示作品キュレーション','전시된 작품이 없습니다.':'展示された作品がありません。','전시된 작품이 없습니다':'展示された作品がありません','전시 내리기':'展示を下げる','벽면 테마나 액자를 선택하면 0.5초 동안 설정 창이 숨겨져 실제 전시관을 미리 볼 수 있습니다.':'壁面テーマや額縁を選ぶと0.5秒間設定画面が隠れて実際の展示室をプレビューできます。','갤러리 벽면 테마':'ギャラリー壁面テーマ','액자 프레임 스타일':'額縁フレームスタイル','조명을 선택하면 0.5초 동안 설정 창이 숨겨져 6종의 핀조명 연출을 즉시 확인할 수 있습니다.':'照明を選ぶと0.5秒間設定画面が隠れて6種のピンスポット演出をすぐ確認できます。','글꼴을 선택하면 0.5초 동안 설정 창이 숨겨져 타이틀과 명패 서체를 바로 미리 볼 수 있습니다.':'フォントを選ぶと0.5秒間設定画面が隠れてタイトルとプレートの書体をすぐプレビューできます。','트랙을 한 번 누르면 미리듣기가 재생되고, 재생 중인 트랙을 다시 누르면 즉시 정지됩니다. (다른 곡 전환 시 자동 크로스페이드)':'トラックを一度押すと試聴が再生され、再生中のトラックをもう一度押すとすぐ止まります。（曲の切替時は自動クロスフェード）','전시회 참여 멤버':'展覧会の参加メンバー','종 랜덤':'種ランダム','🎲 캐릭터 랜덤 재추첨':'🎲 キャラクター再抽選','50종 캐릭터가 새로 랜덤 배정되었습니다.':'50種のキャラクターが新しくランダムに割り当てられました。','프레임·핀조명·글꼴·BGM은':'フレーム・ピンスポット・フォント・BGMは','당일에만 적용됩니다':'当日にだけ適用されます','관리자':'管理者','오늘':'今日','읽기 전용':'読み取り専用','이전 날짜':'前の日付','다음 날짜':'次の日付','★ 전시 완성':'★ 展示完成','+ 오늘의 작품 출품하기':'+ 今日の作品を出品する','✎ 오늘의 작품 수정하기 (남은 1회)':'✎ 今日の作品を修正する（残り1回）','오늘 수정 완료 (1/1)':'今日の修正完了（1/1）','지난 전시회는 편집할 수 없습니다':'過去の展覧会は編集できません','지난 전시회는 편집할 수 없습니다.':'過去の展覧会は編集できません。','과거 날짜의 전시회는 읽기 전용으로 열람만 가능합니다.':'過去の日付の展覧会は読み取り専用で閲覧のみ可能です。','작품을 눌러 크게 감상하고, 내 캐릭터는 한줄평, 친구 캐릭터는 방 놀러 가기예요.':'作品を押して大きく鑑賞し、自分のキャラクターは一言コメント、友達のキャラクターは部屋へ遊びに行けます。','올린 작품은 오늘 딱 한 번만 수정할 수 있어요.':'投稿した作品は今日一度だけ修正できます。','오늘의 작품 수정 횟수(1회)를 모두 사용했습니다.':'今日の作品の修正回数（1回）をすべて使いました。','오늘 수정 가능 횟수(1회)를 모두 사용했습니다.':'今日の修正可能回数（1回）をすべて使いました。','오늘의 픽 ♡':'今日のピック ♡','오늘의 픽 ♥':'今日のピック ♥','★ 오늘의 명작':'★ 今日の名作','아직 미출품 작품이에요.':'まだ未出品の作品です。','내 작품은 픽할 수 없어요.':'自分の作品はピックできません。','자신의 작품에는 오늘의 픽을 누를 수 없습니다.':'自分の作品に今日のピックは押せません。','지난 날짜의 전시회는 오늘의 픽을 변경할 수 없습니다.':'過去の日付の展覧会では今日のピックを変更できません。','오늘의 픽을 취소했습니다.':'今日のピックを取り消しました。','이미 다른 작품에 누르셨습니다.':'すでに他の作品に押しています。','오늘의 픽으로 선택했습니다! ♥':'今日のピックに選びました！♥','빈 액자 · 오늘':'空の額縁 · 今日','빈 자리':'空きスペース','아직 작품이 걸리지 않은 자리예요.':'まだ作品が掛かっていない場所です。','아직 출품 전이에요. 빈 액자에 조명이 켜지길 기다리고 있어요.':'まだ出品前です。空の額縁に明かりが灯るのを待っています。','이 날의 전시 기록이 비어 있습니다.':'この日の展示記録は空です。','관람객':'観覧客','내 시점':'自分の視点','오전':'午前','오후':'午後','방금 전':'たった今','방금 수정됨':'たった今修正','오늘의 작품 출품':'今日の作品の出品','오늘의 작품 수정 (마지막 1회)':'今日の作品の修正（最後の1回）','오늘 하루 1작품을 올리고, 이후 딱 1번만 수정할 수 있습니다.':'今日1作品を投稿し、その後一度だけ修正できます。','수정하면 오늘 더 이상 변경할 수 없습니다.':'修正すると今日はもう変更できません。','사진 선택':'写真の選択','📷 사진 선택하기':'📷 写真を選ぶ','📷 사진 바꾸기':'📷 写真を変える','사진 고르기':'写真を選ぶ','액자에 걸린 모습이에요':'額縁に掛かった姿です','↻ 회전':'↻ 回転','✨ 사진 분석 추천':'✨ 写真分析おすすめ','사진 분석 추천':'写真分析おすすめ','↻ 다른 추천':'↻ 別のおすすめ','작품 제목':'作品タイトル','작품 설명':'作品の説明','예: 퇴근길 노을':'例：帰り道の夕焼け','짧은 감상을 남겨보세요':'短い感想を残してみてください','전시관에 걸기':'展示室に掛ける','수정 완료하기 (1회 소진)':'修正を完了する（1回消費）','먼저 사진을 선택해주세요.':'先に写真を選んでください。','사진을 먼저 선택해주세요.':'先に写真を選んでください。','사진을 분석할 수 없어요.':'写真を分析できません。','사진을 분석해 제목과 설명을 추천했어요.':'写真を分析してタイトルと説明をおすすめしました。','이미지 파일만 올릴 수 있어요.':'画像ファイルだけ投稿できます。','사진이 너무 커요. 15MB 이하로 올려주세요.':'写真が大きすぎます。15MB以下で投稿してください。','사진을 읽을 수 없어요. 다른 사진을 선택해주세요.':'写真を読み込めません。別の写真を選んでください。','이미지를 열 수 없어요. 다른 사진을 선택해주세요.':'画像を開けません。別の写真を選んでください。','오늘의 순간':'今日の瞬間','기록으로 남긴 하루의 장면.':'記録として残した一日の場面。','작품이 수정되었습니다. (오늘 수정 완료 1/1)':'作品が修正されました。（今日の修正完了 1/1）','오늘의 작품이 전시관에 걸렸습니다. (수정 1회 가능)':'今日の作品が展示室に掛かりました。（修正1回可能）','저장 공간이 부족해 새로고침하면 사라질 수 있어요.':'保存容量が不足して、再読み込みすると消えるかもしれません。','★ 전원 출품 완료! 오늘 전시가 완성됐어요.':'★ 全員出品完了！今日の展示が完成しました。','전원 출품 완료!':'全員出品完了！','업로드 미리보기':'アップロードプレビュー','관람 한줄평 남기기':'観覧一言コメントを残す','최대 6글자까지 입력할 수 있어요.':'最大6文字まで入力できます。','최대 6글자 입력':'最大6文字入力','한줄평 등록':'一言コメント登録','한줄평을 입력해주세요.':'一言コメントを入力してください。','한줄평이 등록되었습니다.':'一言コメントが登録されました。','지난 전시회에는 한줄평을 남길 수 없습니다.':'過去の展覧会には一言コメントを残せません。','✎평':'✎評','🏠방':'🏠部屋','작품 집중 감상':'作品の集中鑑賞','집중 감상 닫기':'集中鑑賞を閉じる','닫기':'閉じる','닫기 ×':'閉じる ×','내 개인 창':'自分の個人画面','연주회 BGM':'演奏会BGM','배경음악 토글':'背景音楽トグル','BGM 일시 정지':'BGM一時停止','BGM 정지됨':'BGM停止','■ 재생 중':'■ 再生中','▶ 재생':'▶ 再生','선택':'選択','완료':'完了','초기화':'初期化','끄기':'オフ','전체':'全体','준비 중':'準備中','무료':'無料','구매':'購入','선물':'プレゼント','선물하기':'プレゼントする','보유 중':'所持中','이미 보유 중':'すでに所持中','적용':'適用','적용 중 · 해제':'適用中 · 解除','적용 중':'適用中','미리보기':'プレビュー','장착 중':'装着中','장비':'装備','장비 해제됨':'装備解除','이름 변경':'名前変更','이름 저장하기':'名前を保存','새 이름 입력 (최대 6글자)':'新しい名前を入力（最大6文字）','이름을 입력해주세요.':'名前を入力してください。','이름이 변경되었습니다.':'名前が変更されました。','현재 내 포인트':'現在の自分のポイント','보유 포인트:':'所持ポイント：','포인트 현황':'ポイント状況','포인트 상점':'ポイントショップ','🛍️ 상점':'🛍️ ショップ','🏠 내 방':'🏠 自分の部屋','📸 내 사진 모아보기':'📸 自分の写真まとめ','내 사진 모아보기':'自分の写真まとめ','최근 7일 내가 올린 사진 · 휘리릭 콜라주':'最近7日間に投稿した写真 · くるくるコラージュ','아직 올린 사진이':'まだ投稿した写真が','없어요':'ありません','사진 출품 (+15P)':'写真出品（+15P）','관람평 작성 (개당 +3P)':'観覧コメント作成（1件+3P）','출석체크 (+10P)':'出席チェック（+10P）','오늘의 픽 (+3P)':'今日のピック（+3P）','오늘 가능':'今日可能','오늘 완료':'今日完了','개 완료':'件完了','획득!':'獲得！','보유':'所持','포인트가 부족해요.':'ポイントが不足しています。','필요, 보유':'必要、所持','캐릭터 꾸미기':'キャラクター着せ替え','캐릭터 장비 장착':'キャラクター装備装着','캐릭터 눌러서 장비 장착':'キャラクターを押して装備装着','캐릭터를 눌러 아이템을 장착하세요':'キャラクターを押してアイテムを装着してください','장착된 슬롯을 누르면 해제되고, 아래 아이템을 누르면 장착됩니다.':'装着中のスロットを押すと解除され、下のアイテムを押すと装着されます。','착용 중인 장비를 모두 초기화했습니다.':'着用中の装備をすべて初期化しました。','비어있음':'空っぽ','머리':'頭','몸':'体','다리':'脚','신발':'靴','악세사리':'アクセサリー','보유한 캐릭터 아이템이 없습니다.':'所持しているキャラクターアイテムがありません。','상점에서 구매해보세요!':'ショップで購入してみてください！','부위에 보유한 아이템이 없습니다.':'部位に所持しているアイテムがありません。','왼쪽 카테고리를 눌러 캐릭터·방 아이템을 자유롭게 꾸며보세요.':'左のカテゴリーを押してキャラクター・部屋アイテムを自由に飾ってみてください。','구매 기능은 준비 중입니다.':'購入機能は準備中です。','구매 완료! MY → 캐릭터에서 장착하세요.':'購入完了！MY → キャラクターで装着してください。','구매 및 적용 완료!':'購入と適用が完了しました！','장착 완료!':'装着完了！','장착 해제':'装着解除','누구에게 선물할까요?':'誰にプレゼントしますか？','을(를) 선물했어요 🎁':'をプレゼントしました 🎁','선물하기 🎁':'プレゼントする 🎁','이미 보유한 아이템이에요.':'すでに所持しているアイテムです。','친구':'友達','누군가':'誰か','🏠 방':'🏠 部屋','아직 출품 전이에요.':'まだ出品前です。','빈 액자에':'空の額縁に','조명이 켜지길 기다리고 있어요.':'明かりが灯るのを待っています。','언어 선택':'言語選択',
 '방 꾸미기':'部屋の飾り付け','🔍 방 꾸미기 미리보기':'🔍 部屋飾りプレビュー','현재 적용된 방 아이템을 미리 보는 화면입니다. (편집 불가)':'現在適用中の部屋アイテムをプレビューする画面です。（編集不可）','← 돌아가기':'← 戻る','← 전시실로':'← 展示室へ','관리자님의 1칸 방':'管理者さんの1マスの部屋','1칸 도트':'1マスドット','칸 도트':'マスドット','칸 방':'マスの部屋','🛏 침대':'🛏 ベッド','🪵 책상':'🪵 机','🪑 의자':'🪑 椅子','🪴 화분':'🪴 植木鉢','🟫 러그':'🟫 ラグ','침대':'ベッド','책상':'机','의자':'椅子','화분':'植木鉢','러그':'ラグ','가구를 선택·드래그하고 회전 버튼으로 방향을 바꿔보세요.':'家具を選んでドラッグし、回転ボタンで向きを変えてみてください。','배치 초기화':'配置を初期化','방 가구 배치가 초기화되었습니다.':'部屋の家具配置が初期化されました。','먼저 회전할 가구를 선택해주세요.':'先に回転する家具を選んでください。','회전':'回転','앞면':'正面','우측':'右側','뒷면':'背面','좌측':'左側','방명록':'芳名録','내 방 방명록':'自分の部屋の芳名録','6글자 방명록':'6文字の芳名録','남기기':'残す','아직 방명록이 없어요. 첫 6글자를 남겨보세요.':'まだ芳名録がありません。最初の6文字を残してみてください。','아직 받은 방명록이 없어요.':'まだ受け取った芳名録がありません。','친구 캐릭터를 눌러 놀러 오면 방명록을 남길 수 있어요.':'友達のキャラクターを押して遊びに来ると芳名録を残せます。','방명록을 입력해주세요.':'芳名録を入力してください。','방에 방명록을 남겼어요.':'さんの部屋に芳名録を残しました。','방에 놀러 왔어요 🏠':'さんの部屋に遊びに来ました 🏠','아침':'朝','점심':'昼','저녁':'夕方','맑음':'晴れ','흐림':'曇り','비':'雨','눈':'雪','봄':'春','여름':'夏','가을':'秋','겨울':'冬','벚꽃':'桜','낙엽':'落ち葉','벽지':'壁紙','벽화':'壁画','식물':'植物','확장':'拡張','스페셜':'スペシャル','스페셜 방 미리보기':'スペシャル部屋プレビュー','스페셜 방':'スペシャル部屋','스페셜 방을 해제하고 내 방으로 돌아왔어요.':'スペシャル部屋を解除して自分の部屋に戻りました。','내 방에':'自分の部屋に','이(가) 적용되었습니다.':'が適用されました。','다크 틸 (기본)':'ダークティール（基本）','차분하고 아늑한 기본 틸 벽면':'落ち着いた居心地のいい基本ティール壁面','화이트':'ホワイト','밝고 깨끗한 화이트 벽면':'明るく清潔なホワイト壁面','선셋 코랄':'サンセットコーラル','화사하고 따뜻한 노을빛 코랄 벽면':'華やかであたたかい夕焼け色のコーラル壁面','파스텔 핑크':'パステルピンク','러블리하고 부드러운 밀크 핑크 벽면':'ラブリーでやわらかいミルクピンク壁面','사이버 네온':'サイバーネオン','화려하고 선명한 일렉트릭 청록/네온':'華やかで鮮明なエレクトリック青緑／ネオン','미드나잇 퍼플':'ミッドナイトパープル','몽환적인 새벽 보랏빛 벽면':'夢幻的な夜明けの紫色壁面','별이 빛나는 밤':'星月夜','고흐 · 소용돌이치는 밤하늘 도트 명화':'ゴッホ · 渦巻く夜空のドット名画','진주 귀걸이 소녀':'真珠の耳飾りの少女','베르메르 · 푸른 터번과 진주 도트 명화':'フェルメール · 青いターバンと真珠のドット名画','가나가와 해변의 큰 파도':'神奈川沖浪裏','호쿠사이 · 발톱 같은 파도와 후지산 도트 명화':'北斎 · 爪のような波と富士山のドット名画','모나리자':'モナ・リザ','다 빈치 · 신비로운 미소의 도트 명화':'ダ・ヴィンチ · 神秘的な微笑みのドット名画','해바라기':'ひまわり','고흐 · 노란 꽃병 가득 해바라기 도트 명화':'ゴッホ · 黄色い花瓶いっぱいのひまわりのドット名画','절규':'叫び','뭉크 · 붉은 하늘 아래 절규 도트 명화':'ムンク · 赤い空の下の叫びのドット名画','원목 슬랫 침대':'木製スラットベッド','세로 살 헤드보드와 원목 기둥 침대':'縦桟ヘッドボードと木の柱のベッド','서랍 수납 침대':'引き出し収納ベッド','낮은 헤드보드와 옆면 서랍 수납 침대':'低いヘッドボードと側面引き出し収納ベッド','구름 헤드보드 침대':'雲ヘッドボードベッド','몽글몽글 구름 모양 헤드보드 침대':'もくもく雲の形のヘッドボードベッド','캐노피 침대':'天蓋ベッド','네 기둥과 얇은 커튼의 공주님 캐노피':'四本柱と薄いカーテンのお姫様天蓋','통나무 오두막 침대':'丸太小屋ベッド','굵은 통나무 프레임의 숲속 오두막 침대':'太い丸太フレームの森の小屋ベッド','아치 벨벳 침대':'アーチベルベットベッド','높은 아치형 벨벳 헤드보드 침대':'高いアーチ型ベルベットヘッドボードベッド','원목 모니터 책상':'木製モニター机','모니터와 스탠드 조명이 있는 원목 책상':'モニターとスタンド照明のある木製机','슬림 노트북 책상':'スリムノートパソコン机','얇은 상판과 헤어핀 다리, 노트북 책상':'薄い天板とヘアピン脚、ノートパソコン机','듀얼모니터 게이밍 책상':'デュアルモニターゲーミング机','듀얼 모니터와 LED, 본체까지 있는 게이밍 책상':'デュアルモニターとLED、本体まであるゲーミング机','서랍 클래식 책상':'引き出しクラシック机','양쪽 서랍장과 책 더미가 있는 엔틱 책상':'両側の引き出しと本の山のあるアンティーク机','둥근 거울 화장대':'丸い鏡のドレッサー','동그란 거울과 화장품이 놓인 화장대':'丸い鏡と化粧品が置かれたドレッサー','이젤 작업 책상':'イーゼル作業机','캔버스와 물감이 놓인 화가 작업 책상':'キャンバスと絵の具が置かれた画家の作業机','직조 스트라이프 러그':'織りストライプラグ','결이 보이는 베이지 직조 줄무늬 러그':'織り目が見えるベージュのストライプラグ','체크 원형 러그':'チェック円形ラグ','바둑판 체크 패턴의 원형 러그':'市松チェック柄の円形ラグ','페르시안 메달리온 러그':'ペルシャンメダリオンラグ','가운데 다이아 문양의 빈티지 페르시안 러그':'中央にダイヤ模様のヴィンテージペルシャンラグ','도트 원형 러그':'ドット円形ラグ','동글동글 물방울 도트 원형 러그':'まるまる水玉ドット円形ラグ','지오메트릭 러그':'ジオメトリックラグ','삼각형이 이어지는 모던 기하학 러그':'三角形がつながるモダン幾何学ラグ','꽃잎 러그':'花びらラグ','활짝 핀 꽃 모양의 로즈 핑크 러그':'満開の花の形のローズピンクラグ','몬스테라 테라코타':'モンステラテラコッタ','갈라진 큰 잎의 테라코타 화분':'切れ込みのある大きな葉のテラコッタ鉢','꽃 핀 선인장':'花の咲いたサボテン','머리에 작은 꽃이 핀 둥근 화분 선인장':'頭に小さな花が咲いた丸い鉢のサボテン','벚꽃 분재':'桜盆栽','납작한 분재 화분에 핀 벚꽃 나무':'平たい盆栽鉢に咲いた桜の木','튤립 삼총사':'チューリップ三銃士','줄무늬 화분에 나란히 핀 튤립 세 송이':'ストライプ鉢に並んで咲いたチューリップ三輪','키다리 대나무':'のっぽ竹','높은 화분에 곧게 뻗은 대나무 세 줄기':'高い鉢にまっすぐ伸びた竹三本','장미 부케 화분':'バラブーケ鉢','리본 화분에 풍성하게 핀 장미 부케':'リボン鉢に豊かに咲いたバラブーケ','기본 1칸 방':'基本1マスの部屋','아늑한 기본 방 한 칸이에요':'居心地のいい基本の部屋一マスです','정원 확장':'庭の拡張','방 오른쪽에 작은 정원이 붙어요 (총 2칸)':'部屋の右に小さな庭が付きます（計2マス）','2칸 확장':'2マス拡張','오른쪽과 왼쪽에 빈방이 하나씩 붙어요 (총 3칸)':'右と左に空き部屋が一つずつ付きます（計3マス）','3칸 확장':'3マス拡張','아래쪽까지 붙어 딱 정사각형 4칸 방이 돼요':'下まで付いてちょうど正方形4マスの部屋になります','가을 아틀리에':'秋のアトリエ','단풍나무와 작업실이 있는 가을 방':'紅葉の木と作業室のある秋の部屋','펜트하우스 풀':'ペントハウスプール','수영장이 딸린 화려한 펜트하우스':'プール付きの華やかなペントハウス','트리하우스':'ツリーハウス','숲속 나무 위에 지은 아지트':'森の木の上に建てたアジト','고밀도 기본 방':'高密度の基本部屋','기본 방 디자인 그대로, 도트 밀도만 3배로 촘촘하게':'基本部屋のデザインそのまま、ドット密度だけ3倍に細かく','공동 장식':'共同装飾','크리스마스트리':'クリスマスツリー','전시실 왼쪽에 세우는 우리들의 트리':'展示室の左に立てる私たちのツリー','전구 가랜드':'電球ガーランド','액자 위에 반짝이는 전구를 걸어요':'額縁の上にきらめく電球を掛けます','눈사람':'雪だるま','전시실 오른쪽에서 반겨주는 눈사람':'展示室の右で迎えてくれる雪だるま','다 같이 포인트를 모아 전시실을 꾸며요. 한 사람당':'みんなでポイントを集めて展示室を飾ります。一人あたり','씩 보탤 수 있고, 목표를 채우면 전시실에 바로 걸려요.':'ずつ出すことができ、目標を満たすと展示室にすぐ掛かります。','우리들의 장식':'私たちの装飾','보탠 사람:':'出した人：','아직 아무도 안 보탰어요':'まだ誰も出していません','P 보태기':'P 出す','P 보탰어요':'P 出しました','전시 중 · 치우기':'展示中 · 片付ける','전시하기':'展示する',
 '화이트 갤러리':'ホワイトギャラリー','다크 뮤지엄':'ダークミュージアム','웜 베이지':'ウォームベージュ','콘크리트 그레이':'コンクリートグレー','세이지 그린':'セージグリーン','미드나잇 네이비':'ミッドナイトネイビー','모던 블랙':'モダンブラック','내추럴 우드':'ナチュラルウッド','클래식 골드':'クラシックゴールド','퓨어 화이트':'ピュアホワイト','실버 메탈':'シルバーメタル','프레임리스':'フレームレス','조명 없음':'照明なし','웜 화이트':'ウォームホワイト','따뜻한 기본 갤러리 조명':'あたたかい基本ギャラリー照明','내추럴 화이트':'ナチュラルホワイト','자연스러운 백색':'自然な白色','드라마틱 앰버':'ドラマチックアンバー','깊고 은은한 호박색 집중':'深くほのかな琥珀色の集中','소프트 아이보리':'ソフトアイボリー','부드러운 미색 조명':'やわらかい生成り色の照明','문라이트 블루':'ムーンライトブルー','차분한 새벽빛 푸른 조명':'穏やかな夜明けの青い照明','고운 바탕':'コウンバタン','클래식 전시체':'クラシック展示体','고운 돋움':'コウンドドゥム','깔끔한 현대체':'すっきりした現代体','나눔 명조':'ナヌム明朝','격식 있는 명조':'格式のある明朝','개구쟁이 손글씨':'いたずら手書き','따뜻한 기록체':'あたたかい記録体','동글동글체':'まるまる体','둥근 감성체':'丸い感性体','모던 산스':'モダンサンズ','미니멀 고딕':'ミニマルゴシック','햇살 머무는 전시회':'日差しの留まる展覧会','몽실이 창작 피아노곡 · 잔잔한 선율과 아르페지오':'モンシル創作ピアノ曲 · 穏やかな旋律とアルペジオ','파헬벨의 캐논 (피아노)':'パッヘルベルのカノン（ピアノ）','익숙한 캐논 선율을 피아노 연주로':'馴染みのカノンの旋律をピアノ演奏で','달빛 아래 작은 방':'月明かりの下の小さな部屋','몽실이 창작 피아노곡 · 밤의 왈츠, 차분하고 몽환적인 느낌':'モンシル創作ピアノ曲 · 夜のワルツ、穏やかで夢幻的な感じ','쥐':'ねずみ','소':'うし','호랑이':'とら','토끼':'うさぎ','용':'りゅう','뱀':'へび','말':'うま','양':'ひつじ','원숭이':'さる','닭':'にわとり','개':'いぬ','돼지':'ぶた','펭귄':'ペンギン','새':'とり','고양이':'ねこ','사자':'ライオン','코끼리':'ぞう','여우':'きつね','곰':'くま','늑대':'おおかみ','판다':'パンダ','코알라':'コアラ','수달':'かわうそ','사슴':'しか','다람쥐':'りす','고슴도치':'はりねずみ','너구리':'たぬき','부엉이':'ふくろう','돌고래':'いるか','거북이':'かめ','햄스터':'ハムスター','기린':'キリン','하마':'カバ','악어':'ワニ','캥거루':'カンガルー','코뿔소':'サイ','얼룩말':'シマウマ','오리':'アヒル','백조':'白鳥','플라밍고':'フラミンゴ','공작':'クジャク','문어':'タコ','해파리':'クラゲ','상어':'サメ','고래':'クジラ','바다표범':'アザラシ','북극곰':'シロクマ','레서판다':'レッサーパンダ','미어캣':'ミーアキャット','알파카':'アルパカ','베레모':'ベレー帽','감성 가득한 화가의 네이비 베레모':'感性たっぷりの画家のネイビーベレー帽','비니':'ビーニー','따뜻한 오렌지 폼폼 니트 비니':'あたたかいオレンジポンポンニットビーニー','밀짚모자':'麦わら帽子','햇살 좋은 날 어울리는 여름 모자':'日差しのいい日に似合う夏の帽子','미니 왕관':'ミニ王冠','오늘의 베스트 작가 전용 왕관':'今日のベスト作家専用王冠','마법사 모자':'魔法使いの帽子','별이 빛나는 보랏빛 마법 모자':'星が輝く紫色の魔法帽子','새싹 머리핀':'芽のヘアピン','통통 튀는 귀여운 초록 새싹':'ぴょんぴょん跳ねるかわいい緑の芽','리본 핀':'リボンピン','사랑스러운 핑크 포인트 리본':'愛らしいピンクポイントリボン','별핀':'星ピン','머리 옆에 반짝이는 미니 별핀':'頭の横できらめくミニ星ピン','데님 자켓':'デニムジャケット','캐주얼한 청자켓 아우터':'カジュアルなデニムジャケットアウター','니트 조끼':'ニットベスト','단정한 그린 아가일 니트 조끼':'きちんとしたグリーンアーガイルニットベスト','멜빵 바지':'サロペット','귀여운 노란 단추 멜빵 데님':'かわいい黄色いボタンサロペットデニム','우주복 상의':'宇宙服トップス','귀여운 컬러 버튼 우주복':'かわいいカラーボタン宇宙服','노란 우비':'黄色いレインコート','비 오는 날 딱 맞는 상큼한 우비':'雨の日にぴったりの爽やかなレインコート','체크 망토':'チェックマント','클래식한 브라운 체크 숏 망토':'クラシックなブラウンチェックショートマント','빨간 목도리':'赤いマフラー','겨울 전시회에 어울리는 니트 머플러':'冬の展覧会に似合うニットマフラー','슬랙스':'スラックス','깔끔하고 단정한 차콜 슬랙스':'すっきりきちんとしたチャコールスラックス','데님 반바지':'デニムショートパンツ','편안하고 캐주얼한 인디고 데님':'楽でカジュアルなインディゴデニム','체크 바지':'チェックパンツ','단정한 베이지 타탄 체크 팬츠':'きちんとしたベージュタータンチェックパンツ','카고 바지':'カーゴパンツ','포켓이 돋보이는 카키 카고 팬츠':'ポケットが際立つカーキカーゴパンツ','트레이닝 바지':'トレーニングパンツ','활동성 좋은 블랙 삼선 트레이닝':'活動性いいブラック三本線トレーニング','구두':'革靴','깔끔하고 격식 있는 다크 구두':'すっきり格式のあるダーク革靴','빨간 스니커즈':'赤いスニーカー','발끝에 포인트를 주는 레드 운동화':'つま先にポイントを与えるレッドスニーカー','슬리퍼':'スリッパ','가볍고 시원한 스카이 블루 슬리퍼':'軽くて涼しいスカイブルースリッパ','노란 장화':'黄色い長靴','물웅덩이도 거뜬한 옐로우 장화':'水たまりも平気なイエロー長靴','가죽 부츠':'革ブーツ','튼튼하고 멋스러운 다크 브라운 부츠':'丈夫でおしゃれなダークブラウンブーツ','컨버스':'コンバース','어떤 옷에도 잘 맞는 블랙 캔버스화':'どんな服にも合うブラックキャンバスシューズ','천사 날개':'天使の翼','등 뒤에서 활짝 펴지는 하얀 날개':'背中で大きく広がる白い翼','꼬리 리본':'しっぽリボン','꼬리 끝에 묶은 분홍 리본':'しっぽの先に結んだピンクリボン','빨간 풍선':'赤い風船','뒤에서 둥실둥실 따라오는 풍선':'後ろでふわふわ付いてくる風船','미니 백팩':'ミニバックパック','산책길에 매기 좋은 오렌지 백팩':'散歩道に背負うのにいいオレンジバックパック','헤드폰':'ヘッドホン','음악 감상에 딱 맞는 핑크 헤드폰':'音楽鑑賞にぴったりのピンクヘッドホン','이모티콘':'絵文字','따뜻한 하트 팩':'あたたかいハートパック','작품 감상용 미니 하트 이모티콘':'作品鑑賞用ミニハート絵文字','기립 박수 팩':'スタンディング拍手パック','명작 출품 시 띄우는 축하 이모티콘':'名作出品時に出すお祝い絵文字','반짝 감동 팩':'きらめき感動パック','한줄평 말풍선 옆 반짝임 효과':'一言コメント吹き出しの横のきらめき効果','티타임 감성 팩':'ティータイム感性パック','오후의 여유를 담은 카페 이모티콘':'午後の余裕を込めたカフェ絵文字','님의 작품을 감상 중입니다.':'さんの作品を鑑賞中です。','님의 빈 액자입니다.':'さんの空の額縁です。','님의 자리':'さんの場所','님에게':'さんに','님의':'さんの','님,':'さん、','님 ':'さん ','님':'さん','인) ·':'人）·','종 랜덤':'種ランダム',
 };
   const JA_KEYS = Object.keys(JA_DICT).sort((a, b) => b.length - a.length);
-  const I18N_SKIP = '#artTitle, #artDesc, .curate-title, .guestbook-text, .visitor-comment, .comment-text, .speech-bubble, .focus-caption-title, #cylCaption';
+  const I18N_SKIP = '#artTitle, #artDesc, .curate-title, .guestbook-text, .visitor-comment, .comment-text, .speech-bubble, .focus-caption-title, #cylCaption, #tutLayer';
   const i18nOriginals = new WeakMap();
   const i18nAttrOriginals = new WeakMap();
   function translateText(text) {
