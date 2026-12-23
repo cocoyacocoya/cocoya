@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-  <!-- Version: test 7.7 (index.html 기준, 버전 재시작) -->
+  <!-- Version: test 7.8 (index.html 기준, 버전 재시작) -->
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>test 7.7 - 우리들의 하루 전시회</title>
+  <title>test 7.8 - 우리들의 하루 전시회</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Dongle:wght@400;700&family=Gaegu:wght@400;700&family=Gowun+Batang:wght@400;700&family=Gowun+Dodum&family=Nanum+Myeongjo:wght@400;700&family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -102,7 +102,7 @@
     .char-list { gap:5px !important; }
     .char-item { padding:3px 9px !important; }
     .char-item-left svg { width:30px !important; height:32px !important; }
-    /* test 7.7 additions */
+    /* test 7.8 additions */
     .bottom-hint { font-size: 11.5px; line-height: 1.45; padding: 0 10px; }
     #todayChecklist { position:absolute; right:2px; top:50%; transform:translateY(-50%); }
     .check-chip { font-size:10.5px; font-weight:800; padding:3px 8px; border-radius:999px; background:rgba(127,127,127,0.14); color:var(--header-sub); border:1px solid rgba(127,127,127,0.25); }
@@ -122,7 +122,7 @@
     .my-extra-row button { flex:1; border:1px solid #d4d4d8; background:#fff; border-radius:11px; padding:9px 0; font-size:12px; font-weight:800; cursor:pointer; font-family:var(--sans-font); }
     #weeklyOverlay { position:fixed; inset:0; z-index:12500; display:none; align-items:center; justify-content:center; background:rgba(20,16,12,0.55); padding:20px; }
     #onboardOverlay { position:fixed; inset:0; z-index:12600; display:none; align-items:center; justify-content:center; background:#000; padding:20px; }
-    /* test 7.7: exhibition doors that open to both sides */
+    /* test 7.8: exhibition doors that open to both sides */
     #introDoors { position:fixed; inset:0; z-index:12550; display:none; overflow:hidden; background:transparent; perspective:900px; pointer-events:none; }
     #introDoors.show { display:block; }
     .intro-door { position:absolute; top:0; bottom:0; width:50.5%; transition:transform 1.7s cubic-bezier(.6,.02,.22,1); backface-visibility:hidden; will-change:transform;
@@ -154,8 +154,8 @@
     .weekly-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:6px; margin:10px 0; }
     .weekly-grid img, .weekly-empty { width:100%; aspect-ratio:1; object-fit:cover; border-radius:10px; background:#f4f4f5; }
     .weekly-empty { display:flex; align-items:center; justify-content:center; color:#a1a1aa; font-size:10px; }
-    /* test 7.7: frame-inner glow spotlight */
-    /* test 7.7: warm light spilling from behind the frame edges,
+    /* test 7.8: frame-inner glow spotlight */
+    /* test 7.8: warm light spilling from behind the frame edges,
        bright right at the edge and softening outward, like the photo */
     body.frame-glow-on .artwork-frame {
       position: relative; z-index: 0;
@@ -171,7 +171,7 @@
       background: rgba(255,232,190,0.92);
       filter: blur(13px);
     }
-    /* test 7.7: upload sheet must not flicker — fixed preview box,
+    /* test 7.8: upload sheet must not flicker — fixed preview box,
        reserved recommend space, no transitions while it settles */
     #uploadModal * { transition: none !important; animation: none !important; }
     #uploadModal { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
@@ -180,10 +180,10 @@
     #uploadPreviewWrap { min-height: 190px; }
     #recommendPanel { min-height: 0; }
     #recommendPanel.show { min-height: 128px; }
-    /* test 7.7: MY sheet fits without scroll */
+    /* test 7.8: MY sheet fits without scroll */
     #myModal .modal-sheet { max-height: 94dvh; overflow: hidden; padding: 16px 18px 18px; }
     #myModal .my-point-row { padding: 5px 0; }
-    /* test 7.7: shop worn-preview */
+    /* test 7.8: shop worn-preview */
     .shop-preview-btn { flex: 1; background: #fff7ed; border: 1px solid #fdba74; color: #9a3412; font-family: var(--sans-font); font-size: 12px; font-weight: 800; padding: 7px 4px; border-radius: 10px; cursor: pointer; }
     .shop-preview-btn:active { transform: scale(0.96); }
     #wornPreviewOverlay { position: fixed; inset: 0; z-index: 12000; display: none; align-items: center; justify-content: center; background: rgba(20,16,12,0.55); padding: 20px; }
@@ -1281,7 +1281,7 @@
     .equip-slot-row { display: flex; gap: 8px; }
     .equip-slot-row .equip-slot-card { flex: 1; }
 
-    /* test 7.7: character windows fit one phone screen */
+    /* test 7.8: character windows fit one phone screen */
     .equip-stage { padding: 8px; gap: 7px; margin-bottom: 8px; }
     .equip-slot-col { gap: 6px; }
     .equip-slot-card { min-height: 52px; padding: 4px 4px; border-radius: 11px; }
@@ -1303,7 +1303,7 @@
     .backup-row .secondary-btn { flex:1; margin:0; }
     .shop-cat-btn.locked-cat { opacity:.55; }
 
-    /* test 7.7 */
+    /* test 7.8 */
     .shop-sidebar { min-height: 0; }
     .shop-sidebar::after { content: ''; flex: 0 0 22px; }
     .shop-sidebar > *:last-child { margin-bottom: 2px; }
@@ -1418,7 +1418,7 @@
     .intro-handle { top:45%; width:10px; height:110px; box-shadow:0 0 14px rgba(255,214,140,0.45), 0 4px 10px rgba(0,0,0,0.7); }
     .intro-handle::before, .intro-handle::after { content:''; position:absolute; left:-4px; width:18px; height:18px; border-radius:50%; background:radial-gradient(circle at 35% 35%,#fff0c4,#a98343 60%,#5a4220); }
     .intro-handle::before { top:-9px; } .intro-handle::after { bottom:-9px; }
-    /* test 7.7: 교지(고서 표지) 제목표 */
+    /* test 7.8: 교지(고서 표지) 제목표 */
     .intro-sign { top:5%; padding:18px 10px 16px; width:min(340px,92%); color:#2b2118;
       background:
         repeating-linear-gradient(0deg, rgba(160,128,84,0.05) 0 1px, transparent 1px 5px),
@@ -1438,7 +1438,7 @@
     body.wall-hall #spotlightLayer, body.wall-hall #foregroundSpotlight { display:none; }
     body.wall-hall .stage-wrapper.is-complete::before { display:none; }
 
-    /* test 7.7: tinkerbell */
+    /* test 7.8: tinkerbell */
     #tinkerbell { position:absolute; z-index:40; width:44px; height:44px; margin:-22px 0 0 -22px;
       display:none; align-items:center; justify-content:center; font-size:26px; cursor:pointer;
       filter:drop-shadow(0 0 8px rgba(253,224,71,.95)) drop-shadow(0 0 18px rgba(253,224,71,.55));
@@ -1537,7 +1537,7 @@
 
   <!-- 5. Compact Bottom Bar -->
   <footer class="bottom-bar">
-    <div id="versionBadge" title="테스트">test 7.7</div>
+    <div id="versionBadge" title="테스트">test 7.8</div>
     <button class="upload-btn" id="openUploadBtn">+ 오늘의 작품 출품하기</button>
     <div class="bottom-hint" id="bottomHintText">'관리자'님, 작품을 눌러 크게 감상하고, 내 캐릭터는 한줄평, 친구 캐릭터는 방 놀러 가기예요.</div>
   </footer>
@@ -1783,7 +1783,7 @@
       <div class="admin-header-row">
         <span class="admin-badge">ADMIN</span>
         <div>
-          <h3 class="modal-title">전시회 관리자 설정 <span style="font-size:11px; color:#71717a; font-weight:500;">test 7.7</span></h3>
+          <h3 class="modal-title">전시회 관리자 설정 <span style="font-size:11px; color:#71717a; font-weight:500;">test 7.8</span></h3>
           <div class="modal-sub">프레임·핀조명·글꼴·BGM은 <span id="adminModalDateText" style="text-decoration:underline;"></span> 당일에만 적용됩니다</div>
         </div>
       </div>
@@ -2403,7 +2403,8 @@
   }
 
   const USER_STATE_KEY = 'daily_exhibition_user_state_v37';
-  const ROOM_STORAGE_KEY = 'daily_exhibition_room_layout_v56'; /* test 7.7: new default layout */
+  const ROOM_STORAGE_KEY = 'daily_exhibition_room_layout_v56'; /* legacy single layout (pre-7.8) */
+  const ROOM_LAYOUTS_KEY = 'daily_exhibition_room_layouts_v78'; /* test 7.8: one layout per room owner */
 
   const DEFAULT_OWNED_ROOM_ITEMS = ['room_teal', 'mural_starry', 'mural_myphoto', 'bed_wood', 'desk_wood', 'chair_wood', 'rug_beige', 'plant_monstera', 'room_size_1'];
   const DEFAULT_ROOM_EQUIPPED = { wall: 'room_teal', mural: 'mural_starry', bed: 'bed_wood', desk: 'desk_wood', chair: 'chair_wood', rug: 'rug_beige', plant: 'plant_monstera', expand: 'room_size_1', special: null, garden_flower: null, garden_bench: null, garden_fence: null, garden_lamp: null, garden_fountain: null };
@@ -2543,7 +2544,7 @@
   }
   assignRandomAnimals();
 
-  /* test 7.7: wall palettes curated so every pin light harmonises.
+  /* test 7.8: wall palettes curated so every pin light harmonises.
      bg = upper wall, bg2 = lower wall/floor falloff, card = caption card,
      vig = vignette tint (never pure black), warm = colour temperature -1..1 */
   const SPACE_TEX = 'url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22480%22%20height%3D%22960%22%20viewBox%3D%220%200%20480%20960%22%3E%0A%3Cdefs%3E%0A%3ClinearGradient%20id%3D%22sky%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%0A%3Cstop%20offset%3D%220%22%20stop-color%3D%22%2304060f%22%2F%3E%3Cstop%20offset%3D%22.55%22%20stop-color%3D%22%230a1024%22%2F%3E%3Cstop%20offset%3D%22.82%22%20stop-color%3D%22%23141c38%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%231a2138%22%2F%3E%0A%3C%2FlinearGradient%3E%0A%3CradialGradient%20id%3D%22earth%22%20cx%3D%22.38%22%20cy%3D%22.34%22%20r%3D%22.85%22%3E%0A%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23bfe3ff%22%2F%3E%3Cstop%20offset%3D%22.35%22%20stop-color%3D%22%235aa7e8%22%2F%3E%3Cstop%20offset%3D%22.75%22%20stop-color%3D%22%231f5fa8%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%230d2c56%22%2F%3E%0A%3C%2FradialGradient%3E%0A%3CradialGradient%20id%3D%22glow%22%20cx%3D%22.5%22%20cy%3D%22.5%22%20r%3D%22.5%22%3E%0A%3Cstop%20offset%3D%220%22%20stop-color%3D%22%237db9f2%22%20stop-opacity%3D%22.55%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%237db9f2%22%20stop-opacity%3D%220%22%2F%3E%0A%3C%2FradialGradient%3E%0A%3ClinearGradient%20id%3D%22moon%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%0A%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23a9aab0%22%2F%3E%3Cstop%20offset%3D%22.25%22%20stop-color%3D%22%238b8c93%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%2355565e%22%2F%3E%0A%3C%2FlinearGradient%3E%0A%3CclipPath%20id%3D%22ec%22%3E%3Ccircle%20cx%3D%22388%22%20cy%3D%22118%22%20r%3D%2246%22%2F%3E%3C%2FclipPath%3E%0A%3C%2Fdefs%3E%0A%3Crect%20width%3D%22480%22%20height%3D%22960%22%20fill%3D%22url%28%23sky%29%22%2F%3E%0A%3Ccircle%20cx%3D%22167%22%20cy%3D%22156%22%20r%3D%221.8%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.45%22%2F%3E%3Ccircle%20cx%3D%2239%22%20cy%3D%22550%22%20r%3D%220.8%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.85%22%2F%3E%3Ccircle%20cx%3D%22300%22%20cy%3D%2261%22%20r%3D%221%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.45%22%2F%3E%3Ccircle%20cx%3D%2246%22%20cy%3D%22446%22%20r%3D%221.8%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.45%22%2F%3E%3Ccircle%20cx%3D%22125%22%20cy%3D%2294%22%20r%3D%221.8%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.45%22%2F%3E%3Ccircle%20cx%3D%22425%22%20cy%3D%22581%22%20r%3D%220.8%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.65%22%2F%3E%3Ccircle%20cx%3D%22324%22%20cy%3D%22644%22%20r%3D%220.8%22%20fill%3D%22%23ffffff%22%20opacity%3D%221%22%2F%3E%3Ccircle%20cx%3D%2227%22%20cy%3D%22228%22%20r%3D%220.8%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.65%22%2F%3E%3Ccircle%20cx%3D%22150%22%20cy%3D%22431%22%20r%3D%221%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.45%22%2F%3E%3Ccircle%20cx%3D%22294%22%20cy%3D%22317%22%20r%3D%221%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.45%22%2F%3E%3Ccircle%20cx%3D%22299%22%20cy%3D%22586%22%20r%3D%221%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.85%22%2F%3E%3Ccircle%20cx%3D%2251%22%20cy%3D%22562%22%20r%3D%220.8%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.45%22%2F%3E%3Ccircle%20cx%3D%22318%22%20cy%3D%22212%22%20r%3D%221.8%22%20fill%3D%22%23ffffff%22%20opacity%3D%221%22%2F%3E%3Ccircle%20cx%3D%22399%22%20cy%3D%22323%22%20r%3D%221.8%22%20fill%3D%22%23ffffff%22%20opacity%3D%221%22%2F%3E%3Ccircle%20cx%3D%22187%22%20cy%3D%22308%22%20r%3D%221%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.65%22%2F%3E%3Ccircle%20cx%3D%22359%22%20cy%3D%22251%22%20r%3D%220.8%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.85%22%2F%3E%3Ccircle%20cx%3D%22270%22%20cy%3D%22508%22%20r%3D%221.3%22%20fill%3D%22%23ffffff%22%20opacity%3D%221%22%2F%3E%3Ccircle%20cx%3D%22149%22%20cy%3D%22625%22%20r%3D%220.8%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.45%22%2F%3E%3Ccircle%20cx%3D%22264%22%20cy%3D%22430%22%20r%3D%221%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.85%22%2F%3E%3Ccircle%20cx%3D%2279%22%20cy%3D%22502%22%20r%3D%221.8%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.45%22%2F%3E%3Ccircle%20cx%3D%22344%22%20cy%3D%2281%22%20r%3D%221.3%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.85%22%2F%3E%3Ccircle%20cx%3D%22357%22%20cy%3D%22360%22%20r%3D%221.8%22%20fill%3D%22%23ffffff%22%20opacity%3D%221%22%2F%3E%3Ccircle%20cx%3D%2237%22%20cy%3D%2297%22%20r%3D%221.3%22%20fill%3D%22%23ffffff%22%20opacity%3D%221%22%2F%3E%3Ccircle%20cx%3D%22358%22%20cy%3D%22682%22%20r%3D%220.8%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.45%22%2F%3E%3Ccircle%20cx%3D%22376%22%20cy%3D%22319%22%20r%3D%221.8%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.85%22%2F%3E%3Ccircle%20cx%3D%22368%22%20cy%3D%22397%22%20r%3D%221.3%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.45%22%2F%3E%3Ccircle%20cx%3D%22238%22%20cy%3D%22365%22%20r%3D%221%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.45%22%2F%3E%3Ccircle%20cx%3D%22254%22%20cy%3D%2262%22%20r%3D%221%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.85%22%2F%3E%3Ccircle%20cx%3D%2268%22%20cy%3D%22255%22%20r%3D%221.8%22%20fill%3D%22%23ffffff%22%20opacity%3D%221%22%2F%3E%3Ccircle%20cx%3D%22471%22%20cy%3D%22510%22%20r%3D%220.8%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.65%22%2F%3E%3Ccircle%20cx%3D%22231%22%20cy%3D%22413%22%20r%3D%221.3%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.65%22%2F%3E%3Ccircle%20cx%3D%22421%22%20cy%3D%22442%22%20r%3D%221.3%22%20fill%3D%22%23ffffff%22%20opacity%3D%221%22%2F%3E%3Ccircle%20cx%3D%22185%22%20cy%3D%22391%22%20r%3D%221%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.65%22%2F%3E%3Ccircle%20cx%3D%2244%22%20cy%3D%22182%22%20r%3D%221%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.65%22%2F%3E%3Ccircle%20cx%3D%22339%22%20cy%3D%22240%22%20r%3D%220.8%22%20fill%3D%22%23ffffff%22%20opacity%3D%221%22%2F%3E%3Ccircle%20cx%3D%22427%22%20cy%3D%22605%22%20r%3D%221%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.85%22%2F%3E%3Ccircle%20cx%3D%22146%22%20cy%3D%226%22%20r%3D%221%22%20fill%3D%22%23ffffff%22%20opacity%3D%221%22%2F%3E%3Ccircle%20cx%3D%22275%22%20cy%3D%22380%22%20r%3D%221.3%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.65%22%2F%3E%3Ccircle%20cx%3D%22355%22%20cy%3D%22529%22%20r%3D%220.8%22%20fill%3D%22%23ffffff%22%20opacity%3D%221%22%2F%3E%3Ccircle%20cx%3D%22462%22%20cy%3D%22698%22%20r%3D%221.8%22%20fill%3D%22%23ffffff%22%20opacity%3D%221%22%2F%3E%3Ccircle%20cx%3D%22206%22%20cy%3D%22405%22%20r%3D%220.8%22%20fill%3D%22%23ffffff%22%20opacity%3D%221%22%2F%3E%3Ccircle%20cx%3D%22326%22%20cy%3D%22412%22%20r%3D%220.8%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.65%22%2F%3E%3Ccircle%20cx%3D%2236%22%20cy%3D%22215%22%20r%3D%221.8%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.65%22%2F%3E%3Ccircle%20cx%3D%2258%22%20cy%3D%22350%22%20r%3D%220.8%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.45%22%2F%3E%3Ccircle%20cx%3D%222%22%20cy%3D%22582%22%20r%3D%221%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.45%22%2F%3E%3Ccircle%20cx%3D%22188%22%20cy%3D%22630%22%20r%3D%220.8%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.45%22%2F%3E%3Ccircle%20cx%3D%22449%22%20cy%3D%22214%22%20r%3D%221.8%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.65%22%2F%3E%3Ccircle%20cx%3D%22326%22%20cy%3D%22260%22%20r%3D%221.3%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.85%22%2F%3E%3Ccircle%20cx%3D%22244%22%20cy%3D%22127%22%20r%3D%220.8%22%20fill%3D%22%23ffffff%22%20opacity%3D%221%22%2F%3E%3Ccircle%20cx%3D%22240%22%20cy%3D%22493%22%20r%3D%221.8%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.85%22%2F%3E%3Ccircle%20cx%3D%2245%22%20cy%3D%22149%22%20r%3D%220.8%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.85%22%2F%3E%3Ccircle%20cx%3D%22381%22%20cy%3D%22273%22%20r%3D%221.8%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.65%22%2F%3E%3Ccircle%20cx%3D%22266%22%20cy%3D%2225%22%20r%3D%221%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.85%22%2F%3E%3Ccircle%20cx%3D%2277%22%20cy%3D%22558%22%20r%3D%220.8%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.85%22%2F%3E%3Ccircle%20cx%3D%22331%22%20cy%3D%2295%22%20r%3D%221.3%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.85%22%2F%3E%3Ccircle%20cx%3D%22467%22%20cy%3D%22173%22%20r%3D%221.3%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.65%22%2F%3E%3Ccircle%20cx%3D%22274%22%20cy%3D%22556%22%20r%3D%221.3%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.65%22%2F%3E%3Ccircle%20cx%3D%22315%22%20cy%3D%22201%22%20r%3D%221%22%20fill%3D%22%23ffffff%22%20opacity%3D%221%22%2F%3E%3Ccircle%20cx%3D%22380%22%20cy%3D%22234%22%20r%3D%221%22%20fill%3D%22%23ffffff%22%20opacity%3D%221%22%2F%3E%3Ccircle%20cx%3D%22184%22%20cy%3D%2231%22%20r%3D%220.8%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.85%22%2F%3E%3Ccircle%20cx%3D%22243%22%20cy%3D%22267%22%20r%3D%221%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.85%22%2F%3E%3Ccircle%20cx%3D%22230%22%20cy%3D%22359%22%20r%3D%221.3%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.45%22%2F%3E%3Ccircle%20cx%3D%22114%22%20cy%3D%22106%22%20r%3D%221%22%20fill%3D%22%23ffffff%22%20opacity%3D%221%22%2F%3E%3Ccircle%20cx%3D%22102%22%20cy%3D%22347%22%20r%3D%221%22%20fill%3D%22%23ffffff%22%20opacity%3D%221%22%2F%3E%3Ccircle%20cx%3D%22321%22%20cy%3D%22626%22%20r%3D%220.8%22%20fill%3D%22%23ffffff%22%20opacity%3D%221%22%2F%3E%3Ccircle%20cx%3D%22467%22%20cy%3D%22670%22%20r%3D%221.3%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.45%22%2F%3E%3Ccircle%20cx%3D%22429%22%20cy%3D%22678%22%20r%3D%220.8%22%20fill%3D%22%23ffffff%22%20opacity%3D%221%22%2F%3E%3Ccircle%20cx%3D%22402%22%20cy%3D%22206%22%20r%3D%221.8%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.65%22%2F%3E%3Ccircle%20cx%3D%22224%22%20cy%3D%22653%22%20r%3D%221.3%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.45%22%2F%3E%3Ccircle%20cx%3D%22412%22%20cy%3D%22407%22%20r%3D%221.8%22%20fill%3D%22%23ffffff%22%20opacity%3D%221%22%2F%3E%3Ccircle%20cx%3D%22382%22%20cy%3D%2288%22%20r%3D%221%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.65%22%2F%3E%3Ccircle%20cx%3D%2267%22%20cy%3D%2230%22%20r%3D%221%22%20fill%3D%22%23ffffff%22%20opacity%3D%221%22%2F%3E%3Ccircle%20cx%3D%22414%22%20cy%3D%22673%22%20r%3D%221%22%20fill%3D%22%23ffffff%22%20opacity%3D%221%22%2F%3E%3Ccircle%20cx%3D%22338%22%20cy%3D%22360%22%20r%3D%221%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.65%22%2F%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2216%22%20r%3D%220.8%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.65%22%2F%3E%3Ccircle%20cx%3D%22224%22%20cy%3D%22201%22%20r%3D%221%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.45%22%2F%3E%3Ccircle%20cx%3D%22130%22%20cy%3D%22219%22%20r%3D%221.3%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.65%22%2F%3E%3Ccircle%20cx%3D%22393%22%20cy%3D%22602%22%20r%3D%221.3%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.85%22%2F%3E%3Ccircle%20cx%3D%22280%22%20cy%3D%22431%22%20r%3D%221%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.45%22%2F%3E%3Ccircle%20cx%3D%22467%22%20cy%3D%22364%22%20r%3D%221.8%22%20fill%3D%22%23ffffff%22%20opacity%3D%221%22%2F%3E%3Ccircle%20cx%3D%22425%22%20cy%3D%22515%22%20r%3D%221%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.65%22%2F%3E%3Ccircle%20cx%3D%22270%22%20cy%3D%22524%22%20r%3D%220.8%22%20fill%3D%22%23ffffff%22%20opacity%3D%221%22%2F%3E%3Ccircle%20cx%3D%22399%22%20cy%3D%22189%22%20r%3D%220.8%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.65%22%2F%3E%3Ccircle%20cx%3D%2290%22%20cy%3D%22146%22%20r%3D%221.8%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.45%22%2F%3E%3Ccircle%20cx%3D%22286%22%20cy%3D%2265%22%20r%3D%221.3%22%20fill%3D%22%23ffffff%22%20opacity%3D%221%22%2F%3E%3Ccircle%20cx%3D%22403%22%20cy%3D%22110%22%20r%3D%220.8%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.65%22%2F%3E%3Ccircle%20cx%3D%2299%22%20cy%3D%22285%22%20r%3D%220.8%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.45%22%2F%3E%3Ccircle%20cx%3D%22261%22%20cy%3D%22465%22%20r%3D%220.8%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.45%22%2F%3E%3Ccircle%20cx%3D%22228%22%20cy%3D%22335%22%20r%3D%221%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.85%22%2F%3E%3Ccircle%20cx%3D%22233%22%20cy%3D%22522%22%20r%3D%221.8%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.65%22%2F%3E%3Ccircle%20cx%3D%22359%22%20cy%3D%22537%22%20r%3D%221.3%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.65%22%2F%3E%3Ccircle%20cx%3D%22432%22%20cy%3D%22460%22%20r%3D%221%22%20fill%3D%22%23ffffff%22%20opacity%3D%221%22%2F%3E%3Ccircle%20cx%3D%2264%22%20cy%3D%22403%22%20r%3D%221.8%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.85%22%2F%3E%3Ccircle%20cx%3D%2239%22%20cy%3D%22689%22%20r%3D%221%22%20fill%3D%22%23ffffff%22%20opacity%3D%221%22%2F%3E%3Ccircle%20cx%3D%2239%22%20cy%3D%22219%22%20r%3D%221.3%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.45%22%2F%3E%3Ccircle%20cx%3D%22461%22%20cy%3D%22160%22%20r%3D%221.3%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.65%22%2F%3E%3Ccircle%20cx%3D%22131%22%20cy%3D%22142%22%20r%3D%221.8%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.65%22%2F%3E%3Ccircle%20cx%3D%22384%22%20cy%3D%2298%22%20r%3D%221.8%22%20fill%3D%22%23ffffff%22%20opacity%3D%221%22%2F%3E%3Ccircle%20cx%3D%2285%22%20cy%3D%22685%22%20r%3D%221%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.65%22%2F%3E%3Ccircle%20cx%3D%22363%22%20cy%3D%22443%22%20r%3D%221.8%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.85%22%2F%3E%3Ccircle%20cx%3D%22217%22%20cy%3D%22202%22%20r%3D%221.3%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.85%22%2F%3E%3Ccircle%20cx%3D%2249%22%20cy%3D%22376%22%20r%3D%220.8%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.85%22%2F%3E%3Ccircle%20cx%3D%22285%22%20cy%3D%22471%22%20r%3D%221.8%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.45%22%2F%3E%3Ccircle%20cx%3D%22198%22%20cy%3D%22341%22%20r%3D%221.3%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.45%22%2F%3E%3Ccircle%20cx%3D%2259%22%20cy%3D%22236%22%20r%3D%220.8%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.45%22%2F%3E%3Ccircle%20cx%3D%22137%22%20cy%3D%22280%22%20r%3D%220.8%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.65%22%2F%3E%3Ccircle%20cx%3D%22140%22%20cy%3D%22134%22%20r%3D%221.8%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.85%22%2F%3E%3Ccircle%20cx%3D%22209%22%20cy%3D%22154%22%20r%3D%221.8%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.85%22%2F%3E%3Ccircle%20cx%3D%2247%22%20cy%3D%22287%22%20r%3D%220.8%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.65%22%2F%3E%3Ccircle%20cx%3D%22219%22%20cy%3D%2276%22%20r%3D%221.3%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.45%22%2F%3E%3Ccircle%20cx%3D%22326%22%20cy%3D%2292%22%20r%3D%221.3%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.45%22%2F%3E%3Ccircle%20cx%3D%22313%22%20cy%3D%22229%22%20r%3D%220.8%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.85%22%2F%3E%3Ccircle%20cx%3D%22443%22%20cy%3D%22126%22%20r%3D%221.8%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.45%22%2F%3E%3Ccircle%20cx%3D%22175%22%20cy%3D%22568%22%20r%3D%221.8%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.85%22%2F%3E%3Ccircle%20cx%3D%22320%22%20cy%3D%22134%22%20r%3D%220.8%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.65%22%2F%3E%3Ccircle%20cx%3D%2258%22%20cy%3D%22167%22%20r%3D%221.3%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.45%22%2F%3E%3Ccircle%20cx%3D%2294%22%20cy%3D%22208%22%20r%3D%221.3%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.85%22%2F%3E%3Ccircle%20cx%3D%22273%22%20cy%3D%22212%22%20r%3D%221.3%22%20fill%3D%22%23ffffff%22%20opacity%3D%221%22%2F%3E%3Ccircle%20cx%3D%22258%22%20cy%3D%22690%22%20r%3D%221%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.85%22%2F%3E%3Ccircle%20cx%3D%22179%22%20cy%3D%2220%22%20r%3D%221.3%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.45%22%2F%3E%3Ccircle%20cx%3D%229%22%20cy%3D%2220%22%20r%3D%221%22%20fill%3D%22%23ffffff%22%20opacity%3D%221%22%2F%3E%3Ccircle%20cx%3D%22127%22%20cy%3D%22459%22%20r%3D%220.8%22%20fill%3D%22%23ffffff%22%20opacity%3D%221%22%2F%3E%3Ccircle%20cx%3D%22338%22%20cy%3D%22508%22%20r%3D%221.8%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.85%22%2F%3E%3Ccircle%20cx%3D%22354%22%20cy%3D%22222%22%20r%3D%221%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.85%22%2F%3E%3Ccircle%20cx%3D%22103%22%20cy%3D%22653%22%20r%3D%221%22%20fill%3D%22%23ffffff%22%20opacity%3D%221%22%2F%3E%3Ccircle%20cx%3D%22179%22%20cy%3D%2257%22%20r%3D%221%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.45%22%2F%3E%3Ccircle%20cx%3D%2238%22%20cy%3D%22642%22%20r%3D%221.3%22%20fill%3D%22%23ffffff%22%20opacity%3D%221%22%2F%3E%3Ccircle%20cx%3D%2285%22%20cy%3D%2258%22%20r%3D%220.8%22%20fill%3D%22%23ffffff%22%20opacity%3D%221%22%2F%3E%3Ccircle%20cx%3D%22447%22%20cy%3D%22520%22%20r%3D%221.3%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.65%22%2F%3E%3Ccircle%20cx%3D%22356%22%20cy%3D%22302%22%20r%3D%220.8%22%20fill%3D%22%23ffffff%22%20opacity%3D%221%22%2F%3E%3Ccircle%20cx%3D%2296%22%20cy%3D%22163%22%20r%3D%221.3%22%20fill%3D%22%23ffffff%22%20opacity%3D%221%22%2F%3E%3Ccircle%20cx%3D%223%22%20cy%3D%22271%22%20r%3D%221.3%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.85%22%2F%3E%3Ccircle%20cx%3D%22282%22%20cy%3D%22333%22%20r%3D%221%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.45%22%2F%3E%3Ccircle%20cx%3D%22453%22%20cy%3D%22318%22%20r%3D%221%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.85%22%2F%3E%3Ccircle%20cx%3D%2295%22%20cy%3D%223%22%20r%3D%221.3%22%20fill%3D%22%23ffffff%22%20opacity%3D%221%22%2F%3E%3Ccircle%20cx%3D%2244%22%20cy%3D%22488%22%20r%3D%221.3%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.65%22%2F%3E%3Ccircle%20cx%3D%22129%22%20cy%3D%22518%22%20r%3D%220.8%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.45%22%2F%3E%3Ccircle%20cx%3D%22137%22%20cy%3D%2293%22%20r%3D%221%22%20fill%3D%22%23ffffff%22%20opacity%3D%221%22%2F%3E%3Ccircle%20cx%3D%22302%22%20cy%3D%2244%22%20r%3D%221.8%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.45%22%2F%3E%3Ccircle%20cx%3D%22155%22%20cy%3D%22313%22%20r%3D%221%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.45%22%2F%3E%3Ccircle%20cx%3D%22301%22%20cy%3D%22543%22%20r%3D%221%22%20fill%3D%22%23ffffff%22%20opacity%3D%221%22%2F%3E%3Ccircle%20cx%3D%22393%22%20cy%3D%22335%22%20r%3D%221.8%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.65%22%2F%3E%3Ccircle%20cx%3D%22147%22%20cy%3D%22635%22%20r%3D%221%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.45%22%2F%3E%3Ccircle%20cx%3D%22424%22%20cy%3D%22527%22%20r%3D%221.8%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.65%22%2F%3E%3Ccircle%20cx%3D%22467%22%20cy%3D%22538%22%20r%3D%220.8%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.65%22%2F%3E%3Ccircle%20cx%3D%2245%22%20cy%3D%2233%22%20r%3D%220.8%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.65%22%2F%3E%3Ccircle%20cx%3D%22328%22%20cy%3D%22371%22%20r%3D%220.8%22%20fill%3D%22%23ffffff%22%20opacity%3D%221%22%2F%3E%3Ccircle%20cx%3D%22429%22%20cy%3D%22464%22%20r%3D%220.8%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.45%22%2F%3E%3Ccircle%20cx%3D%22322%22%20cy%3D%22546%22%20r%3D%221%22%20fill%3D%22%23ffffff%22%20opacity%3D%221%22%2F%3E%3Ccircle%20cx%3D%22137%22%20cy%3D%225%22%20r%3D%221.8%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.45%22%2F%3E%0A%3Ccircle%20cx%3D%22388%22%20cy%3D%22118%22%20r%3D%2286%22%20fill%3D%22url%28%23glow%29%22%2F%3E%0A%3Ccircle%20cx%3D%22388%22%20cy%3D%22118%22%20r%3D%2246%22%20fill%3D%22url%28%23earth%29%22%2F%3E%0A%3Cg%20clip-path%3D%22url%28%23ec%29%22%3E%0A%3Cpath%20d%3D%22M352%2092%20q18-16%2034-6%20q14%208%204%2020%20q-12%2012-30%206%20q-16-6-8-20Z%22%20fill%3D%22%234caf7d%22%20opacity%3D%22.9%22%2F%3E%0A%3Cpath%20d%3D%22M392%20128%20q22-8%2034%206%20q10%2014-6%2024%20q-20%2010-32-6%20q-8-16%204-24Z%22%20fill%3D%22%233d9e6e%22%20opacity%3D%22.9%22%2F%3E%0A%3Cpath%20d%3D%22M348%20140%20q12-4%2018%206%20q4%2012-10%2016%20q-14%202-16-10%20q0-10%208-12Z%22%20fill%3D%22%2357b884%22%20opacity%3D%22.85%22%2F%3E%0A%3Cg%20fill%3D%22%23ffffff%22%20opacity%3D%22.75%22%3E%0A%3Cellipse%20cx%3D%22368%22%20cy%3D%2286%22%20rx%3D%2226%22%20ry%3D%226%22%2F%3E%3Cellipse%20cx%3D%22404%22%20cy%3D%22112%22%20rx%3D%2230%22%20ry%3D%227%22%2F%3E%0A%3Cellipse%20cx%3D%22372%22%20cy%3D%22146%22%20rx%3D%2224%22%20ry%3D%226%22%2F%3E%3Cellipse%20cx%3D%22414%22%20cy%3D%22150%22%20rx%3D%2218%22%20ry%3D%225%22%2F%3E%0A%3C%2Fg%3E%0A%3Cpath%20d%3D%22M342%20118%20a46%2046%200%200%201%2092%200%20a58%2058%200%200%201-92%200Z%22%20fill%3D%22%2304101f%22%20opacity%3D%22.28%22%2F%3E%0A%3C%2Fg%3E%0A%3Ccircle%20cx%3D%22388%22%20cy%3D%22118%22%20r%3D%2246%22%20fill%3D%22none%22%20stroke%3D%22%23a8d4ff%22%20stroke-opacity%3D%22.65%22%20stroke-width%3D%221.6%22%2F%3E%0A%3Cpath%20d%3D%22M0%20800%20Q120%20758%20250%20786%20Q380%20812%20480%20778%20L480%20960%20L0%20960Z%22%20fill%3D%22url%28%23moon%29%22%2F%3E%0A%3Cpath%20d%3D%22M0%20800%20Q120%20758%20250%20786%20Q380%20812%20480%20778%22%20fill%3D%22none%22%20stroke%3D%22%23d7d8de%22%20stroke-width%3D%222.4%22%20opacity%3D%22.8%22%2F%3E%0A%3Cellipse%20cx%3D%2260%22%20cy%3D%22860%22%20rx%3D%2234%22%20ry%3D%229%22%20fill%3D%22%236f7076%22%20opacity%3D%22.55%22%2F%3E%3Cellipse%20cx%3D%2260%22%20cy%3D%22858%22%20rx%3D%2227%22%20ry%3D%226%22%20fill%3D%22%2383848a%22%20opacity%3D%22.6%22%2F%3E%3Cellipse%20cx%3D%22170%22%20cy%3D%22905%22%20rx%3D%2246%22%20ry%3D%2212%22%20fill%3D%22%236f7076%22%20opacity%3D%22.55%22%2F%3E%3Cellipse%20cx%3D%22170%22%20cy%3D%22903%22%20rx%3D%2237%22%20ry%3D%228%22%20fill%3D%22%2383848a%22%20opacity%3D%22.6%22%2F%3E%3Cellipse%20cx%3D%22300%22%20cy%3D%22855%22%20rx%3D%2226%22%20ry%3D%227%22%20fill%3D%22%236f7076%22%20opacity%3D%22.55%22%2F%3E%3Cellipse%20cx%3D%22300%22%20cy%3D%22853%22%20rx%3D%2221%22%20ry%3D%225%22%20fill%3D%22%2383848a%22%20opacity%3D%22.6%22%2F%3E%3Cellipse%20cx%3D%22410%22%20cy%3D%22900%22%20rx%3D%2252%22%20ry%3D%2213%22%20fill%3D%22%236f7076%22%20opacity%3D%22.55%22%2F%3E%3Cellipse%20cx%3D%22410%22%20cy%3D%22898%22%20rx%3D%2242%22%20ry%3D%229%22%20fill%3D%22%2383848a%22%20opacity%3D%22.6%22%2F%3E%3Cellipse%20cx%3D%22240%22%20cy%3D%22940%22%20rx%3D%2260%22%20ry%3D%2214%22%20fill%3D%22%236f7076%22%20opacity%3D%22.55%22%2F%3E%3Cellipse%20cx%3D%22240%22%20cy%3D%22938%22%20rx%3D%2248%22%20ry%3D%2210%22%20fill%3D%22%2383848a%22%20opacity%3D%22.6%22%2F%3E%3Cellipse%20cx%3D%2290%22%20cy%3D%22945%22%20rx%3D%2240%22%20ry%3D%2210%22%20fill%3D%22%236f7076%22%20opacity%3D%22.55%22%2F%3E%3Cellipse%20cx%3D%2290%22%20cy%3D%22943%22%20rx%3D%2232%22%20ry%3D%227%22%20fill%3D%22%2383848a%22%20opacity%3D%22.6%22%2F%3E%0A%3C%2Fsvg%3E")';
@@ -2815,7 +2816,7 @@
     });
   }
   loadExhibitionState();
-  /* test 7.7: 친구1·친구3 always keep a masterpiece up today, even on a
+  /* test 7.8: 친구1·친구3 always keep a masterpiece up today, even on a
      fresh device/GitHub where saved state has an empty today */
   (() => {
     const todayEx = exhibitions[TODAY_DATE];
@@ -2997,7 +2998,7 @@
   }
 
   function computeFittedFrameSize(natW, natH, maxW, maxH, isFrameless) {
-    /* test 7.7: portrait frames keep a minimum width (mat) so the
+    /* test 7.8: portrait frames keep a minimum width (mat) so the
        neighbouring slide always peeks in from the side */
     const padBorder = isFrameless ? 0 : 32;
     const innerMaxW = Math.max(80, maxW - padBorder);
@@ -3035,7 +3036,7 @@
     const foreLight = document.getElementById('foregroundSpotlight');
     document.body.classList.toggle('frame-glow-on', spotlightId === 'frameglow');
 
-    /* test 7.7: every wall x pin-light combination is colour-graded
+    /* test 7.8: every wall x pin-light combination is colour-graded
        together. The light tint is pulled toward the wall's temperature,
        its strength follows wall luminance, and the vignette uses the
        wall's own shadow tint instead of black, so no pairing clashes. */
@@ -3057,7 +3058,7 @@
     const mr = Math.round(tr * (1 - blend) + wr * blend);
     const mg = Math.round(tg * (1 - blend) + wg * blend);
     const mb = Math.round(tb * (1 - blend) + wb * blend);
-    /* test 7.7: a real beam — bright at the top, widening and softening
+    /* test 7.8: a real beam — bright at the top, widening and softening
        as it pours down over the artwork, edges falling into shadow */
     const beam = Math.min(0.95, (0.42 + (1 - wallLum) * 0.45) * L.strength);
     const vigA = Math.min(0.66, (0.05 + (1 - wallLum) * 0.32) * L.vigK);
@@ -3067,7 +3068,7 @@
       backLight.style.background = `radial-gradient(ellipse 92% 100% at 50% 30%, rgba(${mr},${mg},${mb},${(beam*0.5).toFixed(3)}) 0%, rgba(${mr},${mg},${mb},${(beam*0.2).toFixed(3)}) 55%, rgba(${vr},${vg},${vb},${vigA.toFixed(3)}) 100%)`;
       foreLight.style.background = 'transparent';
     } else {
-      /* test 7.7: a soft oval pool of light on the wall around the frame,
+      /* test 7.8: a soft oval pool of light on the wall around the frame,
          brightest just above it, edges melting into shadow (photo look) */
       backLight.style.background =
         `radial-gradient(ellipse 78% 58% at 50% 27%, rgba(255,252,244,${(beam*0.72).toFixed(3)}) 0%, rgba(${mr},${mg},${mb},${b2}) 34%, rgba(${mr},${mg},${mb},${b4}) 62%, rgba(${vr},${vg},${vb},${vigA.toFixed(3)}) 100%),` +
@@ -3096,7 +3097,7 @@
       const btn = document.createElement('button');
       btn.className = 'sim-chip' + (m.id === currentUserId ? ' active' : '');
       btn.textContent = m.name;
-      btn.onclick = () => { currentUserId = m.id; roomOwnerId = m.id; renderAll(); };
+      btn.onclick = () => { currentUserId = m.id; roomOwnerId = m.id; if (typeof loadRoomFurnitureFor === 'function') loadRoomFurnitureFor(m.id); renderAll(); };
       rolePills.appendChild(btn);
     });
 
@@ -3166,7 +3167,7 @@
     slideStepW = maxFrameW + (isFrameless ? 14 : 10);
     lastMaxFrameW = maxFrameW; lastMaxFrameH = maxFrameH;
     track.style.height = `${maxFrameH + 26}px`;
-    /* test 7.7: each slide is exactly its frame width + a small gap, so a
+    /* test 7.8: each slide is exactly its frame width + a small gap, so a
        portrait frame hugs the photo yet still peeks in from the side */
     const GAP = 14;
     slideWidths = items.map(item => {
@@ -3877,7 +3878,7 @@
           }
         }
         mctx.putImageData(out, 0, 0);
-        /* test 7.7: high-density room -> high-density furniture thumbnails too */
+        /* test 7.8: high-density room -> high-density furniture thumbnails too */
         const hiThumb = eqNow.special === 'special_hires';
         const TW = hiThumb ? 288 : 96, TH = hiThumb ? 216 : 72;
         const crop = document.createElement('canvas'); crop.width = TW; crop.height = TH;
@@ -4052,7 +4053,7 @@
   document.getElementById('wornPreviewOverlay').addEventListener('click', e => {
     if (e.target.id === 'wornPreviewOverlay') e.target.classList.remove('open');
   });
-  /* test 7.7: tapping 오늘의 픽 in the comment window must not dismiss
+  /* test 7.8: tapping 오늘의 픽 in the comment window must not dismiss
      the keyboard (layout jump) — keep focus on the input */
   ['pointerdown', 'mousedown', 'touchstart'].forEach(ev => {
     if (ev !== 'touchstart') document.getElementById('modalPickBtn').addEventListener(ev, e => { e.preventDefault(); }, { passive: false });
@@ -4391,23 +4392,50 @@
     { id: 'shelf', name: '책장', gx: 10.9, gy: 0.3,  w: 6.4, d: 2.2, h: 14, dir: 0, isFloor: false }
   ];
 
-  function loadFurnitureState() {
+  /* test 7.8: furniture layout is stored per room owner. Before this a
+     single global layout was shared, so rearranging my room also moved
+     every friend's furniture. The legacy single layout migrates to the
+     current user's own room on first load. */
+  function readRoomLayouts() {
     try {
-      const saved = localStorage.getItem(ROOM_STORAGE_KEY);
-      if (saved) {
-        const parsed = JSON.parse(saved);
-        if (Array.isArray(parsed) && parsed.length >= 5) { /* test 7.7: new pieces fill in with defaults */
-          return DEFAULT_FURNITURE.map(def => {
-            const match = parsed.find(p => p.id === def.id);
-            if (!match) return { ...def };
-            const dir = (typeof match.dir === 'number' && match.dir >= 0 && match.dir <= 3) ? match.dir : def.dir;
-            const dims = getEffectiveDims(def, dir);
-            return { ...def, dir, gx: Math.max(0.2, Math.min(ROOM_U - dims.w - 0.2, Number(match.gx) || def.gx)), gy: Math.max(0.2, Math.min(ROOM_V - dims.d - 0.2, Number(match.gy) || def.gy)) };
-          });
+      const parsed = JSON.parse(localStorage.getItem(ROOM_LAYOUTS_KEY) || 'null');
+      if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) return parsed;
+    } catch (err) {}
+    return {};
+  }
+  function loadFurnitureState(ownerId) {
+    const owner = ownerId || roomOwnerId || currentUserId;
+    try {
+      const layouts = readRoomLayouts();
+      let parsed = layouts[owner];
+      if (!Array.isArray(parsed) && owner === currentUserId) {
+        const legacy = localStorage.getItem(ROOM_STORAGE_KEY);
+        if (legacy) {
+          parsed = JSON.parse(legacy);
+          if (Array.isArray(parsed)) {
+            layouts[owner] = parsed;
+            localStorage.setItem(ROOM_LAYOUTS_KEY, JSON.stringify(layouts));
+            localStorage.removeItem(ROOM_STORAGE_KEY);
+          }
         }
+      }
+      if (Array.isArray(parsed) && parsed.length >= 5) { /* new pieces fill in with defaults */
+        return DEFAULT_FURNITURE.map(def => {
+          const match = parsed.find(p => p.id === def.id);
+          if (!match) return { ...def };
+          const dir = (typeof match.dir === 'number' && match.dir >= 0 && match.dir <= 3) ? match.dir : def.dir;
+          const dims = getEffectiveDims(def, dir);
+          return { ...def, dir, gx: Math.max(0.2, Math.min(ROOM_U - dims.w - 0.2, Number(match.gx) || def.gx)), gy: Math.max(0.2, Math.min(ROOM_V - dims.d - 0.2, Number(match.gy) || def.gy)) };
+        });
       }
     } catch (err) {}
     return DEFAULT_FURNITURE.map(f => ({ ...f }));
+  }
+  function loadRoomFurnitureFor(ownerId) {
+    furnitureItems = loadFurnitureState(ownerId);
+    selectedFurnitureId = null;
+    dragTarget = null;
+    if (typeof updateRoomChipSelection === 'function') updateRoomChipSelection();
   }
 
   function getBaseDims(item) { const def = DEFAULT_FURNITURE.find(d => d.id === item.id) || item; return { w: def.w, d: def.d }; }
@@ -4419,9 +4447,16 @@
     const swap = Math.abs(d - baseDir) % 2 === 1;
     return swap ? { w: base.d, d: base.w } : { w: base.w, d: base.d };
   }
-  function saveFurnitureState() { try { localStorage.setItem(ROOM_STORAGE_KEY, JSON.stringify(furnitureItems.map(({ id, gx, gy, dir }) => ({ id, gx, gy, dir })))); } catch (err) {} }
+  function saveFurnitureState(ownerId) {
+    try {
+      const owner = ownerId || roomOwnerId || currentUserId;
+      const layouts = readRoomLayouts();
+      layouts[owner] = furnitureItems.map(({ id, gx, gy, dir }) => ({ id, gx, gy, dir }));
+      localStorage.setItem(ROOM_LAYOUTS_KEY, JSON.stringify(layouts));
+    } catch (err) {}
+  }
 
-  let furnitureItems = loadFurnitureState(), selectedFurnitureId = null, dragTarget = null, dragOffsetU = 0, dragOffsetV = 0, roomAnimId = null;
+  let furnitureItems = loadFurnitureState(currentUserId), selectedFurnitureId = null, dragTarget = null, dragOffsetU = 0, dragOffsetV = 0, roomAnimId = null;
   const dustMotes = Array.from({ length: 16 }, () => ({ x: 34 + Math.random() * 52, y: 44 + Math.random() * 44, phase: Math.random() * Math.PI * 2 }));
   let ROOM_RENDER_SCALE = 1;
   const isoProject = (u, v, z = 0) => [Math.round((ROOM_OX + (u - v) * 2 * ROOM_SCALE) * ROOM_RENDER_SCALE) / ROOM_RENDER_SCALE, Math.round((ROOM_OY + (u + v) * ROOM_SCALE - z * ROOM_Z_SCALE) * ROOM_RENDER_SCALE) / ROOM_RENDER_SCALE];
@@ -4441,7 +4476,7 @@
     for (const item of sorted) {
       const dims = getEffectiveDims(item), pad = item.isFloor ? 0 : 1.0;
       if (u >= item.gx - pad && u <= item.gx + dims.w + pad && v >= item.gy - pad && v <= item.gy + dims.d + pad) return item;
-      /* test 7.7: tall pieces (plant/lamp/shelf) can be grabbed by their
+      /* test 7.8: tall pieces (plant/lamp/shelf) can be grabbed by their
          whole body, not just the base — screen-space box from floor to top */
       if (pt && !item.isFloor && (item.h || 0) > 4) {
         const corners = [];
@@ -4473,7 +4508,7 @@
     const hiRes = getActiveRoomEquipped().special === 'special_hires';
     ROOM_RENDER_SCALE = hiRes ? 3 : 1;
     if (canvas.width !== 128 * ROOM_RENDER_SCALE) { canvas.width = 128 * ROOM_RENDER_SCALE; canvas.height = 128 * ROOM_RENDER_SCALE; }
-    canvas.style.imageRendering = hiRes ? 'auto' : 'pixelated'; /* test 7.7: whole room incl. expansions at high density */
+    canvas.style.imageRendering = hiRes ? 'auto' : 'pixelated'; /* test 7.8: whole room incl. expansions at high density */
     const ctx = canvas.getContext('2d'); ctx.imageSmoothingEnabled = false;
     ctx.setTransform(ROOM_RENDER_SCALE, 0, 0, ROOM_RENDER_SCALE, 0, 0);
     const theme = getActiveRoomTheme();
@@ -4523,7 +4558,7 @@
     poly([isoProject(0, -1, ROOM_H), isoProject(ROOM_U, -1, ROOM_H), isoProject(ROOM_U, 0, ROOM_H), isoProject(0, 0, ROOM_H)], theme.rimRight, '#1e292b');
 
     const specialSceneIdEarly = roomEq.special && SPECIAL_ROOM_SCENES[roomEq.special] ? roomEq.special : null;
-    const isGardenCell = (cx, cy) => ROOM_EXTRA >= 1 && cx === 1 && cy === 0; /* test 7.7: garden attaches to special rooms too */
+    const isGardenCell = (cx, cy) => ROOM_EXTRA >= 1 && cx === 1 && cy === 0; /* test 7.8: garden attaches to special rooms too */
     roomCells.forEach(([cx, cy]) => {
       const u0 = cx * ROOM_CELL, v0 = cy * ROOM_CELL;
       if (isGardenCell(cx, cy)) {
@@ -4670,7 +4705,7 @@
       poly([isoProject(off + 6.2, 0, 16.5), isoProject(off + 13.8, 0, 16.5), isoProject(off + 13.8, 0, 27.5), isoProject(off + 6.2, 0, 27.5)], '#6b4423', '#1e292b');
       poly([isoProject(off + 6.55, 0, 16.95), isoProject(off + 13.45, 0, 16.95), isoProject(off + 13.45, 0, 27.05), isoProject(off + 6.55, 0, 27.05)], '#d9b48a', null);
       if (muralId === 'mural_myphoto') {
-        /* test 7.7: owner's latest submitted photo hangs in the room frame */
+        /* test 7.8: owner's latest submitted photo hangs in the room frame */
         const ownerId = getRoomOwner().id;
         let myArt = null;
         for (let di = DATES.length - 1; di >= 0 && !myArt; di--) {
@@ -4723,7 +4758,7 @@
       ctx.beginPath(); ctx.arc(sunP[0], sunP[1], ambT.id === 'evening' ? 3.4 : 2.6, 0, Math.PI * 2); ctx.fill();
     }
     if (ambW === 'cloudy' || ambW === 'rain' || ambW === 'snow') {
-      /* test 7.7: clouds stay INSIDE the glass, clipped to the pane and
+      /* test 7.8: clouds stay INSIDE the glass, clipped to the pane and
          drawn along the window plane so they never cross the frame */
       const cloudC = ambW === 'snow' ? 'rgba(255,255,255,0.92)' : 'rgba(240,244,246,0.9)';
       const pane = [isoProject(0, winV0 + 0.25, 12.25), isoProject(0, winV1 - 0.25, 12.25), isoProject(0, winV1 - 0.25, 30.75), isoProject(0, winV0 + 0.25, 30.75)];
@@ -5014,7 +5049,7 @@
           const L = 9.8, W = 6.2, B = bedLocal(it, dir, L, W), dz = bedStyle.design;
           const FT = bedStyle.frameTop, FL = bedStyle.frameLeft, FR = bedStyle.frameRight;
           const OL = 'rgba(30,41,43,0.5)'; /* soft outline: no thick black drift */
-          /* test 7.7: bed rebuilt from scratch in true depth order —
+          /* test 7.8: bed rebuilt from scratch in true depth order —
              headboard first (behind), then frame, mattress, pillow,
              blanket, footboard last. One shared footprint for all designs:
              head a0..0.6, mattress a0.6..L-0.6 b0.3..W-0.3 flush inside. */
@@ -5274,7 +5309,7 @@
       const visits = (roomVisits[ownerId] || []).filter(v => v.from !== ownerId);
       const elapsed = Date.now() - roomVisitFxStart;
       if (visits.length && roomVisitFxStart && elapsed < 4800 && !specialSceneId) {
-        const alpha = Math.max(0, 1 - Math.max(0, elapsed - 3000) / 1600); /* test 7.7: full 3s, then fade */
+        const alpha = Math.max(0, 1 - Math.max(0, elapsed - 3000) / 1600); /* test 7.8: full 3s, then fade */
         const recent = visits.slice(-1); /* one clear trail */
         recent.forEach((v, vi) => {
           const baseU = 5 + vi * 4.5, baseV = 15 - vi * 2;
@@ -5283,7 +5318,7 @@
             const fp = isoProject(fu, fv, 0.15);
             const pop = Math.min(1, Math.max(0, (elapsed - i * 260) / 220)); /* steps stamp in one by one */
             if (pop <= 0) continue;
-            /* test 7.7: crisp screen-space paw (four toes + main pad),
+            /* test 7.8: crisp screen-space paw (four toes + main pad),
                glowing cream like the reference, alternating tilt */
             ctx.save(); ctx.globalAlpha = alpha * pop;
             const ps = 1.05 + (1 - pop) * 0.5;
@@ -5346,7 +5381,7 @@
             px(dx, dy, 0.9, 1.3, 'rgba(220,238,248,0.85)');
           }
         } else if (amb.weather.id === 'petals' || amb.weather.id === 'leaves') {
-          /* test 7.7: only 2-5 petals/leaves at a time, drifting slowly
+          /* test 7.8: only 2-5 petals/leaves at a time, drifting slowly
              and randomly outside the window (no swarm) */
           const isPetal = amb.weather.id === 'petals';
           const cols = isPetal ? ['#fbcfe8', '#f9a8d4', '#f472b6', '#fce7f3'] : ['#d97706', '#b45309', '#dc2626', '#f59e0b', '#ea8c1c'];
@@ -5502,7 +5537,7 @@
     saveExhibitionState();
   }
 
-  /* ===== test 7.7: tinkerbell — very random visitor in rooms ===== */
+  /* ===== test 7.8: tinkerbell — very random visitor in rooms ===== */
   const TINKERBELL_KEY = 'daily_exhibition_tinkerbell_caught';
   let tinkerbellTimer = null, tinkerbellAnimId = null;
   function tinkerbellCaughtToday() {
@@ -5578,6 +5613,7 @@
     rollRoomAmbience();
     roomVisitFxStart = Date.now();
     roomOwnerId = ownerId;
+    loadRoomFurnitureFor(ownerId);
     roomReturnTo = returnTo;
     myModal.classList.remove('open');
     myRoomOverlay.classList.toggle('visiting', isVisitingRoom());
@@ -5604,6 +5640,7 @@
     myRoomOverlay.classList.remove('visiting');
     if (roomAnimId) { cancelAnimationFrame(roomAnimId); roomAnimId = null; }
     roomOwnerId = currentUserId;
+    loadRoomFurnitureFor(currentUserId);
     applyActiveRoomTheme();
     if (backToMy) openMyModal();
   }
@@ -5637,7 +5674,7 @@
     applyThemeAndLighting(override);
     if (override.frame) applyFrameStyle(override.frame);
     if (previewHideTimer) clearTimeout(previewHideTimer);
-    /* test 7.7: during the tutorial the 0.5s preview-hide made the whole
+    /* test 7.8: during the tutorial the 0.5s preview-hide made the whole
        screen blink on every option tap; keep the settings window steady */
     if (typeof tut !== 'undefined' && tut) return;
     settingsModal.classList.add('preview-hidden');
@@ -5651,7 +5688,7 @@
     try {
       const data = {};
       BACKUP_KEYS().forEach(k => { data[k] = localStorage.getItem(k); });
-      const payload = { app: '우리들의 하루 전시회', version: 'test 7.7', exportedAt: new Date().toISOString(), data };
+      const payload = { app: '우리들의 하루 전시회', version: 'test 7.8', exportedAt: new Date().toISOString(), data };
       const blob = new Blob([JSON.stringify(payload)], { type: 'application/json' });
       const a = document.createElement('a');
       a.href = URL.createObjectURL(blob);
@@ -6262,7 +6299,7 @@
   function renderThemeBanner() {}
 
 
-  /* ===== test 7.7: checklist, streak, reactions, weekly, onboarding ===== */
+  /* ===== test 7.8: checklist, streak, reactions, weekly, onboarding ===== */
   function streakDays(me) {
     if (!me || !me.pointLog) return 0;
     let streak = 0;
@@ -6377,7 +6414,7 @@
   const myBackupInput = document.getElementById('myBackupFileInput');
   document.getElementById('myBackupImportBtn').onclick = () => myBackupInput.click();
   myBackupInput.onchange = () => { importBackupFile(myBackupInput.files && myBackupInput.files[0]); myBackupInput.value = ''; };
-  /* test 7.7 intro: guide on black -> doors open -> home brightens */
+  /* test 7.8 intro: guide on black -> doors open -> home brightens */
   document.body.classList.add('intro-lock');
   document.getElementById('onboardOverlay').classList.add('open');
   document.getElementById('onboardClose').onclick = () => {
@@ -6433,7 +6470,7 @@
       { skip: () => !me().isAdmin,
         text: () => isOpen('settingsModal') ? '카테고리만 눌러보고 ‘설정 완료’를 눌러주세요' : '설정에서 카테고리를 살펴보세요',
         target: () => isOpen('settingsModal') ? $q('#adminDoneBtn') : $q('#settingsBtn'),
-        /* test 7.7: in the settings step only the category tabs and the
+        /* test 7.8: in the settings step only the category tabs and the
            done button respond; the option items themselves are inert */
         allow: () => isOpen('settingsModal') ? [$q('#adminTabs'), $q('#adminDoneBtn')] : [$q('#settingsBtn')],
         whole: () => isOpen('settingsModal') && $q('#settingsModal .modal-card'),
@@ -6464,6 +6501,7 @@
       if (st.enter) st.enter();
       this.scrolled = null;
       this.cache = {};
+      this.fixedHoleRect = null;
     } };
     document.getElementById('tutLayer').classList.add('on');
     document.getElementById('tutOk').onclick = () => { const st = tut && tut.steps[tut.i]; if (st && st.onOk) st.onOk(); };
@@ -6493,7 +6531,7 @@
     if (st.done()) { tut.enterNext(); if (!tut) return; st = tut.steps[tut.i]; }
     const layer = document.getElementById('tutLayer'), hole = document.getElementById('tutHole');
     const tip = document.getElementById('tutTip'), finger = document.getElementById('tutFinger');
-    /* test 7.7: write styles only when they actually change. Rewriting the
+    /* test 7.8: write styles only when they actually change. Rewriting the
        hole/tip/arrow positions every 120ms tick repainted the huge
        box-shadow dim layer each time, which read as flicker while sliding. */
     const cache = tut.cache || (tut.cache = {});
@@ -6509,15 +6547,28 @@
     set('okShow', v => { okBtn.style.display = v; }, st.ok && st.ok() ? 'inline-block' : 'none');
     const lit = (st.whole && st.whole()) || target;
     const r = lit ? lit.getBoundingClientRect() : null;
-    /* while sliding, the frame itself moves: a dim hole chasing it in
-       120ms steps flickers, so hide the hole for the slide step and let
-       the arrows + tip guide (input blocking still applies) */
-    const showHole = !!r && !st.arrows;
+    /* test 7.8: the slide step keeps the same dim spotlight as the other
+       steps — only the centre artwork stays bright. The hole is captured
+       once, centred on the frame, and then held perfectly still while the
+       artwork slides underneath it; a hole chasing the moving frame in
+       120ms steps was what flickered (7.3 hid the hole instead). */
+    let holeRect = r;
+    if (st.arrows && r) {
+      if (!tut.fixedHoleRect) {
+        const appRect = document.getElementById('app').getBoundingClientRect();
+        tut.fixedHoleRect = {
+          left: appRect.left + appRect.width / 2 - r.width / 2,
+          top: r.top, width: r.width, height: r.height
+        };
+      }
+      holeRect = tut.fixedHoleRect;
+    }
+    const showHole = !!holeRect;
     set('nohole', v => layer.classList.toggle('nohole', v), !showHole);
     set('holeDisplay', v => { hole.style.display = v; }, showHole ? 'block' : 'none');
     if (showHole) {
       set('holeBox', v => { const [l, t2, w, h2] = v.split(','); hole.style.left = l; hole.style.top = t2; hole.style.width = w; hole.style.height = h2; },
-        [px(r.left - 6), px(r.top - 6), px(r.width + 12), px(r.height + 12)].join(','));
+        [px(holeRect.left - 6), px(holeRect.top - 6), px(holeRect.width + 12), px(holeRect.height + 12)].join(','));
     }
     const H = window.innerHeight, W = window.innerWidth;
     const t = target ? target.getBoundingClientRect() : null;
@@ -6553,7 +6604,7 @@
       const show = st.arrows && t && st.arrow() === id;
       set(id + 'Display', v => { el.style.display = v; }, show ? 'block' : 'none');
       if (show) set(id + 'Pos', v => { const [l, t2] = v.split(','); el.style.left = l; el.style.top = t2; },
-        [px(app.left + app.width / 2 + (k2 ? 62 : -116)), px(t.top + t.height / 2 - 34)].join(','));
+        [px(app.left + app.width / 2 + (k2 ? 62 : -116)), px((tut.fixedHoleRect ? tut.fixedHoleRect.top + tut.fixedHoleRect.height / 2 : t.top + t.height / 2) - 34)].join(','));
     });
   }
   /* everything except what the current step points at is inert */
@@ -6697,7 +6748,7 @@
   }
   function applyLanguage() {
     document.documentElement.lang = currentLang === 'ja' ? 'ja' : 'ko';
-    document.title = currentLang === 'ja' ? 'test 7.7 - 私たちの一日展覧会' : 'test 7.7 - 우리들의 하루 전시회';
+    document.title = currentLang === 'ja' ? 'test 7.8 - 私たちの一日展覧会' : 'test 7.8 - 우리들의 하루 전시회';
     document.getElementById('langModalTitle').textContent = currentLang === 'ja' ? '言語選択' : '언어 선택';
     document.getElementById('langKoBtn').classList.toggle('selected', currentLang === 'ko');
     document.getElementById('langJaBtn').classList.toggle('selected', currentLang === 'ja');
