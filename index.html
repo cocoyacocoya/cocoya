@@ -4,7 +4,7 @@
 
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>test 8.21 - 우리들의 하루 전시회</title>
+  <title>test 8.22 - 우리들의 하루 전시회</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Dongle:wght@400;700&family=Gaegu:wght@400;700&family=Gowun+Batang:wght@400;700&family=Gowun+Dodum&family=Nanum+Myeongjo:wght@400;700&family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -1355,53 +1355,57 @@
     .focus-review { display:flex; justify-content:center; align-items:baseline; gap:10px; padding:6px 0; font-size:13.5px; }
     .focus-review small { font-size:10.5px; color:#8f8778; }
 
-    /* test 8.21: MY 주간 결산 — 검은 갤러리 벽 + 금색 액자 포스터 */
-    #weeklyOverlay { padding:0; background:radial-gradient(ellipse 95% 42% at 50% -4%, #4a4030 0%, #24231f 34%, #141416 62%, #0c0c0e 100%); color:#f3ead6; font-family:'Gowun Batang','Nanum Myeongjo',serif; }
+    /* test 8.22: MY 주간 결산 — 레퍼런스 포스터 비율 그대로 (좁은 중앙 컬럼 + 큰 여백) */
+    #weeklyOverlay { padding:0; color:#f3ead6; font-family:'Gowun Batang','Nanum Myeongjo',serif;
+      background:
+        radial-gradient(ellipse 72% 30% at 50% -6%, rgba(122,98,58,0.34) 0%, rgba(122,98,58,0) 62%),
+        radial-gradient(ellipse 120% 90% at 50% 42%, #1d1d20 0%, #141416 52%, #080809 100%),
+        linear-gradient(90deg, #050506 0%, #17171a 12%, #17171a 88%, #050506 100%); }
     #weeklyOverlay.open { display:block; }
-    .wk-close { position:absolute; top:12px; right:12px; z-index:5; width:34px; height:34px; border-radius:50%; border:1px solid rgba(216,183,106,0.35); background:rgba(0,0,0,0.35); color:#e9dcbc; font-size:19px; line-height:1; cursor:pointer; }
-    .wk-scroll { height:100%; overflow-y:auto; touch-action:pan-y; max-width:430px; margin:0 auto; padding:42px 24px 26px; text-align:center; display:flex; flex-direction:column; }
-    .wk-period { color:#d8b76a; font-size:15px; letter-spacing:0.08em; margin-bottom:12px; }
-    .wk-title-row { display:flex; align-items:center; gap:12px; }
-    .wk-title-row::before, .wk-title-row::after { content:''; flex:1; height:1px; background:linear-gradient(90deg, transparent, #b08d4f); }
-    .wk-title-row::after { background:linear-gradient(90deg, #b08d4f, transparent); }
-    .wk-title { font-size:clamp(20px,6.4vw,28px); font-weight:500; letter-spacing:0.03em; color:#fbf7ec; margin:0; white-space:nowrap; }
-    .wk-rule { height:1px; background:rgba(216,183,106,0.22); margin:24px 0 0; }
-    .wk-hero { position:relative; padding-top:38px; }
-    .wk-hero::before { content:''; position:absolute; top:0; left:50%; transform:translateX(-50%); width:66%; height:92px;
-      background:linear-gradient(180deg, rgba(255,232,178,0.55), rgba(255,214,140,0.18) 55%, rgba(255,214,140,0));
-      clip-path:polygon(42% 0, 58% 0, 100% 100%, 0 100%); filter:blur(13px); pointer-events:none; }
-    .wk-hero::after { content:''; position:absolute; top:-2px; left:50%; transform:translateX(-50%); width:54px; height:10px; border-radius:50%;
-      background:radial-gradient(ellipse, rgba(255,244,205,0.95), rgba(255,214,140,0) 70%); pointer-events:none; }
-    .wk-hero-frame { position:relative; padding:5px; background:linear-gradient(145deg,#e6c87e,#a97f3d 38%,#d9ba72 62%,#8a6530); box-shadow:0 18px 38px rgba(0,0,0,0.62), inset 0 0 0 1px rgba(255,244,205,0.5); }
-    .wk-hero-mat { background:#f5f1e8; padding:25px 27px; }
-    .wk-hero-photo { aspect-ratio:1.46; background:#26241f; overflow:hidden; display:flex; align-items:center; justify-content:center; color:#9a8f76; font-size:13px; letter-spacing:0.08em; }
+    .wk-close { position:absolute; top:10px; right:10px; z-index:5; width:30px; height:30px; border-radius:50%; border:none; background:transparent; color:rgba(233,220,188,0.5); font-size:17px; line-height:1; cursor:pointer; }
+    .wk-scroll { height:100dvh; overflow-y:auto; touch-action:pan-y; max-width:430px; margin:0 auto; padding:7vh 0 2.6vh; text-align:center; display:flex; flex-direction:column; align-items:center; box-sizing:border-box; }
+    .wk-period { color:#c9a45c; font-size:14.5px; letter-spacing:0.14em; }
+    .wk-title-row { display:flex; align-items:center; gap:12px; width:93%; margin-top:1.6vh; }
+    .wk-title-row::before, .wk-title-row::after { content:''; flex:1; height:11px;
+      background:linear-gradient(90deg, transparent, rgba(176,141,79,0.95)) center/100% 1px no-repeat;
+      border-right:1px solid rgba(176,141,79,0.95); }
+    .wk-title-row::after { background:linear-gradient(90deg, rgba(176,141,79,0.95), transparent) center/100% 1px no-repeat;
+      border-right:none; border-left:1px solid rgba(176,141,79,0.95); }
+    .wk-title { font-size:clamp(20px,6.4vw,26px); font-weight:500; letter-spacing:0.02em; color:#f7f2e7; margin:0; white-space:nowrap; }
+    .wk-rule { width:74%; height:1px; background:rgba(216,183,106,0.18); margin-top:4.6vh; }
+    .wk-hero { position:relative; width:74%; padding-top:4.8vh; }
+    .wk-hero::before { content:''; position:absolute; top:-0.6vh; left:50%; transform:translateX(-50%); width:124%; height:14vh;
+      background:radial-gradient(ellipse 46% 58% at 50% 8%, rgba(255,238,196,0.62) 0%, rgba(255,226,170,0.3) 42%, rgba(255,226,170,0) 74%);
+      filter:blur(7px); pointer-events:none; }
+    .wk-hero::after { content:''; position:absolute; top:0.2vh; left:50%; transform:translateX(-50%); width:30px; height:6px; border-radius:50%;
+      background:radial-gradient(ellipse, rgba(255,248,224,0.9), rgba(255,222,160,0) 70%); pointer-events:none; }
+    .wk-hero-frame { position:relative; padding:4px; background:linear-gradient(145deg,#e2c47c,#a37c3c 38%,#d6b66e 62%,#86622e); box-shadow:0 22px 44px rgba(0,0,0,0.7), inset 0 0 0 1px rgba(255,244,205,0.45); }
+    .wk-hero-mat { background:linear-gradient(180deg,#f7f3ea,#efe9db); padding:9.5% 12% 11%; }
+    .wk-hero-photo { aspect-ratio:1.34; background:#26241f; overflow:hidden; display:flex; align-items:center; justify-content:center; color:#9a8f76; font-size:13px; letter-spacing:0.08em; }
     .wk-hero-photo img { width:100%; height:100%; object-fit:cover; display:block; }
-    .wk-plaque { align-self:center; margin-top:20px; padding:8px 20px; border:1px solid rgba(216,183,106,0.45); background:rgba(18,17,15,0.72); color:#e3c98a; font-size:14.5px; letter-spacing:0.04em; box-shadow:0 6px 16px rgba(0,0,0,0.45); }
-    .wk-days { display:grid; grid-template-columns:repeat(7,1fr); gap:7px; margin-top:30px; }
+    .wk-plaque { margin-top:3vh; padding:7px 18px; border:1px solid rgba(216,183,106,0.4); background:rgba(16,15,13,0.78); color:#d9bc7d; font-size:13.5px; letter-spacing:0.05em; box-shadow:0 6px 16px rgba(0,0,0,0.5); white-space:nowrap; }
+    .wk-days { display:grid; grid-template-columns:repeat(7,1fr); gap:8px; width:86%; margin-top:5vh; }
     .wk-day { min-width:0; }
-    .wk-day-spot { height:15px; margin:0 auto 2px; width:80%;
-      background:linear-gradient(180deg, rgba(255,232,178,0.5), rgba(255,214,140,0));
-      clip-path:polygon(38% 0, 62% 0, 100% 100%, 0 100%); filter:blur(4px); }
-    .wk-thumb-frame { padding:2px; background:linear-gradient(145deg,#e0c078,#9c7438 45%,#d3b26a); box-shadow:0 7px 14px rgba(0,0,0,0.55); }
-    .wk-thumb-mat { background:#f5f1e8; padding:3px; }
-    .wk-thumb { aspect-ratio:0.84; background:#211f1c; overflow:hidden; }
+    .wk-day-spot { height:18px; margin:0 auto 0; width:120%; margin-left:-10%;
+      background:radial-gradient(ellipse 42% 100% at 50% 0%, rgba(255,242,208,0.95) 0%, rgba(255,226,170,0.42) 42%, rgba(255,226,170,0) 78%);
+      filter:blur(2px); }
+    .wk-thumb-frame { padding:2px; background:linear-gradient(145deg,#dfbd76,#987136 45%,#d0ae64); box-shadow:0 8px 16px rgba(0,0,0,0.6); }
+    .wk-thumb-mat { background:#f4efe3; padding:3px; }
+    .wk-thumb { aspect-ratio:0.8; background:radial-gradient(ellipse at 50% 28%, #4c463a 0%, #2a2721 78%); overflow:hidden; }
     .wk-thumb img { width:100%; height:100%; object-fit:cover; display:block; }
-    .wk-day-label { margin-top:8px; color:#cfc4aa; font-size:14px; }
-    .wk-stats { display:grid; grid-template-columns:1fr 1fr 1fr; margin-top:26px; padding:17px 0 18px; border-top:1px solid rgba(216,183,106,0.22); border-bottom:1px solid rgba(216,183,106,0.22); }
-    .wk-stat + .wk-stat { border-left:1px solid rgba(216,183,106,0.28); }
-    .wk-stat-label { color:#b7ab90; font-size:14px; margin-bottom:6px; }
-    .wk-stat-value { color:#fbf7ec; font-size:27px; font-weight:700; font-family:var(--sans-font); line-height:1.1; }
-    .wk-save { margin-top:26px; width:100%; height:56px; border:none; border-radius:999px; background:linear-gradient(180deg,#e8c65c,#d9ae35); color:#211a08; font-family:var(--sans-font); font-size:16.5px; font-weight:800; cursor:pointer; box-shadow:0 12px 26px rgba(0,0,0,0.45); }
+    .wk-day-label { margin-top:9px; color:#c9bda0; font-size:13.5px; }
+    .wk-stats { display:grid; grid-template-columns:1fr 1fr 1fr; width:74%; margin-top:4vh; padding:2.2vh 0 2.4vh; border-top:1px solid rgba(216,183,106,0.2); border-bottom:1px solid rgba(216,183,106,0.2); }
+    .wk-stat + .wk-stat { border-left:1px solid rgba(216,183,106,0.26); }
+    .wk-stat-label { color:#b3a68c; font-size:13.5px; margin-bottom:7px; }
+    .wk-stat-value { color:#f7f2e7; font-size:26px; font-weight:700; font-family:var(--sans-font); line-height:1.1; }
+    .wk-save { margin-top:auto; width:74%; height:6.8vh; min-height:54px; border:none; border-radius:999px; background:linear-gradient(180deg,#ecca5e,#dcb236); color:#211a08; font-family:var(--sans-font); font-size:16px; font-weight:800; cursor:pointer; box-shadow:0 12px 26px rgba(0,0,0,0.45); }
     .wk-save:active { transform:scale(0.985); }
-    @media (max-height:760px) {
-      .wk-scroll { padding-top:30px; }
-      .wk-rule { margin-top:16px; }
-      .wk-hero { padding-top:28px; }
-      .wk-hero-mat { padding:17px 19px; }
-      .wk-plaque { margin-top:14px; }
-      .wk-days { margin-top:20px; }
-      .wk-stats { margin-top:18px; padding:12px 0 13px; }
-      .wk-save { margin-top:18px; height:50px; }
+    @media (max-height:700px) {
+      .wk-scroll { padding-top:4.5vh; }
+      .wk-rule { margin-top:3vh; }
+      .wk-hero { padding-top:3.6vh; }
+      .wk-days { margin-top:3.4vh; }
+      .wk-stats { margin-top:2.6vh; padding:1.6vh 0 1.8vh; }
     }
     #tutLayer { position:fixed; inset:0; z-index:2147483000; pointer-events:none; display:none; font-family:var(--sans-font); }
     #tutLayer.on { display:block; }
@@ -1882,7 +1886,7 @@
   </main>
 
   <footer class="bottom-bar">
-    <div id="versionBadge" title="테스트">test 8.21</div>
+    <div id="versionBadge" title="테스트">test 8.22</div>
     <button class="upload-btn" id="openUploadBtn">+ 오늘의 작품 출품하기</button>
     <div class="bottom-hint" id="bottomHintText">'인수'님, 작품을 눌러 크게 감상하고, 내 캐릭터는 한줄평, 친구 캐릭터는 방 놀러 가기예요.</div>
   </footer>
@@ -2148,7 +2152,7 @@
       <div class="admin-header-row">
         <span class="admin-badge">ADMIN</span>
         <div>
-          <h3 class="modal-title">전시회 관리자 설정 <span style="font-size:11px; color:#71717a; font-weight:500;">test 8.21</span></h3>
+          <h3 class="modal-title">전시회 관리자 설정 <span style="font-size:11px; color:#71717a; font-weight:500;">test 8.22</span></h3>
           <div class="modal-sub">프레임·핀조명·글꼴·BGM은 <span id="adminModalDateText" style="text-decoration:underline;"></span> 당일에만 적용됩니다</div>
         </div>
       </div>
@@ -10150,7 +10154,7 @@
     try {
       const data = {};
       BACKUP_KEYS().forEach(k => { data[k] = localStorage.getItem(k); });
-      const payload = { app: '우리들의 하루 전시회', version: 'test 8.21', exportedAt: new Date().toISOString(), data };
+      const payload = { app: '우리들의 하루 전시회', version: 'test 8.22', exportedAt: new Date().toISOString(), data };
       const blob = new Blob([JSON.stringify(payload)], { type: 'application/json' });
       const a = document.createElement('a');
       a.href = URL.createObjectURL(blob);
@@ -10794,7 +10798,7 @@
     dot.textContent = fresh > 9 ? '9+' : String(fresh);
     dot.style.display = fresh > 0 ? 'flex' : 'none';
   }
-  /* test 8.21: MY 주간 결산 포스터 — 이번 주(월~일) 대표작·일별 액자·통계 */
+  /* test 8.22: MY 주간 결산 포스터 — 이번 주(월~일) 대표작·일별 액자·통계 */
   const wkT = (ko, ja) => currentLang === 'ja' ? ja : ko;
   function weeklyData() {
     const memberId = loginUserId || currentUserId;
@@ -10884,65 +10888,71 @@
       const W = 1080, H = 1920;
       const cv = document.createElement('canvas'); cv.width = W; cv.height = H;
       const c = cv.getContext('2d');
-      const bg = c.createRadialGradient(W/2, -80, 60, W/2, 420, 1150);
-      bg.addColorStop(0, '#4a4030'); bg.addColorStop(0.38, '#24231f'); bg.addColorStop(0.72, '#141416'); bg.addColorStop(1, '#0c0c0e');
+      // background: warm charcoal, top glow, dark vignette edges (reference poster)
+      c.fillStyle = '#0b0b0c'; c.fillRect(0, 0, W, H);
+      const bg = c.createRadialGradient(W/2, 760, 120, W/2, 820, 1250);
+      bg.addColorStop(0, '#202024'); bg.addColorStop(0.55, '#151517'); bg.addColorStop(1, '#070708');
       c.fillStyle = bg; c.fillRect(0, 0, W, H);
+      const topGlow = c.createRadialGradient(W/2, -140, 40, W/2, -140, 720);
+      topGlow.addColorStop(0, 'rgba(140,112,66,0.4)'); topGlow.addColorStop(1, 'rgba(140,112,66,0)');
+      c.fillStyle = topGlow; c.fillRect(0, 0, W, 620);
       c.textAlign = 'center';
-      c.fillStyle = '#d8b76a'; c.font = '38px "Gowun Batang", serif';
-      c.fillText(d.period, W/2, 150);
-      c.strokeStyle = 'rgba(176,141,79,0.85)'; c.lineWidth = 2;
-      c.beginPath(); c.moveTo(70, 222); c.lineTo(150, 222); c.moveTo(W-150, 222); c.lineTo(W-70, 222); c.stroke();
-      c.fillStyle = '#fbf7ec'; c.font = '64px "Gowun Batang", serif';
-      c.fillText(d.title, W/2, 242, 740);
-      c.strokeStyle = 'rgba(216,183,106,0.22)';
-      c.beginPath(); c.moveTo(70, 320); c.lineTo(W-70, 320); c.stroke();
-      // spotlight cone
-      const cone = c.createLinearGradient(0, 330, 0, 560);
-      cone.addColorStop(0, 'rgba(255,232,178,0.42)'); cone.addColorStop(1, 'rgba(255,214,140,0)');
-      c.fillStyle = cone; c.shadowColor = 'rgba(255,214,140,0.55)'; c.shadowBlur = 55; c.beginPath();
-      c.moveTo(W/2 - 55, 332); c.lineTo(W/2 + 55, 332); c.lineTo(W/2 + 390, 560); c.lineTo(W/2 - 390, 560);
-      c.closePath(); c.fill();
-      // hero frame
-      const hx = 105, hy = 455, hw = W - 210, hh = 635;
+      c.fillStyle = '#c9a45c'; c.font = '37px "Gowun Batang", serif';
+      c.fillText(d.period, W/2, 178);
+      c.strokeStyle = 'rgba(176,141,79,0.9)'; c.lineWidth = 2;
+      c.beginPath(); c.moveTo(72, 248); c.lineTo(168, 248); c.moveTo(W-168, 248); c.lineTo(W-72, 248); c.stroke();
+      c.beginPath(); c.moveTo(168, 236); c.lineTo(168, 260); c.moveTo(W-168, 236); c.lineTo(W-168, 260); c.stroke();
+      c.fillStyle = '#f7f2e7'; c.font = '66px "Gowun Batang", serif';
+      c.fillText(d.title, W/2, 272, 760);
+      c.strokeStyle = 'rgba(216,183,106,0.2)';
+      c.beginPath(); c.moveTo(140, 382); c.lineTo(W-140, 382); c.stroke();
+      // soft spotlight glow above hero frame (elliptical, no hard cone)
+      const glow = c.createRadialGradient(W/2, 430, 10, W/2, 430, 430);
+      glow.addColorStop(0, 'rgba(255,240,200,0.55)'); glow.addColorStop(0.4, 'rgba(255,226,170,0.2)'); glow.addColorStop(1, 'rgba(255,226,170,0)');
+      c.save(); c.translate(W/2, 430); c.scale(1, 0.42); c.translate(-W/2, -430);
+      c.fillStyle = glow; c.beginPath(); c.arc(W/2, 430, 430, 0, Math.PI*2); c.fill(); c.restore();
+      c.fillStyle = 'rgba(255,248,222,0.85)';
+      c.beginPath(); c.ellipse(W/2, 428, 22, 5, 0, 0, Math.PI*2); c.fill();
+      // hero frame: 74% width, wide white mat
+      const hx = 140, hy = 512, hw = W - 280, hh = 612;
       const gold = c.createLinearGradient(hx, hy, hx + hw, hy + hh);
-      gold.addColorStop(0, '#e6c87e'); gold.addColorStop(0.4, '#a97f3d'); gold.addColorStop(0.65, '#d9ba72'); gold.addColorStop(1, '#8a6530');
-      c.shadowColor = 'rgba(0,0,0,0.65)'; c.shadowBlur = 42; c.shadowOffsetY = 20;
+      gold.addColorStop(0, '#e2c47c'); gold.addColorStop(0.4, '#a37c3c'); gold.addColorStop(0.65, '#d6b66e'); gold.addColorStop(1, '#86622e');
+      c.shadowColor = 'rgba(0,0,0,0.7)'; c.shadowBlur = 48; c.shadowOffsetY = 24;
       c.fillStyle = gold; c.fillRect(hx, hy, hw, hh);
       c.shadowColor = 'transparent'; c.shadowBlur = 0; c.shadowOffsetY = 0;
-      c.fillStyle = '#f5f1e8'; c.fillRect(hx + 12, hy + 12, hw - 24, hh - 24);
-      const px = hx + 78, py = hy + 72, pw = hw - 156, ph = hh - 144;
+      c.fillStyle = '#f5f0e4'; c.fillRect(hx + 10, hy + 10, hw - 20, hh - 20);
+      const px = hx + 106, py = hy + 84, pw = hw - 212, ph = hh - 178;
       c.fillStyle = '#26241f'; c.fillRect(px, py, pw, ph);
       const heroIm = d.rep ? await loadPosterImage(d.rep.art.img) : null;
       if (heroIm) drawCover(c, heroIm, px, py, pw, ph);
       else { c.fillStyle = '#9a8f76'; c.font = '32px "Gowun Batang", serif'; c.fillText(wkT('아직 대표작이 없어요', 'まだ代表作がありません'), W/2, py + ph/2); }
       // plaque
       const plaque = d.rep ? wkT(`이번 주 대표작 · ♥ ${d.rep.pickCount}`, `今週の代表作 · ♥ ${d.rep.pickCount}`) : wkT('이번 주 대표작 · ♥ 0', '今週の代表作 · ♥ 0');
-      c.font = '35px "Gowun Batang", serif';
-      const plaqueW = Math.max(360, c.measureText(plaque).width + 90);
-      c.fillStyle = 'rgba(18,17,15,0.85)'; c.fillRect(W/2 - plaqueW/2, 1140, plaqueW, 68);
-      c.strokeStyle = 'rgba(216,183,106,0.5)'; c.strokeRect(W/2 - plaqueW/2, 1140, plaqueW, 68);
-      c.fillStyle = '#e3c98a'; c.fillText(plaque, W/2, 1185);
-      // 7 thumbnails
+      c.font = '34px "Gowun Batang", serif';
+      const plaqueW = Math.max(380, c.measureText(plaque).width + 84);
+      c.fillStyle = 'rgba(16,15,13,0.85)'; c.fillRect(W/2 - plaqueW/2, 1186, plaqueW, 66);
+      c.strokeStyle = 'rgba(216,183,106,0.45)'; c.strokeRect(W/2 - plaqueW/2, 1186, plaqueW, 66);
+      c.fillStyle = '#d9bc7d'; c.fillText(plaque, W/2, 1230);
+      // 7 thumbnails: 86% row, portrait frames, tiny spot glows
       const weekdays = currentLang === 'ja' ? ['月','火','水','木','金','土','日'] : ['월','화','수','목','금','토','일'];
-      const gap = 18, tw = (W - 140 - gap * 6) / 7, th = 150, ty = 1305;
+      const rowX = 76, rowW = W - 152, gap = 20, tw = (rowW - gap * 6) / 7, th = 146, ty = 1372;
       for (let i = 0; i < 7; i++) {
-        const x = 70 + i * (tw + gap), card = d.cards[i];
-        const spot = c.createLinearGradient(0, ty - 42, 0, ty);
-        spot.addColorStop(0, 'rgba(255,232,178,0.45)'); spot.addColorStop(1, 'rgba(255,214,140,0)');
-        c.fillStyle = spot; c.beginPath();
-        c.moveTo(x + tw*0.38, ty - 42); c.lineTo(x + tw*0.62, ty - 42); c.lineTo(x + tw, ty); c.lineTo(x, ty);
-        c.closePath(); c.fill();
+        const x = rowX + i * (tw + gap), card = d.cards[i];
+        const spot = c.createRadialGradient(x + tw/2, ty - 30, 2, x + tw/2, ty - 30, 46);
+        spot.addColorStop(0, 'rgba(255,244,214,0.85)'); spot.addColorStop(0.45, 'rgba(255,226,170,0.3)'); spot.addColorStop(1, 'rgba(255,226,170,0)');
+        c.save(); c.translate(x + tw/2, ty - 30); c.scale(1, 0.62); c.translate(-(x + tw/2), -(ty - 30));
+        c.fillStyle = spot; c.beginPath(); c.arc(x + tw/2, ty - 30, 46, 0, Math.PI*2); c.fill(); c.restore();
         c.fillStyle = gold; c.fillRect(x, ty, tw, th);
-        c.fillStyle = '#f5f1e8'; c.fillRect(x + 5, ty + 5, tw - 10, th - 10);
-        c.fillStyle = '#211f1c'; c.fillRect(x + 12, ty + 12, tw - 24, th - 24);
-        if (card.art) { const im = await loadPosterImage(card.art.img); if (im) drawCover(c, im, x + 12, ty + 12, tw - 24, th - 24); }
-        c.fillStyle = '#cfc4aa'; c.font = '34px "Gowun Batang", serif';
-        c.fillText(weekdays[i], x + tw/2, ty + th + 52);
+        c.fillStyle = '#f4efe3'; c.fillRect(x + 4, ty + 4, tw - 8, th - 8);
+        c.fillStyle = '#2a2721'; c.fillRect(x + 11, ty + 11, tw - 22, th - 22);
+        if (card.art) { const im = await loadPosterImage(card.art.img); if (im) drawCover(c, im, x + 11, ty + 11, tw - 22, th - 22); }
+        c.fillStyle = '#c9bda0'; c.font = '33px "Gowun Batang", serif';
+        c.fillText(weekdays[i], x + tw/2, ty + th + 54);
       }
-      // stats
-      c.strokeStyle = 'rgba(216,183,106,0.25)'; c.lineWidth = 2;
-      c.beginPath(); c.moveTo(70, 1575); c.lineTo(W-70, 1575); c.moveTo(70, 1740); c.lineTo(W-70, 1740); c.stroke();
-      c.beginPath(); c.moveTo(W/3 + 12, 1605); c.lineTo(W/3 + 12, 1710); c.moveTo(W*2/3 - 12, 1605); c.lineTo(W*2/3 - 12, 1710); c.stroke();
+      // stats: 74% width hairlines
+      c.strokeStyle = 'rgba(216,183,106,0.22)'; c.lineWidth = 2;
+      c.beginPath(); c.moveTo(140, 1618); c.lineTo(W-140, 1618); c.moveTo(140, 1766); c.lineTo(W-140, 1766); c.stroke();
+      c.beginPath(); c.moveTo(W/3 + 16, 1650); c.lineTo(W/3 + 16, 1736); c.moveTo(W*2/3 - 16, 1650); c.lineTo(W*2/3 - 16, 1736); c.stroke();
       const stats = [
         [wkT('출품', '出品'), `${d.artCount}/7`],
         [wkT('받은 픽', 'もらったピック'), String(d.pickTotal)],
@@ -10950,17 +10960,17 @@
       ];
       stats.forEach(([label, value], i) => {
         const x = W * (i + 0.5) / 3;
-        c.fillStyle = '#b7ab90'; c.font = '34px "Gowun Batang", serif'; c.fillText(label, x, 1638);
-        c.fillStyle = '#fbf7ec'; c.font = 'bold 58px sans-serif'; c.fillText(value, x, 1708);
+        c.fillStyle = '#b3a68c'; c.font = '33px "Gowun Batang", serif'; c.fillText(label, x, 1672);
+        c.fillStyle = '#f7f2e7'; c.font = 'bold 56px sans-serif'; c.fillText(value, x, 1742);
       });
-      // gold pill button (as in reference)
-      const by = 1790, bh = 92;
+      // gold pill button: 74% width near bottom
+      const by = 1808, bh = 84;
       const pill = c.createLinearGradient(0, by, 0, by + bh);
-      pill.addColorStop(0, '#e8c65c'); pill.addColorStop(1, '#d9ae35');
+      pill.addColorStop(0, '#ecca5e'); pill.addColorStop(1, '#dcb236');
       c.fillStyle = pill;
-      c.beginPath(); c.roundRect(70, by, W - 140, bh, bh/2); c.fill();
-      c.fillStyle = '#211a08'; c.font = 'bold 40px sans-serif';
-      c.fillText(wkT('전시 도록 저장하기', '展示図録を保存'), W/2, by + 60);
+      c.beginPath(); c.roundRect(140, by, W - 280, bh, bh/2); c.fill();
+      c.fillStyle = '#211a08'; c.font = 'bold 39px sans-serif';
+      c.fillText(wkT('전시 도록 저장하기', '展示図録を保存'), W/2, by + 55);
       const blob = await new Promise((resolve, reject) => {
         try { cv.toBlob(b => b ? resolve(b) : reject(new Error('empty')), 'image/png'); }
         catch (err) { reject(err); }
@@ -11380,7 +11390,7 @@
   }
   function applyLanguage() {
     document.documentElement.lang = currentLang === 'ja' ? 'ja' : 'ko';
-    document.title = currentLang === 'ja' ? 'test 8.21 - 私たちの一日展覧会' : 'test 8.21 - 우리들의 하루 전시회';
+    document.title = currentLang === 'ja' ? 'test 8.22 - 私たちの一日展覧会' : 'test 8.22 - 우리들의 하루 전시회';
     document.getElementById('langModalTitle').textContent = currentLang === 'ja' ? '言語選択' : '언어 선택';
     document.getElementById('langKoBtn').classList.toggle('selected', currentLang === 'ko');
     document.getElementById('langJaBtn').classList.toggle('selected', currentLang === 'ja');
