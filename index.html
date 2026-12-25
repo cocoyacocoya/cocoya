@@ -4,7 +4,7 @@
 
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>test 8.9 - 우리들의 하루 전시회</title>
+  <title>test 8.10 - 우리들의 하루 전시회</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Dongle:wght@400;700&family=Gaegu:wght@400;700&family=Gowun+Batang:wght@400;700&family=Gowun+Dodum&family=Nanum+Myeongjo:wght@400;700&family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -1727,7 +1727,7 @@
   </main>
 
   <footer class="bottom-bar">
-    <div id="versionBadge" title="테스트">test 8.9</div>
+    <div id="versionBadge" title="테스트">test 8.10</div>
     <button class="upload-btn" id="openUploadBtn">+ 오늘의 작품 출품하기</button>
     <div class="bottom-hint" id="bottomHintText">'관리자'님, 작품을 눌러 크게 감상하고, 내 캐릭터는 한줄평, 친구 캐릭터는 방 놀러 가기예요.</div>
   </footer>
@@ -1983,7 +1983,7 @@
       <div class="admin-header-row">
         <span class="admin-badge">ADMIN</span>
         <div>
-          <h3 class="modal-title">전시회 관리자 설정 <span style="font-size:11px; color:#71717a; font-weight:500;">test 8.9</span></h3>
+          <h3 class="modal-title">전시회 관리자 설정 <span style="font-size:11px; color:#71717a; font-weight:500;">test 8.10</span></h3>
           <div class="modal-sub">프레임·핀조명·글꼴·BGM은 <span id="adminModalDateText" style="text-decoration:underline;"></span> 당일에만 적용됩니다</div>
         </div>
       </div>
@@ -2973,6 +2973,7 @@
       localStorage.setItem(EXHIBITION_STATE_KEY, JSON.stringify({
         version: 3, commonTitle, commonSub, pickVisibility, memberNames, exhibitions: savedExhibitions, communalState, roomGuestbooks, roomVisits
       }));
+      if (window.__sbSyncInit) sbScheduleSettingsPush();
       return true;
     } catch (err) { return false; }
   }
@@ -3107,6 +3108,7 @@
         }
       }
       showAnchoredPickPopup(anchorEl, '오늘의 픽을 취소했습니다.');
+      sbPushPick(TODAY_DATE, artworkId, currentUserId, false).then(ok => { if (!ok) showToast('공유 저장 실패 — 픽 취소는 이 폰에만 반영됐어요.'); });
       saveExhibitionState();
       updateMasterpieceBadges();
       updatePickButtons();
@@ -3124,6 +3126,7 @@
       if (log && !log.pick) { log.pick = true; setTimeout(() => awardPoints(currentUserId, POINT_RULES.pick, '오늘의 픽'), 350); }
     }
     showAnchoredPickPopup(anchorEl, '오늘의 픽으로 선택했습니다! ♥');
+    sbPushPick(TODAY_DATE, artworkId, currentUserId, true).then(ok => { if (!ok) showToast('공유 저장 실패 — 픽은 이 폰에만 반영됐어요.'); });
     saveExhibitionState();
     updateMasterpieceBadges();
     updatePickButtons();
@@ -9661,7 +9664,7 @@
     try {
       const data = {};
       BACKUP_KEYS().forEach(k => { data[k] = localStorage.getItem(k); });
-      const payload = { app: '우리들의 하루 전시회', version: 'test 8.9', exportedAt: new Date().toISOString(), data };
+      const payload = { app: '우리들의 하루 전시회', version: 'test 8.10', exportedAt: new Date().toISOString(), data };
       const blob = new Blob([JSON.stringify(payload)], { type: 'application/json' });
       const a = document.createElement('a');
       a.href = URL.createObjectURL(blob);
@@ -9709,7 +9712,7 @@
           const author = MEMBERS.find(m => m.id === art.authorId);
           const item = document.createElement('div'); item.className = 'curate-item';
           item.innerHTML = `<div class="curate-left"><img class="curate-thumb" src="${art.img}" alt="" /><div style="min-width:0;"><div class="curate-title">${escapeHtmlText(art.title)}</div><div class="curate-meta">${escapeHtmlText(author ? author.name : '')} · ${escapeHtmlText(art.time)}</div></div></div><button class="curate-remove-btn">전시 내리기</button>`;
-          item.querySelector('.curate-remove-btn').onclick = () => { ex.artworks.splice(idx, 1); if (currentSlideIdx >= getSlideItems().length) currentSlideIdx = Math.max(0, getSlideItems().length - 1); saveExhibitionState(); renderAdminTabContent(); renderSlides(); renderVisitors(); };
+          item.querySelector('.curate-remove-btn').onclick = () => { const removedArt = ex.artworks[idx]; ex.artworks.splice(idx, 1); sbDeleteArtwork(removedArt).then(ok => { if (!ok) showToast('공유 삭제 실패 — 다른 폰에는 남아 있을 수 있어요.'); }); if (currentSlideIdx >= getSlideItems().length) currentSlideIdx = Math.max(0, getSlideItems().length - 1); saveExhibitionState(); renderAdminTabContent(); renderSlides(); renderVisitors(); };
           curateList.appendChild(item);
         });
       }
@@ -9785,7 +9788,7 @@
           const log = me && pointLogFor(me, TODAY_DATE);
           if (log && !log.comments.includes(art.id)) { log.comments.push(art.id); setTimeout(() => awardPoints(currentUserId, POINT_RULES.comment, '관람평 작성'), 350); }
         }
-        art.comments[currentUserId] = val; saveExhibitionState(); commentModal.classList.remove('open'); renderVisitors(); showToast('한줄평이 등록되었습니다.'); }
+        art.comments[currentUserId] = val; saveExhibitionState(); commentModal.classList.remove('open'); renderVisitors(); sbPushComment(TODAY_DATE, art, currentUserId, val).then(ok => showToast(ok ? '한줄평이 등록되었습니다.' : '공유 저장 실패 — 한줄평은 이 폰에만 저장됐어요.')); }
   };
 
   // Upload bottom sheet with framed preview + rotation
@@ -9880,7 +9883,6 @@
         const old = ex.artworks[existingIdx];
         if (old.editCount >= 1) { showToast('오늘 수정 가능 횟수(1회)를 모두 사용했습니다.'); return; }
         ex.artworks[existingIdx] = { ...old, title: titleVal, desc: descVal, time: '방금 수정됨', img: imgUrl || old.img, editCount: (old.editCount || 0) + 1, natW: undefined, natH: undefined };
-        showToast('작품이 수정되었습니다. (오늘 수정 완료 1/1)');
       } else {
         ex.artworks.push({ id: 'art_' + Date.now(), authorId: currentUserId, title: titleVal, desc: descVal, time: '방금 전', img: imgUrl || createWinterWalkSvg(), editCount: 0, comments: {} });
         {
@@ -9888,8 +9890,14 @@
           const log = me && pointLogFor(me, TODAY_DATE);
           if (log && !log.upload) { log.upload = true; setTimeout(() => awardPoints(currentUserId, POINT_RULES.upload, '사진 출품'), 600); }
         }
-        showToast('오늘의 작품이 전시관에 걸렸습니다. (수정 1회 가능)');
       }
+      const savedArt = ex.artworks.find(a => a.authorId === currentUserId);
+      const wasEdit = existingIdx >= 0;
+      sbPushArtwork(TODAY_DATE, savedArt).then(ok => {
+        showToast(ok ? (wasEdit ? '작품이 수정되었습니다. (오늘 수정 완료 1/1)' : '오늘의 작품이 전시관에 걸렸습니다. (수정 1회 가능)')
+                     : '공유 저장 실패 — 작품은 이 폰에만 저장됐어요. 연결되면 자동으로 다시 올려요.');
+        saveExhibitionState(); renderAll();
+      });
       currentSlideIdx = Math.max(0, getSlideItems().findIndex(it => it.member && it.member.id === currentUserId));
       fileInput.value = ''; uploadModal.classList.remove('open');
       if (!saveExhibitionState()) showToast('저장 공간이 부족해 새로고침하면 사라질 수 있어요.');
@@ -10696,7 +10704,7 @@
   }
   function applyLanguage() {
     document.documentElement.lang = currentLang === 'ja' ? 'ja' : 'ko';
-    document.title = currentLang === 'ja' ? 'test 8.9 - 私たちの一日展覧会' : 'test 8.9 - 우리들의 하루 전시회';
+    document.title = currentLang === 'ja' ? 'test 8.10 - 私たちの一日展覧会' : 'test 8.10 - 우리들의 하루 전시회';
     document.getElementById('langModalTitle').textContent = currentLang === 'ja' ? '言語選択' : '언어 선택';
     document.getElementById('langKoBtn').classList.toggle('selected', currentLang === 'ko');
     document.getElementById('langJaBtn').classList.toggle('selected', currentLang === 'ja');
@@ -10753,6 +10761,286 @@
   }).observe(document.body, { childList: true, subtree: true, characterData: true });
 
   applyLanguage();
+
+
+  /* ===== Supabase 공유 동기화 (test 8.10, 1단계) =====
+     공유: 작품+사진, 한줄평, 오늘의 픽, 전시 설정. 로컬: 포인트/상점/방/방명록/이름. */
+  const SB_URL = 'https://hnozikhpssyooynqfcrq.supabase.co';
+  const SB_KEY = 'sb_publishable_oP2Sp7YHzmW9t-_E_TueQg_9wwCSz_8';
+  const SB_QUEUE_KEY = 'daily_exhibition_sync_queue_v1';
+  window.__sbSyncInit = true;
+  let sbReady = false;          // 서버 첫 조회 완료 여부
+  let sbSettingsHash = '';      // 마지막으로 서버와 맞춘 설정 해시
+  let sbSettingsTimer = null;
+
+  function sbHeaders(extra) {
+    return Object.assign({ apikey: SB_KEY, Authorization: 'Bearer ' + SB_KEY, 'Content-Type': 'application/json' }, extra || {});
+  }
+  async function sbFetch(path, opts) {
+    const res = await fetch(SB_URL + path, opts || {});
+    if (!res.ok) { const t = await res.text().catch(() => ''); throw new Error('HTTP ' + res.status + ' ' + t.slice(0, 160)); }
+    return res;
+  }
+  function sbIsoDate(displayDate) { return displayDate.replace(/\. /g, '-').replace(/\.$/, ''); }
+  function sbDisplayDate(iso) { const p = String(iso).slice(0, 10).split('-'); return p.length === 3 ? `${p[0]}. ${p[1]}. ${p[2]}` : String(iso); }
+  function sbIsSeedArt(art) {
+    return !art || /^(seed_|p1$|p2$|b1$|b2$|b3$)/.test(String(art.id)) || String(art.img || '').startsWith('data:image/svg');
+  }
+  function sbQueue() { try { return JSON.parse(localStorage.getItem(SB_QUEUE_KEY) || '[]'); } catch (e) { return []; } }
+  function sbQueueSave(q) { try { localStorage.setItem(SB_QUEUE_KEY, JSON.stringify(q)); } catch (e) {} }
+  function sbEnqueue(job) {
+    const q = sbQueue().filter(j => !(j.type === job.type && j.key === job.key));
+    q.push(job); sbQueueSave(q);
+  }
+  function sbDequeue(type, key) { sbQueueSave(sbQueue().filter(j => !(j.type === type && j.key === key))); }
+
+  async function sbUploadPhoto(isoDate, art) {
+    if (!String(art.img || '').startsWith('data:')) return art.img; // 이미 서버 URL
+    const blob = await (await fetch(art.img)).blob();
+    const ext = (blob.type || 'image/jpeg').includes('png') ? 'png' : 'jpg';
+    const path = `${isoDate}/${art.id}.${ext}`;
+    await sbFetch('/storage/v1/object/artworks/' + path, {
+      method: 'POST',
+      headers: sbHeaders({ 'Content-Type': blob.type || 'image/jpeg', 'x-upsert': 'true' }),
+      body: blob
+    });
+    return `${SB_URL}/storage/v1/object/public/artworks/${path}`;
+  }
+
+  async function sbEnsureExhibition(displayDate) {
+    // artworks.ex_date 외래키 때문에 전시 행이 먼저 있어야 함
+    const payload = displayDate === TODAY_DATE ? sbSettingsPayload() : { ex_date: sbIsoDate(displayDate) };
+    await sbFetch('/rest/v1/exhibitions?on_conflict=ex_date', {
+      method: 'POST',
+      headers: sbHeaders({ Prefer: 'resolution=merge-duplicates,return=minimal' }),
+      body: JSON.stringify(payload)
+    });
+    if (displayDate === TODAY_DATE) sbSettingsHash = JSON.stringify(Object.assign({}, payload, { updated_at: '' }));
+  }
+
+  async function sbPushArtwork(displayDate, art) {
+    if (sbIsSeedArt(art)) return true;
+    const iso = sbIsoDate(displayDate);
+    try {
+      await sbEnsureExhibition(displayDate);
+      const imgUrl = await sbUploadPhoto(iso, art);
+      await sbFetch('/rest/v1/artworks?on_conflict=id', {
+        method: 'POST',
+        headers: sbHeaders({ Prefer: 'resolution=merge-duplicates,return=minimal' }),
+        body: JSON.stringify({
+          id: art.id, ex_date: iso, author_id: art.authorId, title: art.title, desc_text: art.desc,
+          time_label: art.time, img_url: imgUrl, edit_count: art.editCount || 0,
+          nat_w: art.natW || null, nat_h: art.natH || null, updated_at: new Date().toISOString()
+        })
+      });
+      if (imgUrl && imgUrl !== art.img) { art.img = imgUrl; saveExhibitionState(); }
+      sbDequeue('artwork', art.id);
+      return true;
+    } catch (err) {
+      console.warn('작품 공유 저장 실패', err);
+      sbEnqueue({ type: 'artwork', key: art.id, date: displayDate });
+      return false;
+    }
+  }
+
+  async function sbDeleteArtwork(art) {
+    if (sbIsSeedArt(art)) return true;
+    try {
+      await sbFetch('/rest/v1/comments?artwork_id=eq.' + encodeURIComponent(art.id), { method: 'DELETE', headers: sbHeaders() });
+      await sbFetch('/rest/v1/picks?artwork_id=eq.' + encodeURIComponent(art.id), { method: 'DELETE', headers: sbHeaders() });
+      await sbFetch('/rest/v1/artworks?id=eq.' + encodeURIComponent(art.id), { method: 'DELETE', headers: sbHeaders() });
+      sbDequeue('artwork', art.id);
+      return true;
+    } catch (err) {
+      console.warn('작품 공유 삭제 실패', err);
+      sbEnqueue({ type: 'deleteArtwork', key: art.id, art: { id: art.id, img: art.img } });
+      return false;
+    }
+  }
+
+  async function sbPushComment(displayDate, art, userId, text) {
+    if (sbIsSeedArt(art)) return true;
+    try {
+      await sbFetch('/rest/v1/comments?on_conflict=artwork_id,user_id', {
+        method: 'POST',
+        headers: sbHeaders({ Prefer: 'resolution=merge-duplicates,return=minimal' }),
+        body: JSON.stringify({ artwork_id: art.id, user_id: userId, ex_date: sbIsoDate(displayDate), text: text, updated_at: new Date().toISOString() })
+      });
+      sbDequeue('comment', art.id + ':' + userId);
+      return true;
+    } catch (err) {
+      console.warn('한줄평 공유 저장 실패', err);
+      sbEnqueue({ type: 'comment', key: art.id + ':' + userId, date: displayDate, artId: art.id, userId: userId, text: text });
+      return false;
+    }
+  }
+
+  async function sbPushPick(displayDate, artId, userId, on) {
+    const iso = sbIsoDate(displayDate);
+    try {
+      if (on) {
+        // 하루 1픽: 내 기존 픽 먼저 지우고 새로 넣음
+        await sbFetch(`/rest/v1/picks?ex_date=eq.${iso}&user_id=eq.${encodeURIComponent(userId)}`, { method: 'DELETE', headers: sbHeaders() });
+        await sbFetch('/rest/v1/picks', {
+          method: 'POST', headers: sbHeaders({ Prefer: 'return=minimal' }),
+          body: JSON.stringify({ ex_date: iso, artwork_id: artId, user_id: userId })
+        });
+      } else {
+        await sbFetch(`/rest/v1/picks?ex_date=eq.${iso}&user_id=eq.${encodeURIComponent(userId)}&artwork_id=eq.${encodeURIComponent(artId)}`, { method: 'DELETE', headers: sbHeaders() });
+      }
+      sbDequeue('pick', iso + ':' + userId);
+      return true;
+    } catch (err) {
+      console.warn('픽 공유 저장 실패', err);
+      sbEnqueue({ type: 'pick', key: iso + ':' + userId, date: displayDate, artId: artId, userId: userId, on: !!on });
+      return false;
+    }
+  }
+
+  function sbSettingsPayload() {
+    const ex = exhibitions[TODAY_DATE];
+    return {
+      ex_date: sbIsoDate(TODAY_DATE), title: commonTitle, subtitle: commonSub,
+      wall: ex.wall, frame: ex.frame, spotlight: ex.spotlight, font: ex.font,
+      bgm_track: ex.bgmTrack, theme: ex.theme || '', pick_visibility: pickVisibility,
+      updated_at: new Date().toISOString()
+    };
+  }
+  function sbScheduleSettingsPush() {
+    if (!sbReady) return;
+    clearTimeout(sbSettingsTimer);
+    sbSettingsTimer = setTimeout(async () => {
+      const payload = sbSettingsPayload();
+      const hash = JSON.stringify(Object.assign({}, payload, { updated_at: '' }));
+      if (hash === sbSettingsHash) return;
+      try {
+        await sbFetch('/rest/v1/exhibitions?on_conflict=ex_date', {
+          method: 'POST',
+          headers: sbHeaders({ Prefer: 'resolution=merge-duplicates,return=minimal' }),
+          body: JSON.stringify(payload)
+        });
+        sbSettingsHash = hash;
+        sbDequeue('settings', payload.ex_date);
+      } catch (err) {
+        console.warn('전시 설정 공유 저장 실패', err);
+        sbEnqueue({ type: 'settings', key: payload.ex_date });
+        showToast('공유 저장 실패 — 설정은 이 폰에만 저장됐어요.');
+      }
+    }, 800);
+  }
+
+  async function sbFlushQueue() {
+    const q = sbQueue();
+    for (const job of q) {
+      if (job.type === 'artwork') {
+        const ex = exhibitions[job.date];
+        const art = ex && ex.artworks.find(a => a.id === job.key);
+        if (art) await sbPushArtwork(job.date, art); else sbDequeue('artwork', job.key);
+      } else if (job.type === 'deleteArtwork') {
+        await sbDeleteArtwork(job.art);
+      } else if (job.type === 'comment') {
+        await sbPushComment(job.date, { id: job.artId, img: '' }, job.userId, job.text);
+      } else if (job.type === 'pick') {
+        await sbPushPick(job.date, job.artId, job.userId, job.on);
+      } else if (job.type === 'settings') {
+        sbSettingsHash = ''; sbScheduleSettingsPush();
+      }
+    }
+  }
+
+  async function sbSyncFromServer() {
+    const fromIso = sbIsoDate(DATES[0]);
+    const [exRes, artRes, pickRes, comRes] = await Promise.all([
+      sbFetch(`/rest/v1/exhibitions?select=*&ex_date=gte.${fromIso}&order=ex_date.asc`, { headers: sbHeaders() }),
+      sbFetch(`/rest/v1/artworks?select=*&ex_date=gte.${fromIso}&order=created_at.asc`, { headers: sbHeaders() }),
+      sbFetch(`/rest/v1/picks?select=*&ex_date=gte.${fromIso}`, { headers: sbHeaders() }),
+      sbFetch(`/rest/v1/comments?select=*&ex_date=gte.${fromIso}`, { headers: sbHeaders() })
+    ]);
+    const exRows = await exRes.json(), artRows = await artRes.json(), pickRows = await pickRes.json(), comRows = await comRes.json();
+
+    // 설정: 가장 최근 날짜 행이 정본
+    exRows.forEach(row => {
+      const d = sbDisplayDate(row.ex_date);
+      if (!exhibitions[d]) return;
+      const ex = exhibitions[d];
+      if (row.wall) ex.wall = row.wall;
+      if (row.frame) ex.frame = row.frame;
+      if (row.spotlight) ex.spotlight = row.spotlight;
+      if (row.font) ex.font = row.font;
+      if (row.bgm_track) ex.bgmTrack = row.bgm_track;
+      if (typeof row.theme === 'string') ex.theme = row.theme.slice(0, 8);
+    });
+    const latest = exRows[exRows.length - 1];
+    if (latest) {
+      if (latest.title) commonTitle = String(latest.title).slice(0, 18);
+      if (latest.subtitle) commonSub = String(latest.subtitle).slice(0, 32);
+      if (latest.pick_visibility === 'all' || latest.pick_visibility === 'chosen') pickVisibility = latest.pick_visibility;
+    }
+
+    // 작품: 서버가 정본. 아직 못 올린 로컬 작품(큐/미등록)은 보존 후 업로드
+    const serverIds = new Set(artRows.map(r => r.id));
+    const serverAuthorDate = new Set(artRows.map(r => sbDisplayDate(r.ex_date) + '|' + r.author_id));
+    const pendingLocal = [];
+    DATES.forEach(date => {
+      const ex = exhibitions[date];
+      ex.artworks = ex.artworks.filter(art => {
+        if (sbIsSeedArt(art)) return true;               // 시드는 로컬 전용으로 유지(아래서 정리)
+        if (serverIds.has(art.id)) return false;         // 서버본으로 교체
+        if (serverAuthorDate.has(date + '|' + art.authorId)) return false; // 같은 자리 서버본 우선
+        pendingLocal.push({ date, art });
+        return true;
+      });
+      ex.picks = {};
+    });
+    artRows.forEach(row => {
+      const d = sbDisplayDate(row.ex_date);
+      if (!exhibitions[d]) return;
+      exhibitions[d].artworks.push({
+        id: row.id, authorId: row.author_id, title: row.title || '오늘의 순간',
+        desc: row.desc_text || '', time: row.time_label || '', img: row.img_url || '',
+        editCount: row.edit_count || 0, comments: {},
+        natW: row.nat_w || undefined, natH: row.nat_h || undefined
+      });
+    });
+    // 서버에 실제 작품이 있는 자리의 시드는 제거
+    DATES.forEach(date => {
+      const ex = exhibitions[date];
+      const realAuthors = new Set(ex.artworks.filter(a => !sbIsSeedArt(a)).map(a => a.authorId));
+      ex.artworks = ex.artworks.filter(a => !(sbIsSeedArt(a) && realAuthors.has(a.authorId)));
+    });
+    comRows.forEach(row => {
+      const d = sbDisplayDate(row.ex_date);
+      const art = exhibitions[d] && exhibitions[d].artworks.find(a => a.id === row.artwork_id);
+      if (art) art.comments[row.user_id] = row.text;
+    });
+    pickRows.forEach(row => {
+      const d = sbDisplayDate(row.ex_date);
+      if (!exhibitions[d]) return;
+      const ex = exhibitions[d];
+      if (!Array.isArray(ex.picks[row.artwork_id])) ex.picks[row.artwork_id] = [];
+      if (!ex.picks[row.artwork_id].includes(row.user_id)) ex.picks[row.artwork_id].push(row.user_id);
+    });
+
+    sbReady = true;
+    sbSettingsHash = JSON.stringify(Object.assign({}, sbSettingsPayload(), { updated_at: '' }));
+    saveExhibitionState();
+    renderAll();
+
+    // 기존 로컬 작품 이전 + 실패 큐 재시도
+    for (const p of pendingLocal) await sbPushArtwork(p.date, p.art);
+    await sbFlushQueue();
+    saveExhibitionState();
+    renderAll();
+  }
+
+  window.addEventListener('online', () => { sbFlushQueue(); });
+  setTimeout(() => {
+    sbSyncFromServer().catch(err => {
+      console.warn('공유 동기화 실패', err);
+      sbReady = true; // 오프라인이어도 이후 변경은 큐에 쌓아 재시도
+      showToast('공유 연결 실패 — 이 폰 기록으로 열었어요.');
+    });
+  }, 300);
 
   document.getElementById('testResetBtn').addEventListener('click', () => {
     document.getElementById('testResetOverlay').style.display = 'flex';
