@@ -4,7 +4,7 @@
 
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>test 8.15 - 우리들의 하루 전시회</title>
+  <title>test 8.16 - 우리들의 하루 전시회</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Dongle:wght@400;700&family=Gaegu:wght@400;700&family=Gowun+Batang:wght@400;700&family=Gowun+Dodum&family=Nanum+Myeongjo:wght@400;700&family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -1291,9 +1291,9 @@
     .shop-sidebar > *:last-child { margin-bottom: 2px; }
     .shop-sidebar > * { flex: 0 0 auto; }
     .visitors-floor { position: relative; }
-    #testResetBtn { display:none; position:absolute; right:14px; top:40px; z-index:6;
-      background:#dc2626; color:#fff; border:none; border-radius:999px; padding:8px 10px;
-      font-size:11px; font-weight:800; cursor:pointer; box-shadow:0 4px 12px rgba(220,38,38,.45); }
+    #testResetBtn { display:none; position:absolute; right:2px; top:calc(50% + 15px); z-index:30;
+      background:#dc2626; color:#fff; border:none; border-radius:999px; padding:3px 8px;
+      font-size:9.5px; font-weight:800; line-height:1.3; cursor:pointer; box-shadow:0 3px 8px rgba(220,38,38,.4); }
     #testResetOverlay { position:fixed; inset:0; z-index:10020; background:rgba(20,16,12,.55);
       display:flex; align-items:center; justify-content:center; }
     .test-reset-card { background:#fff; color:#18181b; border-radius:18px; padding:22px 20px 16px;
@@ -1638,7 +1638,7 @@
       color: #52525b;
     }
   
-    /* test 8.15: 일본어 작은 번역 / 로그인 / 익명 의견 */
+    /* test 8.16: 일본어 작은 번역 / 로그인 / 익명 의견 */
     .ja-sub { display:block; font-size:11px; font-weight:600; color:#8a7f70; line-height:1.45; margin-top:2px; }
     html[lang="ja"] .ja-sub { display:none; }
     #tutJa { font-size:11.5px; font-weight:600; color:#8a7f70; line-height:1.5; margin-top:3px; }
@@ -1681,7 +1681,7 @@
     .opinion-empty { font-size:11.5px; color:#a8a29e; text-align:center; padding:8px 0 2px; }
     .opinion-retry-btn { background:none; border:1px solid rgba(255,255,255,.25); color:#f3e7d0; border-radius:9px; font-size:11.5px; font-weight:800; padding:5px 12px; cursor:pointer; font-family:var(--sans-font); }
 
-    /* test 8.15: 7명 홈 / 안내 / 방문 보상 / 회의실 */
+    /* test 8.16: 7명 홈 / 안내 / 방문 보상 / 회의실 */
     .visitors-floor { padding:0 6px; }
     .visitors-row { width:100%; gap:clamp(3px,1.2vw,5px); padding-bottom:2px; min-height:0; }
     .visitor-unit { flex:1 1 0; min-width:0; max-width:56px; }
@@ -1710,6 +1710,7 @@
     .visit-reward-table tr.is-done td { color:#a8a29e; }
     .visit-reward-hint { font-size:11.5px; color:#78716c; line-height:1.5; margin:8px 0 12px; }
     .login-name-btn.is-pending { opacity:.48; filter:grayscale(.7); cursor:default; }
+    .login-name-btn.is-last { border-color:#b45309; background:#fffbeb; box-shadow:0 0 0 2px rgba(245,158,11,.35); }
     .login-names { gap:6px; }
     .login-name-btn { padding:7px 12px; }
     .login-name-btn .login-avatar { width:36px; height:38px; }
@@ -1726,7 +1727,7 @@
     @keyframes mcBlink { from { opacity:.45; } to { opacity:1; } }
     .mc-unit .mc-name { font-size:9.5px; padding:1px 7px; margin-top:1px; }
     .mc-bubble { font-size:10px; }
-    /* test 8.15: 관리자 멤버 관리 / 작은 검은 닥스훈트 */
+    /* test 8.16: 관리자 멤버 관리 / 작은 검은 닥스훈트 */
     .admin-member-row { display:flex; align-items:center; gap:8px; margin-top:8px; padding:7px 8px; border:1px solid #ece5d8; border-radius:14px; background:#fffdf8; }
     .admin-member-avatar { width:34px; height:36px; flex-shrink:0; display:flex; align-items:center; justify-content:center; }
     .admin-member-avatar svg { width:32px; height:34px; }
@@ -1792,6 +1793,7 @@
       </div>
       <button class="date-arrow" id="nextDateBtn" aria-label="다음 날짜">›</button>
       <div id="todayChecklist" aria-label="방문 일수"></div>
+      <button type="button" id="testResetBtn" aria-label="초기화">초기화</button>
     </div>
   </header>
 
@@ -1805,7 +1807,6 @@
 
     <section class="visitors-floor">
       <div class="visitors-row" id="visitorsRow"></div>
-      <button type="button" id="testResetBtn" aria-label="초기화">초기화</button>
       <div id="testResetOverlay" role="dialog" aria-modal="true" style="display:none;">
         <div class="test-reset-card">
           <p id="testResetText">전부 초기화할까요?<br><span style="font-size:12.5px;font-weight:600;color:#52525b;">모두의 작품 사진, 한줄평, 픽, 포인트, 상점 구매, 방 꾸미기, 방명록이 서버까지 전부 지워져요. 되돌릴 수 없어요.</span></p>
@@ -1830,7 +1831,7 @@
   </main>
 
   <footer class="bottom-bar">
-    <div id="versionBadge" title="테스트">test 8.15</div>
+    <div id="versionBadge" title="테스트">test 8.16</div>
     <button class="upload-btn" id="openUploadBtn">+ 오늘의 작품 출품하기</button>
     <div class="bottom-hint" id="bottomHintText">'인수'님, 작품을 눌러 크게 감상하고, 내 캐릭터는 한줄평, 친구 캐릭터는 방 놀러 가기예요.</div>
   </footer>
@@ -2096,7 +2097,7 @@
       <div class="admin-header-row">
         <span class="admin-badge">ADMIN</span>
         <div>
-          <h3 class="modal-title">전시회 관리자 설정 <span style="font-size:11px; color:#71717a; font-weight:500;">test 8.15</span></h3>
+          <h3 class="modal-title">전시회 관리자 설정 <span style="font-size:11px; color:#71717a; font-weight:500;">test 8.16</span></h3>
           <div class="modal-sub">프레임·핀조명·글꼴·BGM은 <span id="adminModalDateText" style="text-decoration:underline;"></span> 당일에만 적용됩니다</div>
         </div>
       </div>
@@ -2221,10 +2222,10 @@
 </div>
 <div id="onboardOverlay" role="dialog" aria-label="처음 안내">
   <div class="worn-preview-card">
-    <div class="guide-line guide-main">테스트모드입니다!</div>
-    <div class="guide-line">자유롭게 사용해 보세요!</div>
-    <div class="guide-line">초기화를 원하면 관리자에게~</div>
-    <div class="guide-line">포인트 필요하면 관리자에게~</div>
+    <div class="guide-line guide-main">테스트모드입니다!<span class="ja-sub">テストモードです！</span></div>
+    <div class="guide-line">자유롭게 사용해 보세요!<span class="ja-sub">自由に使ってみてください！</span></div>
+    <div class="guide-line">초기화를 원하면 관리자에게~<span class="ja-sub">リセットしたいときは管理者へ〜</span></div>
+    <div class="guide-line">포인트 필요하면 관리자에게~<span class="ja-sub">ポイントが必要なときは管理者へ〜</span></div>
     <button type="button" class="primary-btn" id="onboardClose">확인</button>
   </div>
 </div>
@@ -3057,11 +3058,12 @@
   })();
   const TODAY_DATE = DATES[DATES.length - 1];
   let currentDateIdx = DATES.length - 1;
-  // 로그인: 이 기기에 기억된 멤버가 있으면 그 사람으로 시작 (없으면 로그인 창에서 선택)
+  // 로그인: 들어갈 때마다 이름+PIN. 마지막 이름만 미리 표시(선택 강조)하고 세션은 메모리에만 둠.
   const LOGIN_NAMES = { insu: '인수', yuri: 'ゆり', father: 'お父さん', yuka: 'ゆか', yuuna: 'ゆうな', sas: '사스', pending: '대기중' };
   let loginUserId = null;
-  try { const savedLogin = localStorage.getItem('daily_exhibition_login_user'); if (savedLogin && LOGIN_NAMES[savedLogin]) loginUserId = savedLogin; } catch (err) {}
-  let currentUserId = loginUserId || 'insu';
+  let lastLoginUserId = null;
+  try { const savedLogin = localStorage.getItem('daily_exhibition_login_user'); if (savedLogin && LOGIN_NAMES[savedLogin] && savedLogin !== 'pending') lastLoginUserId = savedLogin; } catch (err) {}
+  let currentUserId = lastLoginUserId || 'insu';
   let activeVisitors = MEMBERS.map(m => m.id);
   let currentSlideIdx = 0;
 
@@ -3195,7 +3197,7 @@
     const log = pointLogFor(me, TODAY_DATE);
     if (!log.attendance) { log.attendance = true; saveMemberStates(); setTimeout(() => awardPoints(me.id, POINT_RULES.attendance, '출석체크'), 900); }
   }
-  /* 방문 일수 보상 (test 8.15): 누적 방문한 날 수. 기존 연속 출석 7일 50P 보너스는
+  /* 방문 일수 보상 (test 8.16): 누적 방문한 날 수. 기존 연속 출석 7일 50P 보너스는
      이 보상과 겹쳐 혼란스러워 폐지하고, 칩은 누적 방문 일수로 교체. 매일 출석 +10P는 유지. */
   const VISIT_MILESTONES = [[3, 30], [5, 30], [10, 30], [15, 100], [20, 100], [30, 100]];
   const visitT = (ko, ja) => currentLang === 'ja' ? ja : ko;
@@ -9950,7 +9952,7 @@
     try {
       const data = {};
       BACKUP_KEYS().forEach(k => { data[k] = localStorage.getItem(k); });
-      const payload = { app: '우리들의 하루 전시회', version: 'test 8.15', exportedAt: new Date().toISOString(), data };
+      const payload = { app: '우리들의 하루 전시회', version: 'test 8.16', exportedAt: new Date().toISOString(), data };
       const blob = new Blob([JSON.stringify(payload)], { type: 'application/json' });
       const a = document.createElement('a');
       a.href = URL.createObjectURL(blob);
@@ -10678,7 +10680,7 @@
   document.getElementById('onboardOverlay').addEventListener('click', e => {
     if (e.target === e.currentTarget) dismissGuideAndOpenDoors();
   });
-  if (loginUserId) showGuide();
+  // 안내+문 씬은 로그인 성공 뒤에만 (finishLogin에서 호출)
 
   const TUT_KEY = 'daily_exhibition_tutorial_done';
   const TUT_JA = {
@@ -11037,7 +11039,7 @@
   }
   function applyLanguage() {
     document.documentElement.lang = currentLang === 'ja' ? 'ja' : 'ko';
-    document.title = currentLang === 'ja' ? 'test 8.15 - 私たちの一日展覧会' : 'test 8.15 - 우리들의 하루 전시회';
+    document.title = currentLang === 'ja' ? 'test 8.16 - 私たちの一日展覧会' : 'test 8.16 - 우리들의 하루 전시회';
     document.getElementById('langModalTitle').textContent = currentLang === 'ja' ? '言語選択' : '언어 선택';
     document.getElementById('langKoBtn').classList.toggle('selected', currentLang === 'ko');
     document.getElementById('langJaBtn').classList.toggle('selected', currentLang === 'ja');
@@ -11101,7 +11103,7 @@
   applyLanguage();
 
 
-  /* ===== Supabase 공유 동기화 (test 8.15, 1단계) =====
+  /* ===== Supabase 공유 동기화 (test 8.16, 1단계) =====
      공유: 작품+사진, 한줄평, 오늘의 픽, 전시 설정. 로컬: 포인트/상점/방/방명록/이름. */
   const SB_URL = 'https://hnozikhpssyooynqfcrq.supabase.co';
   const SB_KEY = 'sb_publishable_oP2Sp7YHzmW9t-_E_TueQg_9wwCSz_8';
@@ -11382,7 +11384,7 @@
     });
   }, 300);
 
-  /* ===== Supabase 공유 동기화 (test 8.15, 2단계) =====
+  /* ===== Supabase 공유 동기화 (test 8.16, 2단계) =====
      공유: 포인트/상점 보유·장착/방 소유·배치/방명록/멤버 이름.
      방식: 멤버 한 사람당 user_state 한 줄(JSON 통째), 방명록은 guestbook 테이블 따로.
      규칙: 서버가 정본. 단, 이 폰에서 아직 못 올린 변경(큐)이 있고 그 시각이 서버보다
@@ -11723,7 +11725,7 @@
     });
   }, 700);
 
-  /* ===== 전체 초기화 (test 8.15): 서버+이 폰 기록 전부 삭제 =====
+  /* ===== 전체 초기화 (test 8.16): 서버+이 폰 기록 전부 삭제 =====
      버튼은 버전 배지 4번 탭(테스트 모드 토글)으로만 나타남. */
   let sbResetStep = 0, sbResetBusy = false;
   const SB_RESET_TEXT1 = '전부 초기화할까요?<br><span style="font-size:12.5px;font-weight:600;color:#52525b;">모두의 작품 사진, 한줄평, 픽, 포인트, 상점 구매, 방 꾸미기, 방명록이 서버까지 전부 지워져요. 되돌릴 수 없어요.</span>';
@@ -11842,7 +11844,7 @@
     }
   } catch (e) {}
 
-  /* ===== 로그인 (이름선택 + 개인 PIN, test 8.15) + 회의실 익명 의견 =====
+  /* ===== 로그인 (이름선택 + 개인 PIN, test 8.16) + 회의실 익명 의견 =====
      PIN은 평문 저장 금지: salt + SHA-256 해시만 member_pins 테이블에 저장.
      주의: anon 키로 해시 행을 읽을 수 있어 4자리 PIN은 오프라인 대입에 약함 (setup3.sql 주석 참고).
      의견은 작성자를 저장하지 않음 (opinions: id/text/created_at만). */
@@ -11915,7 +11917,7 @@
     box.innerHTML = '';
     MEMBERS.forEach(m => {
       const btn = document.createElement('button');
-      btn.type = 'button'; btn.className = 'login-name-btn' + (m.disabled ? ' is-pending' : ''); btn.dataset.loginId = m.id;
+      btn.type = 'button'; btn.className = 'login-name-btn' + (m.disabled ? ' is-pending' : '') + (m.id === lastLoginUserId ? ' is-last' : ''); btn.dataset.loginId = m.id;
       if (m.disabled) btn.setAttribute('aria-disabled', 'true');
       const sub = m.disabled ? '' : (m.name && m.name !== LOGIN_NAMES[m.id] && !OLD_DEFAULT_NAMES.includes(m.name) ? m.name : (m.isAdmin ? loginT('관리자','管理者') : ''));
       btn.innerHTML = `<span class="login-avatar">${getAnimalSvg(m, { showBadge: false })}</span><span><span class="login-name-main">${LOGIN_NAMES[m.id]}</span>${sub ? `<br><span class="login-name-sub">${sub}</span>` : ''}</span>`;
@@ -12077,13 +12079,13 @@
   });
   document.getElementById('loginBackBtn').onclick = () => showLogin('');
   document.getElementById('switchUserBtn').onclick = () => {
-    try { localStorage.removeItem(LOGIN_KEY); } catch (err) {}
     loginUserId = null;
     document.getElementById('myModal').classList.remove('open');
     showLogin('');
   };
   function finishLogin(userId) {
     loginUserId = userId;
+    lastLoginUserId = userId;
     try { localStorage.setItem(LOGIN_KEY, userId); } catch (err) {}
     currentUserId = userId;
     roomOwnerId = userId;
@@ -12414,18 +12416,8 @@
   });
 
   buildLoginPad();
-  if (!loginUserId) {
-    showLogin('');
-  } else {
-    // 기억된 기기: PIN이 초기화됐으면 다시 로그인 (연결 실패 시에는 그대로 입장)
-    fetchPinRow(loginUserId).then(row => {
-      if (!row) {
-        try { localStorage.removeItem(LOGIN_KEY); } catch (err) {}
-        loginUserId = null;
-        showLogin(loginT('PIN이 초기화됐어요. 이름을 골라 새 PIN을 정해주세요.','PINがリセットされました。名前を選んで新しいPINを決めてください。'));
-      }
-    }).catch(err => console.warn('기억된 로그인 확인 실패 (그대로 입장)', err));
-  }
+  // 들어갈 때마다 로그인: 새로고침해도 이름+PIN부터. PIN 초기화 여부는 이름 선택 때 확인됨.
+  showLogin('');
 
 </script>
 </body>
