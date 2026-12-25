@@ -4,10 +4,10 @@
 
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>test 8.22 - 우리들의 하루 전시회</title>
+  <title>test 8.23 - 우리들의 하루 전시회</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Dongle:wght@400;700&family=Gaegu:wght@400;700&family=Gowun+Batang:wght@400;700&family=Gowun+Dodum&family=Nanum+Myeongjo:wght@400;700&family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Dongle:wght@400;700&family=Gaegu:wght@400;700&family=Gowun+Batang:wght@400;700&family=Gowun+Dodum&family=Nanum+Myeongjo:wght@400;700&family=Noto+Serif+KR:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
       --wall-bg: #f7f4ee;
@@ -1355,58 +1355,86 @@
     .focus-review { display:flex; justify-content:center; align-items:baseline; gap:10px; padding:6px 0; font-size:13.5px; }
     .focus-review small { font-size:10.5px; color:#8f8778; }
 
-    /* test 8.22: MY 주간 결산 — 레퍼런스 포스터 비율 그대로 (좁은 중앙 컬럼 + 큰 여백) */
-    #weeklyOverlay { padding:0; color:#f3ead6; font-family:'Gowun Batang','Nanum Myeongjo',serif;
-      background:
-        radial-gradient(ellipse 72% 30% at 50% -6%, rgba(122,98,58,0.34) 0%, rgba(122,98,58,0) 62%),
-        radial-gradient(ellipse 120% 90% at 50% 42%, #1d1d20 0%, #141416 52%, #080809 100%),
-        linear-gradient(90deg, #050506 0%, #17171a 12%, #17171a 88%, #050506 100%); }
+    /* test 8.23: MY 주간 결산 — 레퍼런스(1275x2048) 실측 % 좌표, 스테이지 폰 화면 꽉 채움(100vw×100dvh) + 3D 깊이 */
+    #weeklyOverlay { padding:0; color:#f3ead6; font-family:'Noto Serif KR','Gowun Batang','Nanum Myeongjo',serif; background:#121214; }
     #weeklyOverlay.open { display:block; }
-    .wk-close { position:absolute; top:10px; right:10px; z-index:5; width:30px; height:30px; border-radius:50%; border:none; background:transparent; color:rgba(233,220,188,0.5); font-size:17px; line-height:1; cursor:pointer; }
-    .wk-scroll { height:100dvh; overflow-y:auto; touch-action:pan-y; max-width:430px; margin:0 auto; padding:7vh 0 2.6vh; text-align:center; display:flex; flex-direction:column; align-items:center; box-sizing:border-box; }
-    .wk-period { color:#c9a45c; font-size:14.5px; letter-spacing:0.14em; }
-    .wk-title-row { display:flex; align-items:center; gap:12px; width:93%; margin-top:1.6vh; }
-    .wk-title-row::before, .wk-title-row::after { content:''; flex:1; height:11px;
-      background:linear-gradient(90deg, transparent, rgba(176,141,79,0.95)) center/100% 1px no-repeat;
-      border-right:1px solid rgba(176,141,79,0.95); }
-    .wk-title-row::after { background:linear-gradient(90deg, rgba(176,141,79,0.95), transparent) center/100% 1px no-repeat;
-      border-right:none; border-left:1px solid rgba(176,141,79,0.95); }
-    .wk-title { font-size:clamp(20px,6.4vw,26px); font-weight:500; letter-spacing:0.02em; color:#f7f2e7; margin:0; white-space:nowrap; }
-    .wk-rule { width:74%; height:1px; background:rgba(216,183,106,0.18); margin-top:4.6vh; }
-    .wk-hero { position:relative; width:74%; padding-top:4.8vh; }
-    .wk-hero::before { content:''; position:absolute; top:-0.6vh; left:50%; transform:translateX(-50%); width:124%; height:14vh;
-      background:radial-gradient(ellipse 46% 58% at 50% 8%, rgba(255,238,196,0.62) 0%, rgba(255,226,170,0.3) 42%, rgba(255,226,170,0) 74%);
-      filter:blur(7px); pointer-events:none; }
-    .wk-hero::after { content:''; position:absolute; top:0.2vh; left:50%; transform:translateX(-50%); width:30px; height:6px; border-radius:50%;
-      background:radial-gradient(ellipse, rgba(255,248,224,0.9), rgba(255,222,160,0) 70%); pointer-events:none; }
-    .wk-hero-frame { position:relative; padding:4px; background:linear-gradient(145deg,#e2c47c,#a37c3c 38%,#d6b66e 62%,#86622e); box-shadow:0 22px 44px rgba(0,0,0,0.7), inset 0 0 0 1px rgba(255,244,205,0.45); }
-    .wk-hero-mat { background:linear-gradient(180deg,#f7f3ea,#efe9db); padding:9.5% 12% 11%; }
-    .wk-hero-photo { aspect-ratio:1.34; background:#26241f; overflow:hidden; display:flex; align-items:center; justify-content:center; color:#9a8f76; font-size:13px; letter-spacing:0.08em; }
+    .wk-close { position:absolute; top:10px; right:12px; z-index:9; width:30px; height:30px; border:none; background:transparent; color:rgba(233,220,188,0.45); font-size:17px; line-height:1; cursor:pointer; }
+    .wk-scroll { height:100dvh; display:flex; align-items:center; justify-content:center; overflow:hidden; }
+    .wk-stage { position:relative; flex:none; width:100vw; height:100dvh; container-type:inline-size; overflow:hidden; text-align:center;
+      background:
+        radial-gradient(ellipse 62% 17% at 50% -3%, rgba(134,112,66,0.66) 0%, rgba(122,102,60,0.22) 46%, rgba(122,102,60,0) 72%),
+        radial-gradient(ellipse 58% 30% at 50% 58%, rgba(74,70,60,0.34) 0%, rgba(74,70,60,0) 68%),
+        linear-gradient(90deg, #121214 0%, #151517 10%, #1b1b1d 24%, #1f1f22 50%, #1b1b1d 76%, #151517 90%, #121214 100%),
+        #17171a;
+      box-shadow:inset 0 0 18cqw rgba(0,0,0,0.55); }
+    .wk-period { position:absolute; left:0; right:0; top:7.72%; color:#bfa76f; font-size:3.1cqw; font-weight:500; letter-spacing:0.12em; line-height:1.25; text-shadow:0 1px 6px rgba(0,0,0,0.6); }
+    .wk-title-row { position:absolute; left:13.88%; right:13.88%; top:11.3%; height:3.35%; display:flex; align-items:center; justify-content:center; }
+    .wk-title-row::before, .wk-title-row::after { content:''; position:absolute; top:50%; width:8.55%; height:1.55cqw; transform:translateY(-50%);
+      background:linear-gradient(90deg, rgba(176,141,79,0), rgba(190,154,92,0.95)) center/100% 1px no-repeat; border-right:1px solid rgba(196,160,98,0.95); }
+    .wk-title-row::before { left:0; }
+    .wk-title-row::after { right:0; background:linear-gradient(90deg, rgba(190,154,92,0.95), rgba(176,141,79,0)) center/100% 1px no-repeat; border-right:none; border-left:1px solid rgba(196,160,98,0.95); }
+    .wk-title { font-size:5.12cqw; font-weight:500; letter-spacing:0.015em; color:#f8f4ea; margin:0; white-space:nowrap; line-height:1.25; text-shadow:0 2px 10px rgba(0,0,0,0.65); }
+    .wk-rule { position:absolute; left:13.88%; right:13.88%; top:19.44%; height:1px; background:linear-gradient(90deg, rgba(216,183,106,0), rgba(216,183,106,0.28) 18%, rgba(216,183,106,0.28) 82%, rgba(216,183,106,0)); }
+    .wk-hero { position:absolute; left:21.41%; top:26.03%; width:57.18%; height:27.49%; }
+    .wk-hero::before { content:''; position:absolute; left:50%; top:-27%; width:118%; height:30%; transform:translateX(-50%); z-index:0;
+      background:radial-gradient(ellipse 42% 88% at 50% 0%, rgba(255,242,210,0.52) 0%, rgba(255,234,196,0.24) 42%, rgba(255,234,196,0.07) 68%, rgba(255,234,196,0) 82%);
+      pointer-events:none; }
+    .wk-hero::after { content:''; position:absolute; left:50%; top:-25.5%; width:13%; height:3.2%; transform:translateX(-50%); border-radius:50%; z-index:0;
+      background:radial-gradient(ellipse, rgba(255,250,230,0.95), rgba(255,232,180,0.35) 55%, rgba(255,232,180,0) 75%); filter:blur(0.35cqw); pointer-events:none; }
+    .wk-hero-frame { position:absolute; inset:0; z-index:1;
+      background:linear-gradient(155deg,#dec28d 0%,#c3a468 22%,#947647 48%,#bda05f 72%,#7d5f31 100%);
+      box-shadow:0 2.6cqw 4.6cqw rgba(0,0,0,0.78), 0 0.7cqw 1.4cqw rgba(0,0,0,0.65),
+        inset 0 1px 0 rgba(255,246,214,0.85), inset 1px 0 0 rgba(255,240,200,0.5),
+        inset 0 -2px 3px rgba(58,40,14,0.75), inset -2px 0 3px rgba(58,40,14,0.55); }
+    .wk-hero-mat { position:absolute; left:2.33%; top:3.02%; width:95.34%; height:93.96%;
+      background:linear-gradient(180deg,#fdfaf3 0%,#f7f1e4 42%,#f0e8d8 100%);
+      box-shadow:inset 0 0.4cqw 1cqw rgba(70,56,32,0.32), inset 0.3cqw 0 0.8cqw rgba(70,56,32,0.2),
+        inset 0 -0.3cqw 0.7cqw rgba(255,255,255,0.65), inset -0.3cqw 0 0.7cqw rgba(120,100,64,0.22); }
+    .wk-hero-photo { position:absolute; left:12.9%; top:16.87%; width:74.07%; height:66.61%; background:#26241f; overflow:hidden;
+      display:flex; align-items:center; justify-content:center; color:#9a8f76; font-size:2.6cqw; letter-spacing:0.08em;
+      box-shadow:inset 0 0 0 1px rgba(40,32,18,0.55), 0 1px 0 rgba(255,255,255,0.7); }
+    .wk-hero-photo::after { content:''; position:absolute; inset:0; pointer-events:none;
+      box-shadow:inset 0 0.45cqw 1cqw rgba(20,14,6,0.36), inset 0.38cqw 0 0.85cqw rgba(20,14,6,0.28),
+        inset 0 -0.35cqw 0.8cqw rgba(255,250,235,0.28), inset -0.35cqw 0 0.8cqw rgba(20,14,6,0.3);
+      background:linear-gradient(180deg, rgba(255,244,214,0.1), rgba(255,244,214,0) 26%); }
     .wk-hero-photo img { width:100%; height:100%; object-fit:cover; display:block; }
-    .wk-plaque { margin-top:3vh; padding:7px 18px; border:1px solid rgba(216,183,106,0.4); background:rgba(16,15,13,0.78); color:#d9bc7d; font-size:13.5px; letter-spacing:0.05em; box-shadow:0 6px 16px rgba(0,0,0,0.5); white-space:nowrap; }
-    .wk-days { display:grid; grid-template-columns:repeat(7,1fr); gap:8px; width:86%; margin-top:5vh; }
-    .wk-day { min-width:0; }
-    .wk-day-spot { height:18px; margin:0 auto 0; width:120%; margin-left:-10%;
-      background:radial-gradient(ellipse 42% 100% at 50% 0%, rgba(255,242,208,0.95) 0%, rgba(255,226,170,0.42) 42%, rgba(255,226,170,0) 78%);
-      filter:blur(2px); }
-    .wk-thumb-frame { padding:2px; background:linear-gradient(145deg,#dfbd76,#987136 45%,#d0ae64); box-shadow:0 8px 16px rgba(0,0,0,0.6); }
-    .wk-thumb-mat { background:#f4efe3; padding:3px; }
-    .wk-thumb { aspect-ratio:0.8; background:radial-gradient(ellipse at 50% 28%, #4c463a 0%, #2a2721 78%); overflow:hidden; }
+    .wk-plaque { position:absolute; left:35.7%; top:55.8%; width:28.6%; height:3.42%; display:flex; align-items:center; justify-content:center;
+      border:1px solid rgba(196,164,104,0.42); background:linear-gradient(180deg,#2a2822,#1d1c18); color:#c9b183;
+      font-size:3.08cqw; letter-spacing:0.04em; white-space:nowrap;
+      box-shadow:0 0.9cqw 1.8cqw rgba(0,0,0,0.62), inset 0 1px 0 rgba(255,240,205,0.16), inset 0 -1px 0 rgba(0,0,0,0.6); }
+    .wk-days { position:absolute; inset:0; pointer-events:none; }
+    .wk-day { position:absolute; top:65.82%; width:8.71%; height:9.9%; }
+    .wk-day:nth-child(1){left:13.88%} .wk-day:nth-child(2){left:24.47%} .wk-day:nth-child(3){left:35.06%}
+    .wk-day:nth-child(4){left:45.65%} .wk-day:nth-child(5){left:56.16%} .wk-day:nth-child(6){left:66.75%} .wk-day:nth-child(7){left:77.33%}
+    .wk-day-spot { position:absolute; left:50%; top:-19.5%; width:150%; height:21.1%; transform:translateX(-50%);
+      background:radial-gradient(ellipse 40% 92% at 50% 0%, rgba(255,246,220,0.62) 0%, rgba(255,236,200,0.2) 48%, rgba(255,236,200,0) 78%); }
+    .wk-day-spot::after { content:''; position:absolute; left:50%; top:0; width:26%; height:22%; transform:translateX(-50%); border-radius:50%;
+      background:radial-gradient(ellipse, rgba(255,252,238,0.98), rgba(255,238,196,0) 72%); }
+    .wk-thumb-frame { position:relative; height:68.1%;
+      background:linear-gradient(155deg,#e2c484,#a9854c 46%,#c9a862 74%,#7d5f31);
+      box-shadow:0 1.1cqw 2cqw rgba(0,0,0,0.72), inset 0 1px 0 rgba(255,246,214,0.8), inset 0 -1px 2px rgba(58,40,14,0.7); }
+    .wk-thumb-mat { position:absolute; left:6.3%; top:5.1%; width:87.4%; height:89.8%;
+      background:linear-gradient(180deg,#fcf7ec,#f2ead9);
+      box-shadow:inset 0 0.28cqw 0.6cqw rgba(70,56,32,0.42), inset 0.22cqw 0 0.5cqw rgba(70,56,32,0.26); }
+    .wk-thumb { position:absolute; left:17.1%; top:12.3%; width:65.8%; height:71%; background:radial-gradient(ellipse at 50% 28%, #4c463a 0%, #2a2721 78%); overflow:hidden;
+      box-shadow:inset 0 0 0 1px rgba(40,32,18,0.5); }
+    .wk-thumb::after { content:''; position:absolute; inset:0; pointer-events:none;
+      box-shadow:inset 0 0.35cqw 0.7cqw rgba(20,14,6,0.5), inset 0.3cqw 0 0.6cqw rgba(20,14,6,0.36), inset 0 -0.22cqw 0.5cqw rgba(255,250,235,0.24); }
     .wk-thumb img { width:100%; height:100%; object-fit:cover; display:block; }
-    .wk-day-label { margin-top:9px; color:#c9bda0; font-size:13.5px; }
-    .wk-stats { display:grid; grid-template-columns:1fr 1fr 1fr; width:74%; margin-top:4vh; padding:2.2vh 0 2.4vh; border-top:1px solid rgba(216,183,106,0.2); border-bottom:1px solid rgba(216,183,106,0.2); }
-    .wk-stat + .wk-stat { border-left:1px solid rgba(216,183,106,0.26); }
-    .wk-stat-label { color:#b3a68c; font-size:13.5px; margin-bottom:7px; }
-    .wk-stat-value { color:#f7f2e7; font-size:26px; font-weight:700; font-family:var(--sans-font); line-height:1.1; }
-    .wk-save { margin-top:auto; width:74%; height:6.8vh; min-height:54px; border:none; border-radius:999px; background:linear-gradient(180deg,#ecca5e,#dcb236); color:#211a08; font-family:var(--sans-font); font-size:16px; font-weight:800; cursor:pointer; box-shadow:0 12px 26px rgba(0,0,0,0.45); }
-    .wk-save:active { transform:scale(0.985); }
-    @media (max-height:700px) {
-      .wk-scroll { padding-top:4.5vh; }
-      .wk-rule { margin-top:3vh; }
-      .wk-hero { padding-top:3.6vh; }
-      .wk-days { margin-top:3.4vh; }
-      .wk-stats { margin-top:2.6vh; padding:1.6vh 0 1.8vh; }
-    }
+    .wk-day-label { position:absolute; left:0; right:0; top:76.3%; color:#b3a893; font-size:3cqw; line-height:1.2; text-shadow:0 1px 5px rgba(0,0,0,0.6); }
+    .wk-stats { position:absolute; left:13.88%; top:78.81%; width:72.24%; height:9.32%; display:grid; grid-template-columns:1fr 1fr 1fr;
+      border-top:1px solid rgba(216,183,106,0.24); border-bottom:1px solid rgba(216,183,106,0.24); }
+    .wk-stat { position:relative; }
+    .wk-stat + .wk-stat { border-left:1px solid rgba(216,183,106,0.22); }
+    .wk-stat-label { position:absolute; left:0; right:0; top:15.5%; color:#a89d89; font-size:3.08cqw; line-height:1.25; }
+    .wk-stat-value { position:absolute; left:0; right:0; top:45%; color:#f6f1e6; font-size:4.55cqw; font-weight:700; font-family:var(--sans-font); line-height:1.15; text-shadow:0 2px 8px rgba(0,0,0,0.55); }
+    .wk-save { position:absolute; left:13.88%; top:91.75%; width:72.24%; height:6.1%; border:none; border-radius:999px; overflow:hidden;
+      background:linear-gradient(180deg,#e3bc4a 0%,#d2ab36 52%,#c29c2c 100%); color:#241b08;
+      font-family:var(--sans-font); font-size:3.95cqw; font-weight:700; letter-spacing:0.01em; cursor:pointer;
+      box-shadow:0 1.5cqw 3cqw rgba(0,0,0,0.55), inset 0 1px 0 rgba(255,248,214,0.75), inset 0 -0.55cqw 1.1cqw rgba(110,80,10,0.5); }
+    .wk-save::before { content:''; position:absolute; left:4%; right:4%; top:5%; height:30%; border-radius:999px;
+      background:linear-gradient(180deg, rgba(255,252,230,0.18), rgba(255,252,230,0)); pointer-events:none; }
+    .wk-save:active { transform:scale(0.99); }
     #tutLayer { position:fixed; inset:0; z-index:2147483000; pointer-events:none; display:none; font-family:var(--sans-font); }
     #tutLayer.on { display:block; }
     #tutHole { position:fixed; border-radius:16px; box-shadow:0 0 0 200vmax rgba(0,0,0,0.5); outline:2px solid rgba(253,230,138,0.9); will-change:left,top,width,height; transform:translateZ(0); }
@@ -1886,7 +1914,7 @@
   </main>
 
   <footer class="bottom-bar">
-    <div id="versionBadge" title="테스트">test 8.22</div>
+    <div id="versionBadge" title="테스트">test 8.23</div>
     <button class="upload-btn" id="openUploadBtn">+ 오늘의 작품 출품하기</button>
     <div class="bottom-hint" id="bottomHintText">'인수'님, 작품을 눌러 크게 감상하고, 내 캐릭터는 한줄평, 친구 캐릭터는 방 놀러 가기예요.</div>
   </footer>
@@ -2152,7 +2180,7 @@
       <div class="admin-header-row">
         <span class="admin-badge">ADMIN</span>
         <div>
-          <h3 class="modal-title">전시회 관리자 설정 <span style="font-size:11px; color:#71717a; font-weight:500;">test 8.22</span></h3>
+          <h3 class="modal-title">전시회 관리자 설정 <span style="font-size:11px; color:#71717a; font-weight:500;">test 8.23</span></h3>
           <div class="modal-sub">프레임·핀조명·글꼴·BGM은 <span id="adminModalDateText" style="text-decoration:underline;"></span> 당일에만 적용됩니다</div>
         </div>
       </div>
@@ -2295,7 +2323,7 @@
 </div>
 <div id="weeklyOverlay" role="dialog" aria-modal="true" aria-label="주간 결산">
   <button type="button" class="wk-close" id="weeklyClose" aria-label="닫기">×</button>
-  <div class="wk-scroll">
+  <div class="wk-scroll"><div class="wk-stage">
     <div class="wk-period" id="weeklyPeriod"></div>
     <div class="wk-title-row"><h2 class="wk-title" id="weeklyTitle"></h2></div>
     <div class="wk-rule"></div>
@@ -2310,7 +2338,7 @@
       <div class="wk-stat"><div class="wk-stat-label" id="weeklyStatCommentLabel">감상평</div><div class="wk-stat-value" id="weeklyStatComment">0</div></div>
     </div>
     <button type="button" class="wk-save" id="weeklyDownload">전시 도록 저장하기</button>
-  </div>
+  </div></div>
 </div>
 
 <script src="assets/sunlit.js"></script>
@@ -10154,7 +10182,7 @@
     try {
       const data = {};
       BACKUP_KEYS().forEach(k => { data[k] = localStorage.getItem(k); });
-      const payload = { app: '우리들의 하루 전시회', version: 'test 8.22', exportedAt: new Date().toISOString(), data };
+      const payload = { app: '우리들의 하루 전시회', version: 'test 8.23', exportedAt: new Date().toISOString(), data };
       const blob = new Blob([JSON.stringify(payload)], { type: 'application/json' });
       const a = document.createElement('a');
       a.href = URL.createObjectURL(blob);
@@ -10798,7 +10826,7 @@
     dot.textContent = fresh > 9 ? '9+' : String(fresh);
     dot.style.display = fresh > 0 ? 'flex' : 'none';
   }
-  /* test 8.22: MY 주간 결산 포스터 — 이번 주(월~일) 대표작·일별 액자·통계 */
+  /* test 8.23: MY 주간 결산 포스터 — 이번 주(월~일) 대표작·일별 액자·통계 */
   const wkT = (ko, ja) => currentLang === 'ja' ? ja : ko;
   function weeklyData() {
     const memberId = loginUserId || currentUserId;
@@ -10885,92 +10913,161 @@
     btn.disabled = true;
     try {
       if (document.fonts && document.fonts.ready) await document.fonts.ready;
-      const W = 1080, H = 1920;
+      const W = 1080, H = Math.round(W * 2048 / 1275);
       const cv = document.createElement('canvas'); cv.width = W; cv.height = H;
       const c = cv.getContext('2d');
-      // background: warm charcoal, top glow, dark vignette edges (reference poster)
-      c.fillStyle = '#0b0b0c'; c.fillRect(0, 0, W, H);
-      const bg = c.createRadialGradient(W/2, 760, 120, W/2, 820, 1250);
-      bg.addColorStop(0, '#202024'); bg.addColorStop(0.55, '#151517'); bg.addColorStop(1, '#070708');
-      c.fillStyle = bg; c.fillRect(0, 0, W, H);
-      const topGlow = c.createRadialGradient(W/2, -140, 40, W/2, -140, 720);
-      topGlow.addColorStop(0, 'rgba(140,112,66,0.4)'); topGlow.addColorStop(1, 'rgba(140,112,66,0)');
-      c.fillStyle = topGlow; c.fillRect(0, 0, W, 620);
-      c.textAlign = 'center';
-      c.fillStyle = '#c9a45c'; c.font = '37px "Gowun Batang", serif';
-      c.fillText(d.period, W/2, 178);
-      c.strokeStyle = 'rgba(176,141,79,0.9)'; c.lineWidth = 2;
-      c.beginPath(); c.moveTo(72, 248); c.lineTo(168, 248); c.moveTo(W-168, 248); c.lineTo(W-72, 248); c.stroke();
-      c.beginPath(); c.moveTo(168, 236); c.lineTo(168, 260); c.moveTo(W-168, 236); c.lineTo(W-168, 260); c.stroke();
-      c.fillStyle = '#f7f2e7'; c.font = '66px "Gowun Batang", serif';
-      c.fillText(d.title, W/2, 272, 760);
-      c.strokeStyle = 'rgba(216,183,106,0.2)';
-      c.beginPath(); c.moveTo(140, 382); c.lineTo(W-140, 382); c.stroke();
-      // soft spotlight glow above hero frame (elliptical, no hard cone)
-      const glow = c.createRadialGradient(W/2, 430, 10, W/2, 430, 430);
-      glow.addColorStop(0, 'rgba(255,240,200,0.55)'); glow.addColorStop(0.4, 'rgba(255,226,170,0.2)'); glow.addColorStop(1, 'rgba(255,226,170,0)');
-      c.save(); c.translate(W/2, 430); c.scale(1, 0.42); c.translate(-W/2, -430);
-      c.fillStyle = glow; c.beginPath(); c.arc(W/2, 430, 430, 0, Math.PI*2); c.fill(); c.restore();
-      c.fillStyle = 'rgba(255,248,222,0.85)';
-      c.beginPath(); c.ellipse(W/2, 428, 22, 5, 0, 0, Math.PI*2); c.fill();
-      // hero frame: 74% width, wide white mat
-      const hx = 140, hy = 512, hw = W - 280, hh = 612;
+      const X = v => W * v / 100, Y = v => H * v / 100, F = v => W * v / 100;
+      const SERIF = '"Noto Serif KR","Gowun Batang",serif';
+      // background: side bars + central panel + top glow (sampled reference)
+      c.fillStyle = '#121214'; c.fillRect(0, 0, W, H);
+      const panel = c.createLinearGradient(0, 0, W, 0);
+      panel.addColorStop(0, '#121214'); panel.addColorStop(0.1, '#151517'); panel.addColorStop(0.24, '#1b1b1d'); panel.addColorStop(0.5, '#1f1f22');
+      panel.addColorStop(0.76, '#1b1b1d'); panel.addColorStop(0.9, '#151517'); panel.addColorStop(1, '#121214');
+      c.fillStyle = panel; c.fillRect(0, 0, W, H);
+      const topGlow = c.createRadialGradient(W/2, Y(-3), 10, W/2, Y(-3), X(62));
+      topGlow.addColorStop(0, 'rgba(134,112,66,0.66)'); topGlow.addColorStop(0.46, 'rgba(122,102,60,0.22)'); topGlow.addColorStop(1, 'rgba(122,102,60,0)');
+      c.save(); c.translate(W/2, Y(-3)); c.scale(1, 0.55); c.translate(-W/2, -Y(-3));
+      c.fillStyle = topGlow; c.beginPath(); c.arc(W/2, Y(-3), X(62), 0, Math.PI*2); c.fill(); c.restore();
+      const midGlow = c.createRadialGradient(W/2, Y(58), 10, W/2, Y(58), X(58));
+      midGlow.addColorStop(0, 'rgba(74,70,60,0.34)'); midGlow.addColorStop(1, 'rgba(74,70,60,0)');
+      c.save(); c.translate(W/2, Y(58)); c.scale(1, 0.8); c.translate(-W/2, -Y(58));
+      c.fillStyle = midGlow; c.beginPath(); c.arc(W/2, Y(58), X(58), 0, Math.PI*2); c.fill(); c.restore();
+      c.textAlign = 'center'; c.textBaseline = 'middle';
+      // date / title / side rules with ticks (measured %)
+      c.fillStyle = '#bfa76f'; c.font = `500 ${F(3.1)}px ${SERIF}`;
+      try { c.letterSpacing = `${F(0.37)}px`; } catch (err) {}
+      c.fillText(d.period, W/2, Y(9.18));
+      try { c.letterSpacing = '0px'; } catch (err) {}
+      const ruleGradL = c.createLinearGradient(X(13.88), 0, X(22.43), 0);
+      ruleGradL.addColorStop(0, 'rgba(176,141,79,0)'); ruleGradL.addColorStop(1, 'rgba(190,154,92,0.95)');
+      const ruleGradR = c.createLinearGradient(X(77.57), 0, X(86.12), 0);
+      ruleGradR.addColorStop(0, 'rgba(190,154,92,0.95)'); ruleGradR.addColorStop(1, 'rgba(176,141,79,0)');
+      c.lineWidth = 1.6;
+      c.strokeStyle = ruleGradL; c.beginPath(); c.moveTo(X(13.88), Y(12.98)); c.lineTo(X(22.43), Y(12.98)); c.stroke();
+      c.strokeStyle = ruleGradR; c.beginPath(); c.moveTo(X(77.57), Y(12.98)); c.lineTo(X(86.12), Y(12.98)); c.stroke();
+      c.strokeStyle = 'rgba(196,160,98,0.95)';
+      c.beginPath(); c.moveTo(X(22.43), Y(12.5)); c.lineTo(X(22.43), Y(13.46));
+      c.moveTo(X(77.57), Y(12.5)); c.lineTo(X(77.57), Y(13.46)); c.stroke();
+      c.fillStyle = '#f8f4ea'; c.font = `500 ${F(5.12)}px ${SERIF}`;
+      c.shadowColor = 'rgba(0,0,0,0.65)'; c.shadowBlur = F(0.7); c.shadowOffsetY = F(0.15);
+      c.fillText(d.title, W/2, Y(13.05), X(52));
+      c.shadowColor = 'transparent'; c.shadowBlur = 0; c.shadowOffsetY = 0;
+      const hair = c.createLinearGradient(X(13.88), 0, X(86.12), 0);
+      hair.addColorStop(0, 'rgba(216,183,106,0)'); hair.addColorStop(0.18, 'rgba(216,183,106,0.28)');
+      hair.addColorStop(0.82, 'rgba(216,183,106,0.28)'); hair.addColorStop(1, 'rgba(216,183,106,0)');
+      c.strokeStyle = hair; c.lineWidth = 1.4;
+      c.beginPath(); c.moveTo(X(13.88), Y(19.44)); c.lineTo(X(86.12), Y(19.44)); c.stroke();
+      // volumetric spotlight cone above hero
+      const cone = c.createRadialGradient(W/2, Y(19.55), 4, W/2, Y(19.55), X(34));
+      cone.addColorStop(0, 'rgba(255,242,210,0.52)'); cone.addColorStop(0.42, 'rgba(255,234,196,0.24)');
+      cone.addColorStop(0.68, 'rgba(255,234,196,0.07)'); cone.addColorStop(0.82, 'rgba(255,234,196,0)');
+      c.save(); c.translate(W/2, Y(19.55)); c.scale(1, 0.42); c.translate(-W/2, -Y(19.55));
+      c.fillStyle = cone; c.beginPath(); c.arc(W/2, Y(19.55), X(34), 0, Math.PI*2); c.fill(); c.restore();
+      const apex = c.createRadialGradient(W/2, Y(19.7), 2, W/2, Y(19.7), X(7));
+      apex.addColorStop(0, 'rgba(255,250,230,0.95)'); apex.addColorStop(0.55, 'rgba(255,232,180,0.35)'); apex.addColorStop(1, 'rgba(255,232,180,0)');
+      c.save(); c.translate(W/2, Y(19.7)); c.scale(1, 0.32); c.translate(-W/2, -Y(19.7));
+      c.fillStyle = apex; c.beginPath(); c.arc(W/2, Y(19.7), X(7), 0, Math.PI*2); c.fill(); c.restore();
+      // hero frame with bevel depth (measured box)
+      const hx = X(21.41), hy = Y(26.03), hw = X(57.18), hh = Y(27.49);
       const gold = c.createLinearGradient(hx, hy, hx + hw, hy + hh);
-      gold.addColorStop(0, '#e2c47c'); gold.addColorStop(0.4, '#a37c3c'); gold.addColorStop(0.65, '#d6b66e'); gold.addColorStop(1, '#86622e');
-      c.shadowColor = 'rgba(0,0,0,0.7)'; c.shadowBlur = 48; c.shadowOffsetY = 24;
+      gold.addColorStop(0, '#dec28d'); gold.addColorStop(0.22, '#c3a468'); gold.addColorStop(0.48, '#947647');
+      gold.addColorStop(0.72, '#bda05f'); gold.addColorStop(1, '#7d5f31');
+      c.shadowColor = 'rgba(0,0,0,0.78)'; c.shadowBlur = F(3.4); c.shadowOffsetY = F(1.9);
       c.fillStyle = gold; c.fillRect(hx, hy, hw, hh);
       c.shadowColor = 'transparent'; c.shadowBlur = 0; c.shadowOffsetY = 0;
-      c.fillStyle = '#f5f0e4'; c.fillRect(hx + 10, hy + 10, hw - 20, hh - 20);
-      const px = hx + 106, py = hy + 84, pw = hw - 212, ph = hh - 178;
+      c.strokeStyle = 'rgba(255,246,214,0.85)'; c.lineWidth = 1.6;
+      c.beginPath(); c.moveTo(hx, hy + 1); c.lineTo(hx + hw, hy + 1); c.moveTo(hx + 1, hy); c.lineTo(hx + 1, hy + hh); c.stroke();
+      c.strokeStyle = 'rgba(58,40,14,0.75)'; c.lineWidth = 2.4;
+      c.beginPath(); c.moveTo(hx, hy + hh - 1); c.lineTo(hx + hw, hy + hh - 1); c.moveTo(hx + hw - 1, hy); c.lineTo(hx + hw - 1, hy + hh); c.stroke();
+      const mx = hx + hw * 0.0233, my = hy + hh * 0.0302, mw = hw * 0.9534, mh = hh * 0.9396;
+      const mat = c.createLinearGradient(0, my, 0, my + mh);
+      mat.addColorStop(0, '#fdfaf3'); mat.addColorStop(0.42, '#f7f1e4'); mat.addColorStop(1, '#f0e8d8');
+      c.fillStyle = mat; c.fillRect(mx, my, mw, mh);
+      const matShade = c.createLinearGradient(0, my, 0, my + mh * 0.16);
+      matShade.addColorStop(0, 'rgba(70,56,32,0.24)'); matShade.addColorStop(1, 'rgba(70,56,32,0)');
+      c.fillStyle = matShade; c.fillRect(mx, my, mw, mh * 0.16);
+      const px = hx + hw * 0.129, py = hy + hh * 0.1687, pw = hw * 0.7407, ph = hh * 0.6661;
       c.fillStyle = '#26241f'; c.fillRect(px, py, pw, ph);
       const heroIm = d.rep ? await loadPosterImage(d.rep.art.img) : null;
       if (heroIm) drawCover(c, heroIm, px, py, pw, ph);
-      else { c.fillStyle = '#9a8f76'; c.font = '32px "Gowun Batang", serif'; c.fillText(wkT('아직 대표작이 없어요', 'まだ代表作がありません'), W/2, py + ph/2); }
+      else { c.fillStyle = '#9a8f76'; c.font = `${F(2.6)}px ${SERIF}`; c.fillText(wkT('아직 대표작이 없어요', 'まだ代表作がありません'), W/2, py + ph/2); }
+      const recess = c.createLinearGradient(0, py, 0, py + ph * 0.14);
+      recess.addColorStop(0, 'rgba(20,14,6,0.3)'); recess.addColorStop(1, 'rgba(20,14,6,0)');
+      c.fillStyle = recess; c.fillRect(px, py, pw, ph * 0.14);
+      c.strokeStyle = 'rgba(40,32,18,0.55)'; c.lineWidth = 1.4; c.strokeRect(px, py, pw, ph);
       // plaque
       const plaque = d.rep ? wkT(`이번 주 대표작 · ♥ ${d.rep.pickCount}`, `今週の代表作 · ♥ ${d.rep.pickCount}`) : wkT('이번 주 대표작 · ♥ 0', '今週の代表作 · ♥ 0');
-      c.font = '34px "Gowun Batang", serif';
-      const plaqueW = Math.max(380, c.measureText(plaque).width + 84);
-      c.fillStyle = 'rgba(16,15,13,0.85)'; c.fillRect(W/2 - plaqueW/2, 1186, plaqueW, 66);
-      c.strokeStyle = 'rgba(216,183,106,0.45)'; c.strokeRect(W/2 - plaqueW/2, 1186, plaqueW, 66);
-      c.fillStyle = '#d9bc7d'; c.fillText(plaque, W/2, 1230);
-      // 7 thumbnails: 86% row, portrait frames, tiny spot glows
+      const plx = X(35.7), ply = Y(55.8), plw = X(28.6), plh = Y(3.42);
+      c.shadowColor = 'rgba(0,0,0,0.62)'; c.shadowBlur = F(1.3); c.shadowOffsetY = F(0.65);
+      const plGrad = c.createLinearGradient(0, ply, 0, ply + plh);
+      plGrad.addColorStop(0, '#2a2822'); plGrad.addColorStop(1, '#1d1c18');
+      c.fillStyle = plGrad; c.fillRect(plx, ply, plw, plh);
+      c.shadowColor = 'transparent'; c.shadowBlur = 0; c.shadowOffsetY = 0;
+      c.strokeStyle = 'rgba(196,164,104,0.42)'; c.lineWidth = 1.4; c.strokeRect(plx, ply, plw, plh);
+      c.fillStyle = '#c9b183'; c.font = `${F(3.08)}px ${SERIF}`;
+      c.fillText(plaque, W/2, ply + plh / 2 + F(0.08));
+      // 7 mini frames with depth + spot cones
       const weekdays = currentLang === 'ja' ? ['月','火','水','木','金','土','日'] : ['월','화','수','목','금','토','일'];
-      const rowX = 76, rowW = W - 152, gap = 20, tw = (rowW - gap * 6) / 7, th = 146, ty = 1372;
+      const miniLeft = [13.88, 24.47, 35.06, 45.65, 56.16, 66.75, 77.33];
       for (let i = 0; i < 7; i++) {
-        const x = rowX + i * (tw + gap), card = d.cards[i];
-        const spot = c.createRadialGradient(x + tw/2, ty - 30, 2, x + tw/2, ty - 30, 46);
-        spot.addColorStop(0, 'rgba(255,244,214,0.85)'); spot.addColorStop(0.45, 'rgba(255,226,170,0.3)'); spot.addColorStop(1, 'rgba(255,226,170,0)');
-        c.save(); c.translate(x + tw/2, ty - 30); c.scale(1, 0.62); c.translate(-(x + tw/2), -(ty - 30));
-        c.fillStyle = spot; c.beginPath(); c.arc(x + tw/2, ty - 30, 46, 0, Math.PI*2); c.fill(); c.restore();
-        c.fillStyle = gold; c.fillRect(x, ty, tw, th);
-        c.fillStyle = '#f4efe3'; c.fillRect(x + 4, ty + 4, tw - 8, th - 8);
-        c.fillStyle = '#2a2721'; c.fillRect(x + 11, ty + 11, tw - 22, th - 22);
-        if (card.art) { const im = await loadPosterImage(card.art.img); if (im) drawCover(c, im, x + 11, ty + 11, tw - 22, th - 22); }
-        c.fillStyle = '#c9bda0'; c.font = '33px "Gowun Batang", serif';
-        c.fillText(weekdays[i], x + tw/2, ty + th + 54);
+        const x = X(miniLeft[i]), y = Y(65.82), w = X(8.71), h = F(10.83), card = d.cards[i];
+        const spot = c.createRadialGradient(x + w/2, y - F(3.1), 1, x + w/2, y - F(3.1), w * 0.72);
+        spot.addColorStop(0, 'rgba(255,246,220,0.38)'); spot.addColorStop(0.48, 'rgba(255,236,200,0.1)'); spot.addColorStop(0.78, 'rgba(255,236,200,0)');
+        c.save(); c.translate(x + w/2, y - F(3.1)); c.scale(1, 0.55); c.translate(-(x + w/2), -(y - F(3.1)));
+        c.fillStyle = spot; c.beginPath(); c.arc(x + w/2, y - F(3.1), w * 0.72, 0, Math.PI*2); c.fill(); c.restore();
+        c.shadowColor = 'rgba(0,0,0,0.72)'; c.shadowBlur = F(1.4); c.shadowOffsetY = F(0.8);
+        c.fillStyle = gold; c.fillRect(x, y, w, h);
+        c.shadowColor = 'transparent'; c.shadowBlur = 0; c.shadowOffsetY = 0;
+        c.strokeStyle = 'rgba(255,246,214,0.8)'; c.lineWidth = 1.2;
+        c.beginPath(); c.moveTo(x, y + 1); c.lineTo(x + w, y + 1); c.stroke();
+        c.strokeStyle = 'rgba(58,40,14,0.7)';
+        c.beginPath(); c.moveTo(x, y + h - 1); c.lineTo(x + w, y + h - 1); c.stroke();
+        const tmx = x + w * 0.063, tmy = y + h * 0.051, tmw = w * 0.874, tmh = h * 0.898;
+        const tmat = c.createLinearGradient(0, tmy, 0, tmy + tmh);
+        tmat.addColorStop(0, '#fcf7ec'); tmat.addColorStop(1, '#f2ead9');
+        c.fillStyle = tmat; c.fillRect(tmx, tmy, tmw, tmh);
+        const tx = x + w * 0.171, ty2 = y + h * 0.123, tw = w * 0.658, th = h * 0.71;
+        c.fillStyle = '#2a2721'; c.fillRect(tx, ty2, tw, th);
+        if (card.art) { const im = await loadPosterImage(card.art.img); if (im) drawCover(c, im, tx, ty2, tw, th); }
+        const trec = c.createLinearGradient(0, ty2, 0, ty2 + th * 0.18);
+        trec.addColorStop(0, 'rgba(20,14,6,0.4)'); trec.addColorStop(1, 'rgba(20,14,6,0)');
+        c.fillStyle = trec; c.fillRect(tx, ty2, tw, th * 0.18);
+        c.fillStyle = '#b3a893'; c.font = `${F(3)}px ${SERIF}`;
+        c.fillText(weekdays[i], x + w / 2, y + h + F(2.45));
       }
-      // stats: 74% width hairlines
-      c.strokeStyle = 'rgba(216,183,106,0.22)'; c.lineWidth = 2;
-      c.beginPath(); c.moveTo(140, 1618); c.lineTo(W-140, 1618); c.moveTo(140, 1766); c.lineTo(W-140, 1766); c.stroke();
-      c.beginPath(); c.moveTo(W/3 + 16, 1650); c.lineTo(W/3 + 16, 1736); c.moveTo(W*2/3 - 16, 1650); c.lineTo(W*2/3 - 16, 1736); c.stroke();
+      // stats block
+      c.strokeStyle = 'rgba(216,183,106,0.24)'; c.lineWidth = 1.4;
+      c.beginPath(); c.moveTo(X(13.88), Y(78.81)); c.lineTo(X(86.12), Y(78.81));
+      c.moveTo(X(13.88), Y(88.13)); c.lineTo(X(86.12), Y(88.13)); c.stroke();
+      c.strokeStyle = 'rgba(216,183,106,0.22)';
+      c.beginPath(); c.moveTo(X(37.96), Y(79.65)); c.lineTo(X(37.96), Y(87.3));
+      c.moveTo(X(62.04), Y(79.65)); c.lineTo(X(62.04), Y(87.3)); c.stroke();
       const stats = [
         [wkT('출품', '出品'), `${d.artCount}/7`],
         [wkT('받은 픽', 'もらったピック'), String(d.pickTotal)],
         [wkT('감상평', '感想'), String(d.commentTotal)],
       ];
       stats.forEach(([label, value], i) => {
-        const x = W * (i + 0.5) / 3;
-        c.fillStyle = '#b3a68c'; c.font = '33px "Gowun Batang", serif'; c.fillText(label, x, 1672);
-        c.fillStyle = '#f7f2e7'; c.font = 'bold 56px sans-serif'; c.fillText(value, x, 1742);
+        const x = X(13.88 + 72.24 * (i + 0.5) / 3);
+        c.fillStyle = '#a89d89'; c.font = `${F(3.08)}px ${SERIF}`; c.fillText(label, x, Y(81.7));
+        c.fillStyle = '#f6f1e6'; c.font = `700 ${F(4.55)}px sans-serif`; c.fillText(value, x, Y(85.25));
       });
-      // gold pill button: 74% width near bottom
-      const by = 1808, bh = 84;
+      // gold pill button with gloss/depth
+      const bx = X(13.88), by = Y(91.75), bw = X(72.24), bh = Y(6.1);
+      c.shadowColor = 'rgba(0,0,0,0.55)'; c.shadowBlur = F(2.2); c.shadowOffsetY = F(1.1);
       const pill = c.createLinearGradient(0, by, 0, by + bh);
-      pill.addColorStop(0, '#ecca5e'); pill.addColorStop(1, '#dcb236');
+      pill.addColorStop(0, '#e3bc4a'); pill.addColorStop(0.52, '#d2ab36'); pill.addColorStop(1, '#c29c2c');
       c.fillStyle = pill;
-      c.beginPath(); c.roundRect(140, by, W - 280, bh, bh/2); c.fill();
-      c.fillStyle = '#211a08'; c.font = 'bold 39px sans-serif';
-      c.fillText(wkT('전시 도록 저장하기', '展示図録を保存'), W/2, by + 55);
+      c.beginPath(); c.roundRect(bx, by, bw, bh, bh / 2); c.fill();
+      c.shadowColor = 'transparent'; c.shadowBlur = 0; c.shadowOffsetY = 0;
+      const gloss = c.createLinearGradient(0, by, 0, by + bh * 0.48);
+      gloss.addColorStop(0, 'rgba(255,252,230,0.18)'); gloss.addColorStop(1, 'rgba(255,252,230,0)');
+      c.save(); c.beginPath(); c.roundRect(bx, by, bw, bh, bh / 2); c.clip();
+      c.fillStyle = gloss; c.fillRect(bx + bw * 0.04, by + bh * 0.05, bw * 0.92, bh * 0.3); c.restore();
+      c.strokeStyle = 'rgba(255,248,214,0.55)'; c.lineWidth = 1.4;
+      c.beginPath(); c.roundRect(bx + 1, by + 1, bw - 2, bh - 2, bh / 2); c.stroke();
+      c.fillStyle = '#241b08'; c.font = `700 ${F(3.95)}px sans-serif`;
+      c.fillText(wkT('전시 도록 저장하기', '展示図録を保存'), W / 2, by + bh / 2 + F(0.08));
       const blob = await new Promise((resolve, reject) => {
         try { cv.toBlob(b => b ? resolve(b) : reject(new Error('empty')), 'image/png'); }
         catch (err) { reject(err); }
@@ -11390,7 +11487,7 @@
   }
   function applyLanguage() {
     document.documentElement.lang = currentLang === 'ja' ? 'ja' : 'ko';
-    document.title = currentLang === 'ja' ? 'test 8.22 - 私たちの一日展覧会' : 'test 8.22 - 우리들의 하루 전시회';
+    document.title = currentLang === 'ja' ? 'test 8.23 - 私たちの一日展覧会' : 'test 8.23 - 우리들의 하루 전시회';
     document.getElementById('langModalTitle').textContent = currentLang === 'ja' ? '言語選択' : '언어 선택';
     document.getElementById('langKoBtn').classList.toggle('selected', currentLang === 'ko');
     document.getElementById('langJaBtn').classList.toggle('selected', currentLang === 'ja');
