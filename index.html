@@ -4,7 +4,7 @@
 
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>test 8.11 - 우리들의 하루 전시회</title>
+  <title>test 8.12 - 우리들의 하루 전시회</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Dongle:wght@400;700&family=Gaegu:wght@400;700&family=Gowun+Batang:wght@400;700&family=Gowun+Dodum&family=Nanum+Myeongjo:wght@400;700&family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -1291,7 +1291,7 @@
     .shop-sidebar > *:last-child { margin-bottom: 2px; }
     .shop-sidebar > * { flex: 0 0 auto; }
     .visitors-floor { position: relative; }
-    #testResetBtn { position:absolute; right:14px; top:40px; z-index:6;
+    #testResetBtn { display:none; position:absolute; right:14px; top:40px; z-index:6;
       background:#dc2626; color:#fff; border:none; border-radius:999px; padding:8px 10px;
       font-size:11px; font-weight:800; cursor:pointer; box-shadow:0 4px 12px rgba(220,38,38,.45); }
     #testResetOverlay { position:fixed; inset:0; z-index:10020; background:rgba(20,16,12,.55);
@@ -1705,10 +1705,10 @@
       <button type="button" id="testResetBtn" aria-label="초기화">초기화</button>
       <div id="testResetOverlay" role="dialog" aria-modal="true" style="display:none;">
         <div class="test-reset-card">
-          <p>테스트 모드입니다.<br>처음 상태로 되돌릴까요?</p>
+          <p id="testResetText">전부 초기화할까요?<br><span style="font-size:12.5px;font-weight:600;color:#52525b;">다섯 명 모두의 작품 사진, 한줄평, 픽, 포인트, 상점 구매, 방 꾸미기, 방명록이 서버까지 전부 지워져요. 되돌릴 수 없어요.</span></p>
           <div class="test-reset-btns">
             <button type="button" id="testResetCancel">취소</button>
-            <button type="button" id="testResetConfirm">확인</button>
+            <button type="button" id="testResetConfirm">계속</button>
           </div>
         </div>
       </div>
@@ -1727,7 +1727,7 @@
   </main>
 
   <footer class="bottom-bar">
-    <div id="versionBadge" title="테스트">test 8.11</div>
+    <div id="versionBadge" title="테스트">test 8.12</div>
     <button class="upload-btn" id="openUploadBtn">+ 오늘의 작품 출품하기</button>
     <div class="bottom-hint" id="bottomHintText">'관리자'님, 작품을 눌러 크게 감상하고, 내 캐릭터는 한줄평, 친구 캐릭터는 방 놀러 가기예요.</div>
   </footer>
@@ -1983,7 +1983,7 @@
       <div class="admin-header-row">
         <span class="admin-badge">ADMIN</span>
         <div>
-          <h3 class="modal-title">전시회 관리자 설정 <span style="font-size:11px; color:#71717a; font-weight:500;">test 8.11</span></h3>
+          <h3 class="modal-title">전시회 관리자 설정 <span style="font-size:11px; color:#71717a; font-weight:500;">test 8.12</span></h3>
           <div class="modal-sub">프레임·핀조명·글꼴·BGM은 <span id="adminModalDateText" style="text-decoration:underline;"></span> 당일에만 적용됩니다</div>
         </div>
       </div>
@@ -9664,7 +9664,7 @@
     try {
       const data = {};
       BACKUP_KEYS().forEach(k => { data[k] = localStorage.getItem(k); });
-      const payload = { app: '우리들의 하루 전시회', version: 'test 8.11', exportedAt: new Date().toISOString(), data };
+      const payload = { app: '우리들의 하루 전시회', version: 'test 8.12', exportedAt: new Date().toISOString(), data };
       const blob = new Blob([JSON.stringify(payload)], { type: 'application/json' });
       const a = document.createElement('a');
       a.href = URL.createObjectURL(blob);
@@ -10704,7 +10704,7 @@
   }
   function applyLanguage() {
     document.documentElement.lang = currentLang === 'ja' ? 'ja' : 'ko';
-    document.title = currentLang === 'ja' ? 'test 8.11 - 私たちの一日展覧会' : 'test 8.11 - 우리들의 하루 전시회';
+    document.title = currentLang === 'ja' ? 'test 8.12 - 私たちの一日展覧会' : 'test 8.12 - 우리들의 하루 전시회';
     document.getElementById('langModalTitle').textContent = currentLang === 'ja' ? '言語選択' : '언어 선택';
     document.getElementById('langKoBtn').classList.toggle('selected', currentLang === 'ko');
     document.getElementById('langJaBtn').classList.toggle('selected', currentLang === 'ja');
@@ -10724,11 +10724,12 @@
       versionTapCount++;
       clearTimeout(versionTapTimer);
       versionTapTimer = setTimeout(() => { versionTapCount = 0; }, 1600);
-      if (versionTapCount >= 5) {
+      if (versionTapCount >= 4) {
         versionTapCount = 0;
         const bar = document.querySelector('.top-sim-bar');
         const showing = bar.style.display === 'flex';
         bar.style.display = showing ? 'none' : 'flex';
+        document.getElementById('testResetBtn').style.display = showing ? 'none' : 'block';
         showToast(showing ? '테스트 모드를 숨겼어요.' : '테스트 모드: 내 시점·관람객을 바꿀 수 있어요.');
       }
     });
@@ -10763,7 +10764,7 @@
   applyLanguage();
 
 
-  /* ===== Supabase 공유 동기화 (test 8.11, 1단계) =====
+  /* ===== Supabase 공유 동기화 (test 8.12, 1단계) =====
      공유: 작품+사진, 한줄평, 오늘의 픽, 전시 설정. 로컬: 포인트/상점/방/방명록/이름. */
   const SB_URL = 'https://hnozikhpssyooynqfcrq.supabase.co';
   const SB_KEY = 'sb_publishable_oP2Sp7YHzmW9t-_E_TueQg_9wwCSz_8';
@@ -10949,6 +10950,7 @@
   }
 
   async function sbSyncFromServer() {
+    if (window.__sbResetEpochCheck && await window.__sbResetEpochCheck()) return;
     const fromIso = sbIsoDate(DATES[0]);
     const [exRes, artRes, pickRes, comRes] = await Promise.all([
       sbFetch(`/rest/v1/exhibitions?select=*&ex_date=gte.${fromIso}&order=ex_date.asc`, { headers: sbHeaders() }),
@@ -11042,7 +11044,7 @@
     });
   }, 300);
 
-  /* ===== Supabase 공유 동기화 (test 8.11, 2단계) =====
+  /* ===== Supabase 공유 동기화 (test 8.12, 2단계) =====
      공유: 포인트/상점 보유·장착/방 소유·배치/방명록/멤버 이름.
      방식: 멤버 한 사람당 user_state 한 줄(JSON 통째), 방명록은 guestbook 테이블 따로.
      규칙: 서버가 정본. 단, 이 폰에서 아직 못 올린 변경(큐)이 있고 그 시각이 서버보다
@@ -11274,6 +11276,7 @@
   }
 
   async function sb2SyncFromServer() {
+    if (window.__sbResetEpochCheck && await window.__sbResetEpochCheck()) return;
     const [stateRes, gbRes] = await Promise.all([
       sbFetch('/rest/v1/user_state?select=*', { headers: sbHeaders() }),
       sbFetch('/rest/v1/guestbook?select=*&ex_date=eq.' + sbIsoDate(TODAY_DATE) + '&order=created_at.asc', { headers: sbHeaders() })
@@ -11375,16 +11378,118 @@
     });
   }, 700);
 
+  /* ===== 전체 초기화 (test 8.12): 서버+이 폰 기록 전부 삭제 =====
+     버튼은 버전 배지 4번 탭(테스트 모드 토글)으로만 나타남. */
+  let sbResetStep = 0, sbResetBusy = false;
+  const SB_RESET_TEXT1 = '전부 초기화할까요?<br><span style="font-size:12.5px;font-weight:600;color:#52525b;">다섯 명 모두의 작품 사진, 한줄평, 픽, 포인트, 상점 구매, 방 꾸미기, 방명록이 서버까지 전부 지워져요. 되돌릴 수 없어요.</span>';
+  const SB_RESET_TEXT2 = '정말 전부 지울까요?<br><span style="font-size:12.5px;font-weight:600;color:#dc2626;">다른 사람 폰에서도 사라져요. 마지막 확인이에요.</span>';
+  function sbResetClose() {
+    document.getElementById('testResetOverlay').style.display = 'none';
+    sbResetStep = 0;
+    document.getElementById('testResetText').innerHTML = SB_RESET_TEXT1;
+    const c = document.getElementById('testResetConfirm');
+    c.textContent = '계속'; c.disabled = false;
+  }
   document.getElementById('testResetBtn').addEventListener('click', () => {
+    sbResetStep = 0;
+    document.getElementById('testResetText').innerHTML = SB_RESET_TEXT1;
+    document.getElementById('testResetConfirm').textContent = '계속';
     document.getElementById('testResetOverlay').style.display = 'flex';
   });
-  document.getElementById('testResetCancel').addEventListener('click', () => {
-    document.getElementById('testResetOverlay').style.display = 'none';
-  });
-  document.getElementById('testResetConfirm').addEventListener('click', () => {
-    Object.keys(localStorage).filter(k => k.startsWith('daily_exhibition')).forEach(k => localStorage.removeItem(k));
+  document.getElementById('testResetCancel').addEventListener('click', () => { if (!sbResetBusy) sbResetClose(); });
+  async function sbListStorage(prefix, out) {
+    const res = await sbFetch('/storage/v1/object/list/artworks', {
+      method: 'POST', headers: sbHeaders(),
+      body: JSON.stringify({ prefix: prefix, limit: 1000, offset: 0 })
+    });
+    const items = await res.json();
+    for (const it of items || []) {
+      const path = prefix ? prefix + '/' + it.name : it.name;
+      if (it.id) out.push(path); else await sbListStorage(path, out); // 폴더면 안으로
+    }
+    return out;
+  }
+  async function sbFullReset() {
+    const failed = [];
+    // FK 순서: 댓글/픽 → 작품 → 방명록/멤버기록 → 전시 설정
+    const tables = [['comments','artwork_id'],['picks','ex_date'],['artworks','id'],
+                    ['guestbook','id'],['user_state','user_id'],['exhibitions','ex_date']];
+    for (const [t, col] of tables) {
+      try { await sbFetch(`/rest/v1/${t}?${col}=not.is.null`, { method: 'DELETE', headers: sbHeaders() }); }
+      catch (e) { failed.push(t); console.warn('초기화 실패', t, e); }
+    }
+    try {
+      const paths = await sbListStorage('', []);
+      if (paths.length) {
+        await sbFetch('/storage/v1/object/artworks', {
+          method: 'DELETE', headers: sbHeaders(), body: JSON.stringify({ prefixes: paths })
+        });
+      }
+    } catch (e) { failed.push('사진 파일'); console.warn('초기화 실패 storage', e); }
+    let marker = '';
+    if (!failed.length) {
+      // 초기화 표식: 다른 폰이 열 때 옛 로컬 기록을 다시 올리지 않고 지우게 함
+      marker = 'reset:' + Date.now();
+      try {
+        await sbFetch('/rest/v1/exhibitions?on_conflict=ex_date', {
+          method: 'POST', headers: sbHeaders({ Prefer: 'resolution=merge-duplicates' }),
+          body: JSON.stringify({ ex_date: '1970-01-01', theme: marker })
+        });
+      } catch (e) { failed.push('초기화 표식'); console.warn('초기화 표식 실패', e); }
+    }
+    return { failed, marker };
+  }
+  document.getElementById('testResetConfirm').addEventListener('click', async () => {
+    if (sbResetBusy) return;
+    if (sbResetStep === 0) { // 1차 확인 → 2차(마지막) 확인
+      sbResetStep = 1;
+      document.getElementById('testResetText').innerHTML = SB_RESET_TEXT2;
+      document.getElementById('testResetConfirm').textContent = '전부 지우기';
+      return;
+    }
+    sbResetBusy = true;
+    const c = document.getElementById('testResetConfirm');
+    c.disabled = true; c.textContent = '지우는 중…';
+    const { failed, marker } = await sbFullReset(); // 서버 먼저
+    if (failed.length) {
+      sbResetBusy = false; sbResetClose();
+      showToast('초기화 실패 — 서버 기록이 남아 있어요. 이 폰 기록은 지우지 않았어요.');
+      return;
+    }
+    // 서버 성공 후에만 이 폰 기록 삭제 (언어 설정만 유지)
+    Object.keys(localStorage)
+      .filter(k => k.startsWith('daily_exhibition') && k !== 'daily_exhibition_lang')
+      .forEach(k => localStorage.removeItem(k));
+    try { localStorage.setItem('daily_exhibition_reset_epoch', marker); } catch (e) {}
+    try { sessionStorage.setItem('daily_exhibition_reset_done', '1'); } catch (e) {}
     location.reload();
   });
+  let sbEpochPromise = null;
+  window.__sbResetEpochCheck = function () {
+    if (!sbEpochPromise) sbEpochPromise = (async () => {
+      try {
+        const res = await sbFetch('/rest/v1/exhibitions?select=theme&ex_date=eq.1970-01-01', { headers: sbHeaders() });
+        const rows = await res.json();
+        const marker = rows && rows[0] && String(rows[0].theme || '');
+        if (marker.startsWith('reset:') && localStorage.getItem('daily_exhibition_reset_epoch') !== marker) {
+          Object.keys(localStorage)
+            .filter(k => k.startsWith('daily_exhibition') && k !== 'daily_exhibition_lang')
+            .forEach(k => localStorage.removeItem(k));
+          localStorage.setItem('daily_exhibition_reset_epoch', marker);
+          location.reload();
+          return true;
+        }
+      } catch (e) { console.warn('초기화 표식 확인 실패', e); }
+      return false;
+    })();
+    return sbEpochPromise;
+  };
+  try {
+    if (sessionStorage.getItem('daily_exhibition_reset_done')) {
+      sessionStorage.removeItem('daily_exhibition_reset_done');
+      setTimeout(() => showToast('전부 초기화됐어요. 처음 상태예요.'), 600);
+    }
+  } catch (e) {}
 </script>
 </body>
 </html>
