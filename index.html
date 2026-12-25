@@ -4,7 +4,7 @@
 
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>test 8.10 - 우리들의 하루 전시회</title>
+  <title>test 8.11 - 우리들의 하루 전시회</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Dongle:wght@400;700&family=Gaegu:wght@400;700&family=Gowun+Batang:wght@400;700&family=Gowun+Dodum&family=Nanum+Myeongjo:wght@400;700&family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -1727,7 +1727,7 @@
   </main>
 
   <footer class="bottom-bar">
-    <div id="versionBadge" title="테스트">test 8.10</div>
+    <div id="versionBadge" title="테스트">test 8.11</div>
     <button class="upload-btn" id="openUploadBtn">+ 오늘의 작품 출품하기</button>
     <div class="bottom-hint" id="bottomHintText">'관리자'님, 작품을 눌러 크게 감상하고, 내 캐릭터는 한줄평, 친구 캐릭터는 방 놀러 가기예요.</div>
   </footer>
@@ -1983,7 +1983,7 @@
       <div class="admin-header-row">
         <span class="admin-badge">ADMIN</span>
         <div>
-          <h3 class="modal-title">전시회 관리자 설정 <span style="font-size:11px; color:#71717a; font-weight:500;">test 8.10</span></h3>
+          <h3 class="modal-title">전시회 관리자 설정 <span style="font-size:11px; color:#71717a; font-weight:500;">test 8.11</span></h3>
           <div class="modal-sub">프레임·핀조명·글꼴·BGM은 <span id="adminModalDateText" style="text-decoration:underline;"></span> 당일에만 적용됩니다</div>
         </div>
       </div>
@@ -9664,7 +9664,7 @@
     try {
       const data = {};
       BACKUP_KEYS().forEach(k => { data[k] = localStorage.getItem(k); });
-      const payload = { app: '우리들의 하루 전시회', version: 'test 8.10', exportedAt: new Date().toISOString(), data };
+      const payload = { app: '우리들의 하루 전시회', version: 'test 8.11', exportedAt: new Date().toISOString(), data };
       const blob = new Blob([JSON.stringify(payload)], { type: 'application/json' });
       const a = document.createElement('a');
       a.href = URL.createObjectURL(blob);
@@ -10704,7 +10704,7 @@
   }
   function applyLanguage() {
     document.documentElement.lang = currentLang === 'ja' ? 'ja' : 'ko';
-    document.title = currentLang === 'ja' ? 'test 8.10 - 私たちの一日展覧会' : 'test 8.10 - 우리들의 하루 전시회';
+    document.title = currentLang === 'ja' ? 'test 8.11 - 私たちの一日展覧会' : 'test 8.11 - 우리들의 하루 전시회';
     document.getElementById('langModalTitle').textContent = currentLang === 'ja' ? '言語選択' : '언어 선택';
     document.getElementById('langKoBtn').classList.toggle('selected', currentLang === 'ko');
     document.getElementById('langJaBtn').classList.toggle('selected', currentLang === 'ja');
@@ -10763,7 +10763,7 @@
   applyLanguage();
 
 
-  /* ===== Supabase 공유 동기화 (test 8.10, 1단계) =====
+  /* ===== Supabase 공유 동기화 (test 8.11, 1단계) =====
      공유: 작품+사진, 한줄평, 오늘의 픽, 전시 설정. 로컬: 포인트/상점/방/방명록/이름. */
   const SB_URL = 'https://hnozikhpssyooynqfcrq.supabase.co';
   const SB_KEY = 'sb_publishable_oP2Sp7YHzmW9t-_E_TueQg_9wwCSz_8';
@@ -11041,6 +11041,339 @@
       showToast('공유 연결 실패 — 이 폰 기록으로 열었어요.');
     });
   }, 300);
+
+  /* ===== Supabase 공유 동기화 (test 8.11, 2단계) =====
+     공유: 포인트/상점 보유·장착/방 소유·배치/방명록/멤버 이름.
+     방식: 멤버 한 사람당 user_state 한 줄(JSON 통째), 방명록은 guestbook 테이블 따로.
+     규칙: 서버가 정본. 단, 이 폰에서 아직 못 올린 변경(큐)이 있고 그 시각이 서버보다
+     최신이면 로컬을 올림. 기본값 상태는 서버에 올리지 않음(남의 기본값으로
+     그 사람 기록을 덮지 않기 위해). 선물은 받는 사람 행을 읽어 아이템만 더함. */
+  const SB2_META_KEY = 'daily_exhibition_sync_meta_v2';
+  const SB2_QUEUE_KEY = 'daily_exhibition_sync_queue_v2';
+  const SB2_LAYOUT_KEYS = {
+    basic: ROOM_LAYOUTS_KEY, garden: SUNLIT_GARDEN_KEY, botanical: BOTANICAL_LAYOUT_KEY,
+    loft: LOFT_LAYOUT_KEY, orbital: ORB_LAYOUT_KEY
+  };
+  const SB2_DEFAULT_NAMES = { insu: '관리자', yuri: '친구1', hwanjin: '친구2', soonchul: '친구3', hyanghee: '친구4' };
+  let sb2Ready = false;
+  let sb2Timer = null;
+  let sb2LastToastAt = 0;
+
+  function sb2Meta() { try { return JSON.parse(localStorage.getItem(SB2_META_KEY) || '{}'); } catch (e) { return {}; } }
+  function sb2MetaSave(m) { try { localStorage.setItem(SB2_META_KEY, JSON.stringify(m)); } catch (e) {} }
+  function sb2Queue() { try { return JSON.parse(localStorage.getItem(SB2_QUEUE_KEY) || '[]'); } catch (e) { return []; } }
+  function sb2QueueSave(q) { try { localStorage.setItem(SB2_QUEUE_KEY, JSON.stringify(q)); } catch (e) {} }
+  function sb2Enqueue(job) {
+    const q = sb2Queue().filter(j => !(j.type === job.type && j.key === job.key));
+    q.push(job); sb2QueueSave(q);
+  }
+  function sb2Dequeue(type, key) { sb2QueueSave(sb2Queue().filter(j => !(j.type === type && j.key === key))); }
+  function sb2Hash(s) { let h = 0; for (let i = 0; i < s.length; i++) h = ((h << 5) - h + s.charCodeAt(i)) | 0; return String(h) + ':' + s.length; }
+  function sb2FailToast(what) {
+    const now = Date.now();
+    if (now - sb2LastToastAt < 10000) return;
+    sb2LastToastAt = now;
+    showToast('공유 저장 실패 — ' + what + '은(는) 이 폰에만 저장됐어요.');
+  }
+  function sb2ReadDict(key) {
+    try { const p = JSON.parse(localStorage.getItem(key) || 'null'); return (p && typeof p === 'object' && !Array.isArray(p)) ? p : {}; }
+    catch (e) { return {}; }
+  }
+
+  function sb2MemberPayload(m) {
+    return {
+      points: Number.isFinite(m.points) ? m.points : 100,
+      pointLog: m.pointLog || {},
+      inventory: m.inventory || [],
+      inventoryUids: (m.inventory || []).map(id => CHAR_ITEMS_MAP[id]?.uid).filter(Boolean),
+      equipped: m.equipped || {},
+      ownedRooms: m.ownedRooms || [],
+      ownedRoomUids: (m.ownedRooms || []).map(id => ROOM_ITEMS_MAP[id]?.uid).filter(Boolean),
+      roomEquipped: m.roomEquipped || {},
+      specialDecor: m.specialDecor || {}
+    };
+  }
+  function sb2BuildBlob(memberId) {
+    const m = MEMBERS.find(x => x.id === memberId);
+    if (!m) return null;
+    const layouts = {};
+    Object.keys(SB2_LAYOUT_KEYS).forEach(k => {
+      const slice = sb2ReadDict(SB2_LAYOUT_KEYS[k])[memberId];
+      if (slice !== undefined) layouts[k] = slice;
+    });
+    return { v: 1, name: m.name, member: sb2MemberPayload(m), layouts };
+  }
+  function sb2IsDefaultBlob(memberId, blob) {
+    if (!blob || blob.giftOnly) return false;
+    const mb = blob.member || {};
+    if (blob.name && blob.name !== SB2_DEFAULT_NAMES[memberId]) return false;
+    if (mb.points !== 100) return false;
+    if (Array.isArray(mb.inventory) && mb.inventory.length) return false;
+    if (mb.equipped && Object.values(mb.equipped).some(Boolean)) return false;
+    if (Array.isArray(mb.ownedRooms) && mb.ownedRooms.some(id => !DEFAULT_OWNED_ROOM_ITEMS.includes(id))) return false;
+    if (mb.roomEquipped && Object.keys(DEFAULT_ROOM_EQUIPPED).some(k => (mb.roomEquipped[k] || null) !== DEFAULT_ROOM_EQUIPPED[k])) return false;
+    if (mb.specialDecor && Object.keys(mb.specialDecor).length) return false;
+    if (mb.pointLog && Object.values(mb.pointLog).some(d => d && (d.attendance || d.upload || d.pick || (d.comments && d.comments.length)))) return false;
+    if (blob.layouts && Object.keys(blob.layouts).length) return false;
+    return true;
+  }
+
+  function sb2ApplyBlob(memberId, blob) {
+    const m = MEMBERS.find(x => x.id === memberId);
+    if (!m || !blob) return;
+    if (blob.giftOnly) {
+      // 선물만 들어있는 행: 로컬 기록을 덮지 않고 아이템만 합침
+      const mb = blob.member || {};
+      (mb.inventory || []).forEach(id => { if (!m.inventory.includes(id)) m.inventory.push(id); });
+      (mb.ownedRooms || []).forEach(id => { if (!m.ownedRooms.includes(id)) m.ownedRooms.push(id); });
+      sb2OrigSaveMemberStates();
+      return;
+    }
+    if (typeof blob.name === 'string' && blob.name.trim()) m.name = blob.name.trim().slice(0, 6);
+    if (blob.member) {
+      const payload = sb2ReadDict(USER_STATE_KEY);
+      payload[memberId] = blob.member;
+      try { localStorage.setItem(USER_STATE_KEY, JSON.stringify(payload)); } catch (e) {}
+      loadMemberStates();
+    }
+    if (blob.layouts) {
+      Object.keys(SB2_LAYOUT_KEYS).forEach(k => {
+        const dict = sb2ReadDict(SB2_LAYOUT_KEYS[k]);
+        if (blob.layouts[k] !== undefined) dict[memberId] = blob.layouts[k]; else delete dict[memberId];
+        try { localStorage.setItem(SB2_LAYOUT_KEYS[k], JSON.stringify(dict)); } catch (e) {}
+      });
+      sunlitGardenSig = ''; botanicalOwnerSig = ''; loftOwnerSig = ''; orbOwnerSig = '';
+      if (typeof loadRoomFurnitureFor === 'function' && typeof roomOwnerId !== 'undefined') loadRoomFurnitureFor(roomOwnerId);
+    }
+  }
+
+  async function sb2FetchRow(memberId) {
+    const res = await sbFetch('/rest/v1/user_state?select=*&user_id=eq.' + encodeURIComponent(memberId), { headers: sbHeaders() });
+    const rows = await res.json();
+    return rows[0] || null;
+  }
+
+  async function sb2PushMember(memberId, opts) {
+    opts = opts || {};
+    const blob = sb2BuildBlob(memberId);
+    if (!blob) return true;
+    if (!opts.force && sb2IsDefaultBlob(memberId, blob)) { sb2Dequeue('userState', memberId); return true; }
+    const meta = sb2Meta();
+    const hash = sb2Hash(JSON.stringify(blob));
+    if (!opts.force && meta[memberId] && meta[memberId].hash === hash) { sb2Dequeue('userState', memberId); return true; }
+    try {
+      // 다른 기기가 먼저 올렸으면 덮지 않고 그쪽을 불러옴 (선물 전용 행은 예외)
+      const server = await sb2FetchRow(memberId);
+      if (server && !server.state?.giftOnly && meta[memberId]?.serverUpdatedAt &&
+          server.updated_at > meta[memberId].serverUpdatedAt && !opts.localNewer) {
+        sb2ApplyBlob(memberId, server.state);
+        meta[memberId] = { hash: sb2Hash(JSON.stringify(sb2BuildBlob(memberId))), serverUpdatedAt: server.updated_at };
+        sb2MetaSave(meta);
+        sb2Dequeue('userState', memberId);
+        showToast('다른 기기 기록을 불러왔어요.');
+        if (typeof renderAll === 'function') renderAll();
+        return true;
+      }
+      const res = await sbFetch('/rest/v1/user_state?on_conflict=user_id', {
+        method: 'POST',
+        headers: sbHeaders({ Prefer: 'resolution=merge-duplicates,return=representation' }),
+        body: JSON.stringify({ user_id: memberId, state: blob, updated_at: new Date().toISOString() })
+      });
+      const rows = await res.json().catch(() => []);
+      meta[memberId] = { hash, serverUpdatedAt: (rows[0] && rows[0].updated_at) || new Date().toISOString() };
+      sb2MetaSave(meta);
+      sb2Dequeue('userState', memberId);
+      return true;
+    } catch (err) {
+      console.warn('멤버 상태 공유 저장 실패', err);
+      sb2Enqueue({ type: 'userState', key: memberId, at: Date.now() });
+      if (!opts.quiet) sb2FailToast('포인트·방 기록');
+      return false;
+    }
+  }
+
+  // 선물: 받는 사람 행을 읽어 아이템만 더해 다시 올림 (그 사람 기록을 덮지 않음)
+  async function sb2PushGift(memberId, kind, itemId) {
+    try {
+      const server = await sb2FetchRow(memberId);
+      let blob;
+      if (server && server.state && !server.state.giftOnly) {
+        blob = server.state;
+        blob.member = blob.member || {};
+      } else {
+        blob = (server && server.state) || { v: 1, giftOnly: true, member: { inventory: [], ownedRooms: [] } };
+        blob.giftOnly = true;
+        blob.member = blob.member || { inventory: [], ownedRooms: [] };
+      }
+      const listKey = kind === 'char' ? 'inventory' : 'ownedRooms';
+      if (!Array.isArray(blob.member[listKey])) blob.member[listKey] = [];
+      if (!blob.member[listKey].includes(itemId)) blob.member[listKey].push(itemId);
+      const uidMap = kind === 'char' ? CHAR_ITEMS_MAP : ROOM_ITEMS_MAP;
+      const uidKey = kind === 'char' ? 'inventoryUids' : 'ownedRoomUids';
+      if (!Array.isArray(blob.member[uidKey])) blob.member[uidKey] = [];
+      const uid = uidMap[itemId]?.uid;
+      if (uid && !blob.member[uidKey].includes(uid)) blob.member[uidKey].push(uid);
+      await sbFetch('/rest/v1/user_state?on_conflict=user_id', {
+        method: 'POST',
+        headers: sbHeaders({ Prefer: 'resolution=merge-duplicates,return=minimal' }),
+        body: JSON.stringify({ user_id: memberId, state: blob, updated_at: new Date().toISOString() })
+      });
+      sb2Dequeue('gift', memberId + ':' + itemId);
+      return true;
+    } catch (err) {
+      console.warn('선물 공유 저장 실패', err);
+      sb2Enqueue({ type: 'gift', key: memberId + ':' + itemId, memberId, kind, itemId });
+      sb2FailToast('선물');
+      return false;
+    }
+  }
+
+  async function sb2PushGuestbook(entry) {
+    try {
+      await sbFetch('/rest/v1/guestbook?on_conflict=id', {
+        method: 'POST',
+        headers: sbHeaders({ Prefer: 'resolution=merge-duplicates,return=minimal' }),
+        body: JSON.stringify({
+          id: entry.id, owner_id: entry.ownerId, from_id: entry.from,
+          ex_date: sbIsoDate(entry.date), text: entry.text
+        })
+      });
+      sb2Dequeue('guestbook', entry.id);
+      return true;
+    } catch (err) {
+      console.warn('방명록 공유 저장 실패', err);
+      sb2Enqueue({ type: 'guestbook', key: entry.id, entry });
+      sb2FailToast('방명록');
+      return false;
+    }
+  }
+
+  function sb2SchedulePush() {
+    if (!sb2Ready) return;
+    clearTimeout(sb2Timer);
+    sb2Timer = setTimeout(() => { sb2PushMember(currentUserId); sb2ScanGuestbook(); }, 800);
+  }
+  function sb2ScanGuestbook() {
+    let changed = false;
+    Object.keys(roomGuestbooks || {}).forEach(ownerId => {
+      (roomGuestbooks[ownerId] || []).forEach(en => {
+        if (en.from !== currentUserId || en.date !== TODAY_DATE) return;
+        if (!en.id) { en.id = 'gb_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8); changed = true; }
+        if (!en._sb) { en._sb = true; sb2PushGuestbook({ id: en.id, ownerId, from: en.from, text: en.text, date: en.date }); }
+      });
+    });
+    if (changed) sb2OrigSaveExhibitionState();
+  }
+
+  async function sb2FlushQueue() {
+    for (const job of sb2Queue()) {
+      if (job.type === 'userState') await sb2PushMember(job.key, { localNewer: true, quiet: true });
+      else if (job.type === 'gift') await sb2PushGift(job.memberId, job.kind, job.itemId);
+      else if (job.type === 'guestbook') await sb2PushGuestbook(job.entry);
+    }
+  }
+
+  async function sb2SyncFromServer() {
+    const [stateRes, gbRes] = await Promise.all([
+      sbFetch('/rest/v1/user_state?select=*', { headers: sbHeaders() }),
+      sbFetch('/rest/v1/guestbook?select=*&ex_date=eq.' + sbIsoDate(TODAY_DATE) + '&order=created_at.asc', { headers: sbHeaders() })
+    ]);
+    const rows = await stateRes.json();
+    const gbRows = await gbRes.json();
+    const meta = sb2Meta();
+    const queued = new Set(sb2Queue().filter(j => j.type === 'userState').map(j => j.key));
+    const serverById = {};
+    rows.forEach(r => { serverById[r.user_id] = r; });
+
+    for (const m of MEMBERS) {
+      const server = serverById[m.id];
+      const localBlob = sb2BuildBlob(m.id);
+      if (server) {
+        const localHash = sb2Hash(JSON.stringify(localBlob));
+        const localDirtyNewer = queued.has(m.id) && meta[m.id]?.localAt &&
+          new Date(meta[m.id].localAt).toISOString() > server.updated_at;
+        if (localDirtyNewer && !sb2IsDefaultBlob(m.id, localBlob)) {
+          await sb2PushMember(m.id, { localNewer: true, quiet: true });
+        } else if (!meta[m.id] || meta[m.id].hash !== localHash || server.updated_at !== meta[m.id].serverUpdatedAt) {
+          sb2ApplyBlob(m.id, server.state);
+          if (server.state?.giftOnly && m.id === currentUserId && !sb2IsDefaultBlob(m.id, sb2BuildBlob(m.id))) {
+            await sb2PushMember(m.id, { localNewer: true, quiet: true }); // 선물 행을 내 전체 기록으로 교체
+          } else {
+            meta[m.id] = { hash: sb2Hash(JSON.stringify(sb2BuildBlob(m.id))), serverUpdatedAt: server.updated_at };
+          }
+        }
+      } else if (!sb2IsDefaultBlob(m.id, localBlob)) {
+        // 서버에 아직 없는 멤버: 이 폰에 실제 기록이 있으면 이전 (기본값은 올리지 않음)
+        await sb2PushMember(m.id, { quiet: true });
+      }
+    }
+    sb2MetaSave(meta);
+
+    // 방명록: 서버 오늘치를 합침
+    gbRows.forEach(row => {
+      const ownerId = row.owner_id;
+      if (!Array.isArray(roomGuestbooks[ownerId])) roomGuestbooks[ownerId] = [];
+      const exists = roomGuestbooks[ownerId].some(en => en.id === row.id ||
+        (en.from === row.from_id && en.text === row.text && en.date === TODAY_DATE));
+      if (!exists) roomGuestbooks[ownerId].push({ id: row.id, from: row.from_id, text: row.text, date: TODAY_DATE, _sb: true });
+    });
+
+    sb2Ready = true;
+    sb2RefreshKnownItems();
+    sb2OrigSaveExhibitionState();
+    if (typeof renderAll === 'function') renderAll();
+    await sb2FlushQueue();
+    sb2ScanGuestbook();
+  }
+
+  // 저장 함수들을 감싸서 변경을 감지 (원본 동작은 그대로)
+  const sb2KnownItems = {};
+  function sb2RefreshKnownItems() {
+    MEMBERS.forEach(m => { sb2KnownItems[m.id] = { inv: [...(m.inventory || [])], rooms: [...(m.ownedRooms || [])] }; });
+  }
+  sb2RefreshKnownItems();
+  const sb2OrigSaveMemberStates = saveMemberStates;
+  saveMemberStates = function () {
+    sb2OrigSaveMemberStates();
+    if (!sb2Ready) { sb2RefreshKnownItems(); return; }
+    // 남에게 새로 생긴 아이템 = 선물로 보고 그 사람 행에 아이템만 더함
+    MEMBERS.forEach(m => {
+      if (m.id === currentUserId) return;
+      const known = sb2KnownItems[m.id] || { inv: [], rooms: [] };
+      (m.inventory || []).filter(id => !known.inv.includes(id)).forEach(id => sb2PushGift(m.id, 'char', id));
+      (m.ownedRooms || []).filter(id => !known.rooms.includes(id)).forEach(id => sb2PushGift(m.id, 'room', id));
+    });
+    sb2RefreshKnownItems();
+    const meta = sb2Meta();
+    meta[currentUserId] = Object.assign({}, meta[currentUserId], { localAt: Date.now() });
+    sb2MetaSave(meta);
+    sb2SchedulePush();
+  };
+  const sb2OrigSaveExhibitionState = saveExhibitionState;
+  saveExhibitionState = function () {
+    sb2OrigSaveExhibitionState();
+    if (!sb2Ready) return;
+    sb2SchedulePush(); // 이름 변경·방명록 포함
+  };
+  const sb2OrigSaveFurnitureState = saveFurnitureState;
+  saveFurnitureState = function (ownerId) { sb2OrigSaveFurnitureState(ownerId); sb2SchedulePush(); };
+  const sb2OrigSaveSunlitGardenState = saveSunlitGardenState;
+  saveSunlitGardenState = function () { sb2OrigSaveSunlitGardenState(); sb2SchedulePush(); };
+  const sb2OrigBotanicalSaveLayout = botanicalSaveLayout;
+  botanicalSaveLayout = function () { sb2OrigBotanicalSaveLayout(); sb2SchedulePush(); };
+  const sb2OrigLoftSaveLayout = loftSaveLayout;
+  loftSaveLayout = function () { sb2OrigLoftSaveLayout(); sb2SchedulePush(); };
+  const sb2OrigOrbSaveLayout = orbSaveLayout;
+  orbSaveLayout = function () { sb2OrigOrbSaveLayout(); sb2SchedulePush(); };
+
+  window.addEventListener('online', () => { if (sb2Ready) sb2FlushQueue(); });
+  setTimeout(() => {
+    sb2SyncFromServer().catch(err => {
+      console.warn('2단계 공유 동기화 실패', err);
+      sb2Ready = true; // 이후 변경은 큐에 쌓아 재시도
+      showToast('포인트·방 공유 연결 실패 — 이 폰 기록으로 열었어요.');
+    });
+  }, 700);
 
   document.getElementById('testResetBtn').addEventListener('click', () => {
     document.getElementById('testResetOverlay').style.display = 'flex';
