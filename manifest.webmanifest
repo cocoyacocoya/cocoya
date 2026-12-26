@@ -32,5 +32,7 @@
       "type": "image/svg+xml",
       "purpose": "maskable"
     }
-  ]
+  ],
+  "id": "./",
+  "prefer_related_applications": false
 }
