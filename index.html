@@ -4,7 +4,7 @@
 
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>test 8.46 - 우리들의 하루 전시회</title>
+  <title>test 8.47 - 우리들의 하루 전시회</title>
   <link rel="manifest" href="manifest.webmanifest" />
   <script>
     // test 8.44: 홈 화면 추가(설치) 프롬프트를 일찍 잡아둠. 웹앱은 위젯을 만들 수 없어 홈 아이콘이 정식 경로.
@@ -1173,13 +1173,13 @@
     .room-controls-row { width: 100%; max-width: 368px; margin-top: 10px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
     .room-hint { color: #b5c4be; font-size: 10px; font-weight: 500; line-height: 1.3; flex: 1; }
     .room-btn-group { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
-    /* test 8.46: 귀여운 룰렛 — 점수 칸이 그려진 바퀴는 고정, 화살표만 돌다 천천히 멈춤 */
+    /* test 8.47: 귀여운 룰렛 — 점수 칸이 그려진 바퀴는 고정, 화살표만 돌다 천천히 멈춤 */
     .room-dice-btn{position:relative;width:48px;height:48px;flex-shrink:0;border:none;background:transparent;cursor:pointer;padding:0;-webkit-tap-highlight-color:transparent}
     .room-dice-btn svg{width:48px;height:48px;display:block;filter:drop-shadow(0 3px 6px rgba(0,0,0,.45))}
     .room-dice-btn.is-done svg{opacity:.55;filter:grayscale(.35) drop-shadow(0 2px 4px rgba(0,0,0,.4))}
     #rouletteArrow{transform:rotate(25.7deg);transform-origin:50px 50px;transition:transform 3.2s cubic-bezier(.08,.72,.08,1)}
-    #roomDiceResult{position:absolute;right:-6px;top:-7px;opacity:0;transition:opacity .8s ease;pointer-events:none;background:linear-gradient(135deg,#f6d58c,#d9a441);color:#3a2703;font-size:10px;font-weight:900;border-radius:999px;padding:1px 6px;display:none;box-shadow:0 2px 8px rgba(0,0,0,.35);z-index:2}
-    #roomDiceResult.show{display:block;opacity:1}
+    #roomDiceResult{position:absolute;right:-6px;top:-7px;opacity:0;visibility:hidden;transition:opacity 1.5s ease,visibility 0s linear 1.5s;pointer-events:none;background:linear-gradient(135deg,#f6d58c,#d9a441);color:#3a2703;font-size:10px;font-weight:900;border-radius:999px;padding:1px 6px;display:block;box-shadow:0 2px 8px rgba(0,0,0,.35);z-index:2}
+    #roomDiceResult.show{opacity:1;visibility:visible;transition:opacity .25s ease}
 .room-rotate-btn { background: rgba(250, 204, 21, 0.18); color: #fde047; border: 1px solid rgba(250, 204, 21, 0.45); border-radius: 999px; padding: 5px 11px; font-family: var(--sans-font); font-size: 10.5px; font-weight: 700; cursor: pointer; }
     .room-rotate-btn:active { transform: scale(0.95); }
     .room-reset-btn { flex-shrink: 0; background: rgba(255, 255, 255, 0.1); color: #f4f4f5; border: 1px solid rgba(255, 255, 255, 0.16); border-radius: 999px; padding: 5px 11px; font-family: var(--sans-font); font-size: 10.5px; font-weight: 700; cursor: pointer; }
@@ -1212,6 +1212,9 @@
     .form-label { font-size: 12px; font-weight: 700; color: #3f3f46; margin: 8px 0 5px; display: block; }
     .form-input { width: 100%; padding: 11px 13px; border-radius: 12px; border: 1px solid #e4e4e7; background: #f4f4f5; color: #18181b; font-size: 13.5px; font-family: var(--sans-font); margin-bottom: 8px; outline: none; }
     .form-input:focus { background: #ffffff; border-color: #18181b; }
+    .my-name-edit-row { display:flex; align-items:stretch; gap:8px; }
+    .my-name-edit-row .form-input { flex:1; min-width:0; margin-bottom:8px; }
+    .my-name-edit-row .primary-btn { width:auto; flex-shrink:0; height:auto; margin-top:0; margin-bottom:8px; padding:0 16px; white-space:nowrap; }
     .char-counter-row { display: flex; justify-content: flex-end; font-size: 11px; font-weight: 600; color: #71717a; margin: -2px 2px 6px; }
     .char-counter-row.limit { color: #18181b; }
     .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin-bottom: 12px; }
@@ -1951,8 +1954,9 @@
     #loginOverlay.pin-skin-mode .login-pin-dot{width:15px;height:15px;border:2px solid rgba(255,255,255,.85);background:rgba(0,0,0,.25);box-shadow:0 0 8px rgba(0,0,0,.5)}
     #loginOverlay.pin-skin-mode .login-pin-dot.filled{background:#ffd97a;border-color:#ffd97a;box-shadow:0 0 14px #ffd97a}
     #loginOverlay.pin-skin-mode .login-pad{position:absolute;inset:0;margin:0;display:block}
-    #loginOverlay.pin-skin-mode .login-pad button{position:absolute;width:17.5%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;border:none;background:transparent;color:transparent;font-size:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
-    #loginOverlay.pin-skin-mode .login-pad button:active{background:radial-gradient(circle at center,rgba(255,224,150,.55) 0 38%,rgba(255,210,110,.18) 52%,transparent 68%);box-shadow:inset 0 0 18px rgba(255,210,110,.55)}
+    #loginOverlay.pin-skin-mode .login-pad button{position:absolute;width:17.5%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;border:none;background:transparent;color:transparent;font-size:0;cursor:pointer;-webkit-tap-highlight-color:transparent;overflow:hidden}
+    /* test 8.47: 빛은 스킨별 숫자 코인 지름(applyPinSkin에서 width 지정) 원 안에만 radial로 채움 */
+    #loginOverlay.pin-skin-mode .login-pad button:active,#loginOverlay.pin-skin-mode .login-pad button.pin-press{background:radial-gradient(circle at center,rgba(255,238,190,.80) 0%,rgba(255,218,130,.58) 52%,rgba(255,202,95,.34) 80%,rgba(255,192,85,.16) 100%);box-shadow:inset 0 0 0 2px rgba(255,232,170,.45),inset 0 0 22px rgba(255,210,110,.65)}
     #loginOverlay.pin-skin-mode .login-pad button.login-pad-util{width:auto;aspect-ratio:auto;height:auto;padding:7px 14px;border-radius:999px;background:rgba(0,0,0,.5);color:#fff;font-size:12.5px;font-weight:700;backdrop-filter:blur(3px)}
     #loginOverlay.pin-skin-mode .login-msg{position:absolute;bottom:9%;left:50%;transform:translateX(-50%);width:88%;background:rgba(0,0,0,.55);color:#fff;border-radius:12px;padding:6px 10px;font-size:12.5px}
     #loginOverlay.pin-skin-mode .login-msg:empty{display:none}
@@ -2351,7 +2355,7 @@
   </main>
 
   <footer class="bottom-bar">
-    <div id="versionBadge" title="테스트">test 8.46</div>
+    <div id="versionBadge" title="테스트">test 8.47</div>
     <button class="upload-btn" id="openUploadBtn">+ 오늘의 작품 출품하기</button>
     <div class="bottom-hint" id="bottomHintText">'인수'님, 작품을 눌러 크게 감상하고, 내 캐릭터는 한줄평, 친구 캐릭터는 방 놀러 가기예요.</div>
   </footer>
@@ -2419,9 +2423,11 @@
     </div>
 
     <label class="form-label" for="myNameInput">이름 변경</label>
-    <input type="text" id="myNameInput" class="form-input" placeholder="새 이름 입력 (최대 6글자)" maxlength="6" />
+    <div class="my-name-edit-row">
+      <input type="text" id="myNameInput" class="form-input" placeholder="새 이름 입력 (최대 6글자)" maxlength="6" enterkeyhint="done" />
+      <button type="button" class="primary-btn" id="saveMyNameBtn">이름 저장하기</button>
+    </div>
     <div class="char-counter-row" id="myNameCounter">0 / 6</div>
-    <button class="primary-btn" id="saveMyNameBtn">이름 저장하기</button>
     <button type="button" class="secondary-btn" id="switchUserBtn">다른 사람으로 들어가기</button>
 
     <div class="my-point-box">
@@ -2631,7 +2637,7 @@
       <div class="admin-header-row">
         <span class="admin-badge">ADMIN</span>
         <div>
-          <h3 class="modal-title">전시회 관리자 설정 <span style="font-size:11px; color:#71717a; font-weight:500;">test 8.46</span></h3>
+          <h3 class="modal-title">전시회 관리자 설정 <span style="font-size:11px; color:#71717a; font-weight:500;">test 8.47</span></h3>
           <div class="modal-sub">프레임·핀조명·글꼴·BGM은 <span id="adminModalDateText" style="text-decoration:underline;"></span> 당일에만 적용됩니다</div>
         </div>
       </div>
@@ -3348,18 +3354,15 @@
   const ACTIVE_MEMBERS = () => MEMBERS.filter(m => !m.disabled);
   const OLD_DEFAULT_NAMES = ['관리자', '친구1', '친구2', '친구3', '친구4'];
   /* test 8.18: 표시 이름/대기중 슬롯은 user_state 블롭의 name/slotOpen이 정본.
-     인수 이름은 인수 고정. 대기중은 slotOpen=true일 때만 일반 멤버(disabled 해제). */
+     대기중은 slotOpen=true일 때만 일반 멤버(disabled 해제). */
   function cleanMemberName(raw) {
     return [...String(raw == null ? '' : raw).replace(/[<>&"'`]/g, '').trim()].slice(0, 6).join('');
   }
   function applyMemberProfile(memberId, profile) {
     const m = MEMBERS.find(x => x.id === memberId);
     if (!m || !profile || typeof profile !== 'object') return;
-    if (m.id === 'insu') m.name = '인수';
-    else {
-      const n = cleanMemberName(profile.name);
-      if (n && !OLD_DEFAULT_NAMES.includes(n)) m.name = n;
-    }
+    const n = cleanMemberName(profile.name);
+    if (n && !OLD_DEFAULT_NAMES.includes(n)) m.name = n; // test 8.47: 관리자도 이름 변경 가능 (기본 인수)
     if (m.id === 'pending' && typeof profile.slotOpen === 'boolean') {
       m.slotOpen = profile.slotOpen;
       m.disabled = !profile.slotOpen;
@@ -3809,7 +3812,6 @@
     if (saved.memberNames && typeof saved.memberNames === 'object') {
       MEMBERS.forEach(m => {
         const n = saved.memberNames[m.id];
-        if (m.id === 'insu') { m.name = '인수'; return; } // 관리자 이름은 인수 고정
         if (typeof n === 'string' && cleanMemberName(n) && !OLD_DEFAULT_NAMES.includes(cleanMemberName(n))) m.name = cleanMemberName(n);
       });
     }
@@ -4854,19 +4856,11 @@
     document.getElementById('myProfileBadge').style.display = curUser.isAdmin ? 'inline-block' : 'none';
     const nameInput = document.getElementById('myNameInput');
     const nameSaveBtn = document.getElementById('saveMyNameBtn');
-    if (curUser.isAdmin) { // 관리자 이름은 인수 고정
-      curUser.name = '인수';
-      nameInput.value = '인수'; nameInput.disabled = true;
-      nameInput.placeholder = '관리자 이름은 인수 고정이에요';
-      if (nameSaveBtn) nameSaveBtn.disabled = true;
-      document.getElementById('myNameCounter').textContent = '';
-    } else {
-      nameInput.disabled = false;
-      nameInput.placeholder = '새 이름 입력 (최대 6글자)';
-      if (nameSaveBtn) nameSaveBtn.disabled = false;
-      nameInput.value = curUser.name;
-      document.getElementById('myNameCounter').textContent = `${[...curUser.name].length} / 6`;
-    }
+    nameInput.disabled = false; // test 8.47: 관리자도 이름 변경 가능
+    nameInput.placeholder = '새 이름 입력 (최대 6글자)';
+    if (nameSaveBtn) nameSaveBtn.disabled = false;
+    nameInput.value = curUser.name;
+    document.getElementById('myNameCounter').textContent = `${[...curUser.name].length} / 6`;
     document.getElementById('switchUserBtn').textContent = curUser.isAdmin ? '다른 사람으로 들어가기' : '로그아웃';
     document.getElementById('myPointVal').innerHTML = `보유 포인트: <span class="points-num">${formatMemberPoints(curUser)}</span>`;
     {
@@ -4886,7 +4880,6 @@
   document.getElementById('closeMyBtn').onclick = () => myModal.classList.remove('open');
   async function saveMyName(keepOpen) {
     const curUser = MEMBERS.find(m => m.id === currentUserId);
-    if (curUser && curUser.isAdmin) { curUser.name = '인수'; showToast('관리자 이름은 인수 고정이에요.'); refreshMyModal(); return; }
     const rawName = document.getElementById('myNameInput').value.trim();
     if ([...rawName].length > 6) { showToast('이름은 최대 6글자까지예요.'); document.getElementById('myNameInput').focus(); return; }
     const newName = cleanMemberName(rawName);
@@ -4901,7 +4894,7 @@
     } else showToast('이름이 변경되었습니다.');
   }
   document.getElementById('saveMyNameBtn').onclick = () => saveMyName(false);
-  document.getElementById('myNameInput').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); saveMyName(true); } });
+  document.getElementById('myNameInput').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); e.target.blur(); saveMyName(true); } }); // 확인/이동: 키보드 내리고 MY에 머무름
   document.getElementById('myNameInput').addEventListener('input', e => { const v = [...e.target.value]; if (v.length > 6) { e.target.value = v.slice(0, 6).join(''); showToast('이름은 최대 6글자까지예요.'); } document.getElementById('myNameCounter').textContent = `${[...e.target.value].length} / 6`; });
 
   // RPG-Style Equipment Window (#equipModal)
@@ -10808,7 +10801,7 @@
     try {
       const data = {};
       BACKUP_KEYS().forEach(k => { data[k] = localStorage.getItem(k); });
-      const payload = { app: '우리들의 하루 전시회', version: 'test 8.46', exportedAt: new Date().toISOString(), data };
+      const payload = { app: '우리들의 하루 전시회', version: 'test 8.47', exportedAt: new Date().toISOString(), data };
       const blob = new Blob([JSON.stringify(payload)], { type: 'application/json' });
       const a = document.createElement('a');
       a.href = URL.createObjectURL(blob);
@@ -11488,7 +11481,7 @@
   };
   let wkxData = null, wkxSelected = 0, wkxTemplateImg = null, wkxToastTimer = null;
 
-  /* test 8.46: 내 방 회전 버튼 왼쪽 룰렛. 점수 칸 바퀴는 고정, 화살표만 돌다 천천히 멈춰 당첨 칸을 가리킴.
+  /* test 8.47: 내 방 회전 버튼 왼쪽 룰렛. 점수 칸 바퀴는 고정, 화살표만 돌다 천천히 멈춰 당첨 칸을 가리킴.
      값 30/50/70/100/150/200/500P, 확률 34/27/18/11/6/3.5/0.5%, 하루 2회(관리자 무제한), 기록은 멤버 diceRolls 배열로 서버 동기화. */
   function diceTodayKey() { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; }
   const ROULETTE_VALUES = [30, 50, 70, 100, 150, 200, 500];
@@ -11535,7 +11528,7 @@
     const res = document.getElementById('roomDiceResult'); if (!res) return;
     res.textContent = '+' + outcome + 'P'; res.dataset.fresh = '1'; res.classList.add('show');
     clearTimeout(rouletteResultTimer);
-    rouletteResultTimer = setTimeout(() => { res.classList.remove('show'); setTimeout(() => { delete res.dataset.fresh; }, 850); }, 1000);
+    rouletteResultTimer = setTimeout(() => { res.classList.remove('show'); setTimeout(() => { delete res.dataset.fresh; }, 1600); }, 1000); // 1초 유지 후 1.5초에 걸쳐 서서히 사라짐
   }
   function rollRoomDice() {
     if (roomDiceRolling) return;
@@ -11577,7 +11570,7 @@
     }, 3250);
   }
   document.getElementById('roomDiceBtn').addEventListener('click', rollRoomDice);
-  window.__rollRoomDice = rollRoomDice; window.__updateRoomDice = updateRoomDice;
+  window.__rollRoomDice = rollRoomDice; window.__showRouletteResult = showRouletteResult; window.__updateRoomDice = updateRoomDice;
   function weeklyData() {
     const memberId = loginUserId || currentUserId;
     const me = MEMBERS.find(m => m.id === memberId) || MEMBERS[0];
@@ -13102,7 +13095,7 @@
   }
   function applyLanguage() {
     document.documentElement.lang = currentLang === 'ja' ? 'ja' : 'ko';
-    document.title = currentLang === 'ja' ? 'test 8.46 - 私たちの一日展覧会' : 'test 8.46 - 우리들의 하루 전시회';
+    document.title = currentLang === 'ja' ? 'test 8.47 - 私たちの一日展覧会' : 'test 8.47 - 우리들의 하루 전시회';
     document.getElementById('langModalTitle').textContent = currentLang === 'ja' ? '言語選択' : '언어 선택';
     document.getElementById('langKoBtn').classList.toggle('selected', currentLang === 'ko');
     document.getElementById('langJaBtn').classList.toggle('selected', currentLang === 'ja');
@@ -13720,7 +13713,6 @@
   }
   async function sb2MergeMemberProfile(memberId, patch, opts) {
     opts = opts || {};
-    if (memberId === 'insu') return false; // 관리자 이름 인수 고정
     const at = opts.at || Date.now();
     const cleanPatch = {};
     if (patch && patch.name !== undefined) {
@@ -14390,6 +14382,8 @@
       b.textContent = k === 'clear' ? loginT('지우기','クリア') : k === 'back' ? '⌫' : k;
       if (k === 'clear' || k === 'back') b.className = 'login-pad-util';
       b.dataset.pinKey = k;
+      b.addEventListener('pointerdown', () => b.classList.add('pin-press'));
+      ['pointerup','pointerleave','pointercancel'].forEach(ev => b.addEventListener(ev, () => setTimeout(() => b.classList.remove('pin-press'), 160)));
       b.onclick = () => pinPress(k);
       pad.appendChild(b);
     });
@@ -14429,7 +14423,7 @@
     else afterSync();
   }
   // 관리자 설정: 멤버 관리 (이름 편집 / 대기중 열기·닫기 / 개별 초기화 / 포인트 지급 / PIN 초기화)
-  // 관리자는 인수 고정. 대기중은 닫혀 있을 때 이름+열기만, 열리면 일반 멤버와 같은 버튼.
+  // 대기중은 닫혀 있을 때 이름+열기만, 열리면 일반 멤버와 같은 버튼.
   async function adminGivePoints(member, amount) {
     const server = await sb2FetchRow(member.id);
     let blob, newPoints;
@@ -14546,7 +14540,7 @@
     if (loginUserId !== 'insu') return;
     const sec = document.createElement('div');
     sec.innerHTML = `<div class="form-label" style="margin-top:14px;">${loginT('멤버 관리','メンバー管理')}</div>
-      <div style="font-size:11.5px;color:#71717a;line-height:1.5;">${loginT('이름은 최대 6글자까지 바꿀 수 있어요 (인수는 고정). 대기중을 열면 일반 멤버처럼 입장할 수 있고, 닫으면 기록은 그대로 둔 채 다음 입장부터 막혀요. 개별 초기화는 그 멤버의 작품·포인트·구매·방·방명록·PIN까지 전부 지워요. 포인트는 원하는 만큼 줄 수 있어요 (마이너스로 빼기도 가능).','名前は最大6文字まで変えられます（インスは固定）。待機中を開くと通常メンバーとして入場でき、閉じると記録はそのままで次回入場から止まります。個別リセットはそのメンバーの作品・ポイント・購入・部屋・芳名録・PINまで全部消します。ポイントは好きなだけ渡せます（マイナスで減らすことも可能）。')}</div>`;
+      <div style="font-size:11.5px;color:#71717a;line-height:1.5;">${loginT('이름은 최대 6글자까지 바꿀 수 있어요. 대기중을 열면 일반 멤버처럼 입장할 수 있고, 닫으면 기록은 그대로 둔 채 다음 입장부터 막혀요. 개별 초기화는 그 멤버의 작품·포인트·구매·방·방명록·PIN까지 전부 지워요. 포인트는 원하는 만큼 줄 수 있어요 (마이너스로 빼기도 가능).','名前は最大6文字まで変えられます。待機中を開くと通常メンバーとして入場でき、閉じると記録はそのままで次回入場から止まります。個別リセットはそのメンバーの作品・ポイント・購入・部屋・芳名録・PINまで全部消します。ポイントは好きなだけ渡せます（マイナスで減らすことも可能）。')}</div>`;
     MEMBERS.forEach(m => {
       const isAdminRow = m.id === 'insu';
       const isPendingRow = m.id === 'pending';
@@ -14573,8 +14567,8 @@
 
       const nameBtn = document.createElement('button');
       nameBtn.type = 'button'; nameBtn.textContent = loginT('이름','名前');
-      nameBtn.dataset.adminRename = m.id; nameBtn.disabled = isAdminRow;
-      nameBtn.title = isAdminRow ? loginT('관리자 이름은 인수 고정이에요','管理者の名前はインス固定です') : loginT('이름 변경','名前変更');
+      nameBtn.dataset.adminRename = m.id;
+      nameBtn.title = loginT('이름 변경','名前変更');
       btns.appendChild(nameBtn);
 
       let slotBtn = null;
@@ -14610,15 +14604,13 @@
       const nameInput = document.createElement('input');
       nameInput.type = 'text'; nameInput.maxLength = 6; nameInput.value = m.name;
       nameInput.placeholder = loginT('새 이름 (최대 6글자)','新しい名前（最大6文字）');
-      nameInput.dataset.adminNameInput = m.id; nameInput.disabled = isAdminRow;
+      nameInput.dataset.adminNameInput = m.id;
       const nameSaveBtn = document.createElement('button');
       nameSaveBtn.type = 'button'; nameSaveBtn.textContent = loginT('이름 저장','名前を保存');
-      nameSaveBtn.dataset.adminNameSave = m.id; nameSaveBtn.disabled = isAdminRow;
+      nameSaveBtn.dataset.adminNameSave = m.id;
       const nameHint = document.createElement('span');
       nameHint.className = 'admin-name-hint';
-      nameHint.textContent = isAdminRow
-        ? loginT('인수 고정','インス固定')
-        : loginT('최대 6글자','最大6文字');
+      nameHint.textContent = loginT('최대 6글자','最大6文字');
       namePanel.append(nameInput, nameSaveBtn, nameHint);
       sec.appendChild(namePanel);
       nameBtn.onclick = () => {
@@ -14627,7 +14619,6 @@
         if (opening) { namePanel.classList.add('open'); nameInput.focus(); nameInput.select(); }
       };
       const saveName = async () => {
-        if (isAdminRow) return;
         const raw = nameInput.value.trim();
         if ([...raw].length > 6) { showToast(loginT('이름은 최대 6글자까지예요.','名前は最大6文字までです。')); nameInput.focus(); return; }
         const newName = cleanMemberName(raw);
@@ -15015,13 +15006,13 @@
 
   /* PIN 스킨: 이미지 숫자 위치(%)에 투명 버튼 정렬 */
   const PIN_SKINS = [
-    { id: 'egypt', dots: 36.6, dotXs: [37.7, 45.7, 54.1, 62.1], rows: [47, 60, 73, 86.5], xs: [27, 50, 73] },
-    { id: 'maya', dots: 36.7, dotXs: [38.0, 46.0, 54.0, 62.0], rows: [49, 62, 75, 88], xs: [27, 50, 73] },
-    { id: 'gallery', dots: 27.8, dotXs: [38.3, 46.1, 53.9, 61.7], rows: [40, 55.4, 70.8, 83.9], xs: [27, 50, 73] },
-    { id: 'map', dots: 27.3, dotXs: [36.8, 45.6, 54.4, 63.2], rows: [42.4, 57.8, 73.2, 88], xs: [27, 50, 73] },
-    { id: 'steam', dots: 29.1, dotXs: [36.9, 45.6, 54.3, 63.1], rows: [44.1, 59.6, 75, 87.4], xs: [27, 50, 73] },
-    { id: 'pixel', dots: 29, dotXs: [35.2, 45.1, 54.9, 64.9], rows: [46.6, 61.4, 76.3, 90.6], xs: [27, 50, 73] },
-    { id: 'star', dots: 28.0, dotXs: [38.0, 46.1, 54.0, 61.9], rows: [42.6, 56.6, 70.6, 85.1], xs: [26.7, 50, 73.3] }
+    { id: 'egypt', coin: 19.6, dots: 36.6, dotXs: [37.7, 45.7, 54.1, 62.1], rows: [50, 63, 75.5, 88], xs: [27, 50, 73] },
+    { id: 'maya', coin: 19.0, dots: 36.7, dotXs: [38.0, 46.0, 54.0, 62.0], rows: [50, 62.5, 75, 87.5], xs: [27, 50, 73] },
+    { id: 'gallery', coin: 17.3, dots: 27.8, dotXs: [38.3, 46.1, 53.9, 61.7], rows: [41.5, 56, 70.5, 85], xs: [27, 50, 73] },
+    { id: 'map', coin: 21.5, dots: 27.3, dotXs: [36.8, 45.6, 54.4, 63.2], rows: [42.7, 55.8, 69.7, 85.5], xs: [27, 50, 73] },
+    { id: 'steam', coin: 21.0, dots: 29.1, dotXs: [36.9, 45.6, 54.3, 63.1], rows: [42.5, 57, 71.5, 85], xs: [27, 50, 73] },
+    { id: 'pixel', coin: 22.0, radius: '16%', dots: 29, dotXs: [35.2, 45.1, 54.9, 64.9], rows: [44, 58.5, 72.5, 86.5], xs: [27, 50, 73] },
+    { id: 'star', coin: 16.2, dots: 28.0, dotXs: [38.0, 46.1, 54.0, 61.9], rows: [42, 56, 70, 84.5], xs: [26.7, 50, 73.3] }
   ];
   let pinSkin = null;
   function applyPinSkin() {
@@ -15039,7 +15030,7 @@
     const pos = { '1': [0,0],'2':[1,0],'3':[2,0],'4':[0,1],'5':[1,1],'6':[2,1],'7':[0,2],'8':[1,2],'9':[2,2],'0':[1,3] };
     document.querySelectorAll('#loginPad button').forEach(b => {
       const k = b.dataset.pinKey;
-      if (pos[k]) { b.style.left = pinSkin.xs[pos[k][0]] + '%'; b.style.top = pinSkin.rows[pos[k][1]] + '%'; }
+      if (pos[k]) { b.style.left = pinSkin.xs[pos[k][0]] + '%'; b.style.top = pinSkin.rows[pos[k][1]] + '%'; b.style.width = pinSkin.coin + '%'; b.style.borderRadius = pinSkin.radius || '50%'; }
       else if (k === 'clear') { b.style.left = '18%'; b.style.top = pinSkin.rows[3] + '%'; }
       else if (k === 'back') { b.style.left = '82%'; b.style.top = pinSkin.rows[3] + '%'; }
     });
