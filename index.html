@@ -4,7 +4,7 @@
 
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>test 8.52 - 우리들의 하루 전시회</title>
+  <title>test 8.53 - 우리들의 하루 전시회</title>
   <link rel="manifest" href="manifest.webmanifest" />
   <script>
     // test 8.44: 홈 화면 추가(설치) 프롬프트를 일찍 잡아둠. 웹앱은 위젯을 만들 수 없어 홈 아이콘이 정식 경로.
@@ -2292,7 +2292,7 @@
   </main>
 
   <footer class="bottom-bar">
-    <div id="versionBadge" title="테스트">test 8.52</div>
+    <div id="versionBadge" title="테스트">test 8.53</div>
     <button class="upload-btn" id="openUploadBtn">+ 오늘의 작품 출품하기</button>
     <div class="bottom-hint" id="bottomHintText">'인수'님, 작품을 눌러 크게 감상하고, 내 캐릭터는 한줄평, 친구 캐릭터는 방 놀러 가기예요.</div>
   </footer>
@@ -2574,7 +2574,7 @@
       <div class="admin-header-row">
         <span class="admin-badge">ADMIN</span>
         <div>
-          <h3 class="modal-title">전시회 관리자 설정 <span style="font-size:11px; color:#71717a; font-weight:500;">test 8.52</span></h3>
+          <h3 class="modal-title">전시회 관리자 설정 <span style="font-size:11px; color:#71717a; font-weight:500;">test 8.53</span></h3>
           <div class="modal-sub">프레임·핀조명·글꼴·BGM은 <span id="adminModalDateText" style="text-decoration:underline;"></span> 당일에만 적용됩니다</div>
         </div>
       </div>
@@ -3319,6 +3319,13 @@
       m.disabled = !profile.slotOpen;
     }
     if (Number.isFinite(profile.profileUpdatedAt)) m._profileUpdatedAt = profile.profileUpdatedAt;
+    // test 8.53: 언어는 사람별 고정 (user_state member.lang). 오래된 값으로 되돌리지 않음
+    const langRaw = profile.lang || (profile.member && profile.member.lang);
+    const langAt = Number.isFinite(profile.langUpdatedAt) ? profile.langUpdatedAt
+      : (profile.member && Number.isFinite(profile.member.langUpdatedAt) ? profile.member.langUpdatedAt : 0);
+    if ((langRaw === 'ko' || langRaw === 'ja') && langAt >= (m._langUpdatedAt || 0)) {
+      m.lang = langRaw; m._langUpdatedAt = langAt;
+    }
   }
 
   function formatMemberPoints(member) {
@@ -3373,6 +3380,8 @@
         m.visitDays = Array.isArray(s.visitDays) ? [...new Set(s.visitDays.filter(d => typeof d === 'string'))] : [];
         m.visitClaimed = Array.isArray(s.visitClaimed) ? [...new Set(s.visitClaimed.map(Number).filter(n => Number.isFinite(n)))] : [];
         m.tutorialDone = s.tutorialDone === true ? true : (s.tutorialDone === false ? false : undefined); // test 8.29: 멤버별 튜토리얼 완료 여부
+        m.lang = (s.lang === 'ko' || s.lang === 'ja') ? s.lang : undefined; // test 8.53: 사람별 언어
+        m._langUpdatedAt = Number.isFinite(s.langUpdatedAt) ? s.langUpdatedAt : 0;
         m.notifications = Array.isArray(s.notifications) ? s.notifications.slice(-30) : [];
         m.pendingGifts = Array.isArray(s.pendingGifts) ? s.pendingGifts : [];
         m.claimedGiftIds = Array.isArray(s.claimedGiftIds) ? s.claimedGiftIds : [];
@@ -3412,6 +3421,8 @@
           visitDays: m.visitDays || [],
           visitClaimed: m.visitClaimed || [],
           tutorialDone: m.tutorialDone === true ? true : (m.tutorialDone === false ? false : undefined),
+          lang: (m.lang === 'ko' || m.lang === 'ja') ? m.lang : undefined,
+          langUpdatedAt: m._langUpdatedAt || undefined,
           notifications: (m.notifications || []).slice(-30),
           pendingGifts: m.pendingGifts || [],
           claimedGiftIds: m.claimedGiftIds || [],
@@ -10761,7 +10772,7 @@
     try {
       const data = {};
       BACKUP_KEYS().forEach(k => { data[k] = localStorage.getItem(k); });
-      const payload = { app: '우리들의 하루 전시회', version: 'test 8.52', exportedAt: new Date().toISOString(), data };
+      const payload = { app: '우리들의 하루 전시회', version: 'test 8.53', exportedAt: new Date().toISOString(), data };
       const blob = new Blob([JSON.stringify(payload)], { type: 'application/json' });
       const a = document.createElement('a');
       a.href = URL.createObjectURL(blob);
@@ -13089,15 +13100,13 @@
   }
   function applyLanguage() {
     document.documentElement.lang = currentLang === 'ja' ? 'ja' : 'ko';
-    document.title = currentLang === 'ja' ? 'test 8.52 - 私たちの一日展覧会' : 'test 8.52 - 우리들의 하루 전시회';
+    document.title = currentLang === 'ja' ? 'test 8.53 - 私たちの一日展覧会' : 'test 8.53 - 우리들의 하루 전시회';
     document.getElementById('langModalTitle').textContent = currentLang === 'ja' ? '言語選択' : '언어 선택';
     document.getElementById('langKoBtn').classList.toggle('selected', currentLang === 'ko');
     document.getElementById('langJaBtn').classList.toggle('selected', currentLang === 'ja');
     translateNode(document.body);
   }
-  function setLanguage(lang) {
-    currentLang = lang;
-    try { localStorage.setItem('daily_exhibition_lang', lang); } catch (err) {}
+  function refreshLanguageUI() {
     applyLanguage();
     document.getElementById('visitRewardOverlay').classList.remove('open');
     if (typeof updateTodayChecklist === 'function') updateTodayChecklist();
@@ -13107,6 +13116,33 @@
     if (document.getElementById('weeklyOverlay').classList.contains('open') && typeof renderWeeklyCard === 'function') renderWeeklyCard();
     if (typeof renderAll === 'function') renderAll();
     applyLanguage();
+  }
+  // test 8.53: 로그인한 사람의 언어를 자동 적용 (기기 localStorage는 로그인 전 폴백일 뿐)
+  function applyMemberLanguage(memberId) {
+    const m = MEMBERS.find(x => x.id === memberId);
+    if (!m || (m.lang !== 'ko' && m.lang !== 'ja')) return false;
+    try { localStorage.setItem('daily_exhibition_lang', m.lang); } catch (err) {}
+    if (currentLang === m.lang) { applyLanguage(); return true; }
+    currentLang = m.lang;
+    refreshLanguageUI();
+    return true;
+  }
+  window.__applyMemberLanguage = applyMemberLanguage;
+  function setLanguage(lang) {
+    if (lang !== 'ko' && lang !== 'ja') return;
+    currentLang = lang;
+    try { localStorage.setItem('daily_exhibition_lang', lang); } catch (err) {}
+    // 본인 기록(user_state member.lang)에 저장 — 튜토리얼 끝 언어 선택도 이 경로
+    const meM = MEMBERS.find(x => x.id === loginUserId);
+    if (meM) {
+      const at = Date.now();
+      meM.lang = lang; meM._langUpdatedAt = at;
+      saveMemberStates();
+      if (window.__sb2MergeMemberProfile) {
+        window.__sb2MergeMemberProfile(loginUserId, { lang }, { at }).catch(() => {});
+      }
+    }
+    refreshLanguageUI();
     const lm = document.getElementById('langModal'); delete lm.dataset.required;
     document.getElementById('closeLangBtn').style.display = '';
     lm.classList.remove('open');
@@ -13606,6 +13642,8 @@
       visitDays: m.visitDays || [],
       visitClaimed: m.visitClaimed || [],
       tutorialDone: m.tutorialDone === true ? true : (m.tutorialDone === false ? false : undefined),
+      lang: (m.lang === 'ko' || m.lang === 'ja') ? m.lang : undefined,
+      langUpdatedAt: m._langUpdatedAt || undefined,
       notifications: (m.notifications || []).slice(-30),
       pendingGifts: m.pendingGifts || [],
       claimedGiftIds: m.claimedGiftIds || [],
@@ -13648,6 +13686,7 @@
     if (Array.isArray(mb.visitDays) && mb.visitDays.length) return false;
     if (Array.isArray(mb.visitClaimed) && mb.visitClaimed.length) return false;
     if (mb.tutorialDone === true) return false; // 튜토리얼 완료 기록은 서버에 남겨 다른 폰에서도 다시 안 뜨게
+    if (mb.lang === 'ko' || mb.lang === 'ja') return false; // test 8.53: 언어 선택도 서버에 남김
     if (blob.layouts && Object.keys(blob.layouts).length) return false;
     return true;
   }
@@ -13673,16 +13712,25 @@
       (mb.inventory || []).forEach(id => { if (!m.inventory.includes(id)) m.inventory.push(id); });
       (mb.ownedRooms || []).forEach(id => { if (!m.ownedRooms.includes(id)) m.ownedRooms.push(id); });
       if (Number.isFinite(mb.pointsDelta) && mb.pointsDelta) m.points = Math.max(0, (Number.isFinite(m.points) ? m.points : 1000) + mb.pointsDelta);
+      if ((mb.lang === 'ko' || mb.lang === 'ja') && (mb.langUpdatedAt || 0) >= (m._langUpdatedAt || 0)) {
+        m.lang = mb.lang; m._langUpdatedAt = mb.langUpdatedAt || 0;
+      }
       sb2OrigSaveMemberStates();
+      if (memberId === loginUserId) applyMemberLanguage(memberId);
       try { sb2OrigSaveExhibitionState(); } catch (e) {} // 이름 로컬 보관
       return;
     }
     if (blob.member && (blob.member.points === 100 || blob.member.points === 200) && sb2IsDefaultBlob(memberId, blob)) blob.member.points = 1000; // test 8.44: 손대지 않은 기본 기록만 1000으로, 기존 기록은 그대로
     if (blob.member) {
+      // 아직 서버에 못 올린 최신 언어 선택은 옛 서버 기록으로 지우지 않음
+      if ((m.lang === 'ko' || m.lang === 'ja') && (m._langUpdatedAt || 0) > (blob.member.langUpdatedAt || 0)) {
+        blob.member.lang = m.lang; blob.member.langUpdatedAt = m._langUpdatedAt;
+      }
       const payload = sb2ReadDict(USER_STATE_KEY);
       payload[memberId] = blob.member;
       try { localStorage.setItem(USER_STATE_KEY, JSON.stringify(payload)); } catch (e) {}
       loadMemberStates();
+      if (memberId === loginUserId) applyMemberLanguage(memberId);
     }
     if (blob.layouts) {
       Object.keys(SB2_LAYOUT_KEYS).forEach(k => {
@@ -13716,6 +13764,7 @@
     if(Number.isFinite(lm.points)&&Number.isFinite(sm.points)) sm.points=Math.max(lm.points,sm.points);
     sm.pointLog=Object.assign({},sm.pointLog||{},lm.pointLog||{});
     if(lm.tutorialDone===true) sm.tutorialDone=true;
+    if((lm.lang==='ko'||lm.lang==='ja') && (lm.langUpdatedAt||0)>=(sm.langUpdatedAt||0)){ sm.lang=lm.lang; sm.langUpdatedAt=lm.langUpdatedAt||0; }
     // 장착/배치: 이 기기 최신 조작 우선, 서버에만 있는 키는 보존
     sm.equipped=Object.assign({},sm.equipped||{},lm.equipped||{});
     sm.roomEquipped=Object.assign({},sm.roomEquipped||{},lm.roomEquipped||{});
@@ -13749,6 +13798,15 @@
         if (serverName && !OLD_DEFAULT_NAMES.includes(serverName)) blob.name = serverName;
         if (memberId === 'pending' && typeof server.state.slotOpen === 'boolean') blob.slotOpen = server.state.slotOpen;
         if (Number.isFinite(server.state.profileUpdatedAt)) blob.profileUpdatedAt = server.state.profileUpdatedAt;
+        // 언어: 서버가 더 최신이거나 로컬에 없으면 서버 값 유지 (기기 언어로 덮지 않음)
+        const _sLang = server.state.member && server.state.member.lang;
+        const _sLangAt = (server.state.member && server.state.member.langUpdatedAt) || 0;
+        if ((_sLang === 'ko' || _sLang === 'ja') && (_sLangAt > (blob.member.langUpdatedAt || 0) || !blob.member.lang)) {
+          blob.member.lang = _sLang; blob.member.langUpdatedAt = _sLangAt || undefined;
+          const _lm = MEMBERS.find(x => x.id === memberId);
+          if (_lm) { _lm.lang = _sLang; _lm._langUpdatedAt = _sLangAt; }
+          if (memberId === loginUserId) applyMemberLanguage(memberId);
+        }
         if (server.state.member) {
           blob.member.notifications = mergeNotifs(blob.member.notifications, server.state.member.notifications);
           blob.member.pendingGifts = mergePendingGifts(blob.member.pendingGifts, server.state.member.pendingGifts, [...(blob.member.claimedGiftIds||[]), ...((server.state.member||{}).claimedGiftIds||[])]);
@@ -13833,19 +13891,23 @@
      서버 행을 읽어 name/slotOpen만 바꾸고 다시 올림 — 포인트/아이템/방은 건드리지 않음.
      행이 없으면 giftOnly 행을 만들어 첫 입장 때 기본 1000P 기록과 합쳐짐.
      실패하면 큐에 쌓아 온라인 복귀/다음 동기화 때 재시도 (편집 시각 기준 마지막 저장이 이김). */
-  function sb2EnqueueProfile(memberId, patch, at) {
+  function sb2EnqueueProfile(memberId, patch, at, adoptOnly) {
     const q = sb2Queue();
     const prev = q.find(j => j.type === 'memberProfile' && j.key === memberId);
     const merged = Object.assign({}, prev && prev.patch, patch);
-    sb2QueueSave(q.filter(j => !(j.type === 'memberProfile' && j.key === memberId))
-      .concat([{ type: 'memberProfile', key: memberId, patch: merged, at: Math.max(at || 0, (prev && prev.at) || 0) || Date.now() }]));
+    const job = { type: 'memberProfile', key: memberId, patch: merged, at: Math.max(at || 0, (prev && prev.at) || 0) || Date.now() };
+    // 언어 채택(adoptOnly)은 재시도 때도 서버에 이미 있는 언어를 덮지 않음.
+    // 명시적 언어 변경이 섞이면 adoptOnly 해제.
+    if (adoptOnly && !(prev && prev.patch && prev.patch.lang && !prev.adoptOnly)) job.adoptOnly = true;
+    else if (prev && prev.adoptOnly && !(patch && patch.lang && !adoptOnly)) job.adoptOnly = true;
+    sb2QueueSave(q.filter(j => !(j.type === 'memberProfile' && j.key === memberId)).concat([job]));
   }
   function sb2ReapplyQueuedProfiles() {
     sb2Queue().filter(j => j.type === 'memberProfile').forEach(j => applyMemberProfile(j.key, j.patch || {}));
   }
   async function sb2MergeMemberProfile(memberId, patch, opts) {
     opts = opts || {};
-    const at = opts.at || Date.now();
+    const at = Number.isFinite(opts.at) ? opts.at : Date.now();
     const cleanPatch = {};
     if (patch && patch.name !== undefined) {
       const n = cleanMemberName(patch.name);
@@ -13853,6 +13915,7 @@
       cleanPatch.name = n;
     }
     if (memberId === 'pending' && patch && typeof patch.slotOpen === 'boolean') cleanPatch.slotOpen = patch.slotOpen;
+    if (patch && (patch.lang === 'ko' || patch.lang === 'ja')) cleanPatch.lang = patch.lang;
     if (!Object.keys(cleanPatch).length) return false;
     try {
       const server = await sb2FetchRow(memberId);
@@ -13866,9 +13929,28 @@
         try { sb2OrigSaveExhibitionState(); } catch (e) {}
         return true;
       }
+      // 언어 채택: 서버에 이미 언어가 있으면 그쪽이 정본 (기기 언어로 덮지 않음)
+      const _srvLang = blob.member && blob.member.lang;
+      const _srvLangAt = (blob.member && blob.member.langUpdatedAt) || 0;
+      if (cleanPatch.lang !== undefined && (_srvLang === 'ko' || _srvLang === 'ja') &&
+          (opts.adoptOnly || (opts.fromQueue && _srvLangAt > at))) {
+        applyMemberProfile(memberId, blob);
+        if (memberId === loginUserId) applyMemberLanguage(memberId);
+        if (cleanPatch.name === undefined && cleanPatch.slotOpen === undefined) {
+          sb2Dequeue('memberProfile', memberId);
+          sb2OrigSaveMemberStates();
+          return true;
+        }
+        delete cleanPatch.lang;
+      }
       if (cleanPatch.name !== undefined) blob.name = cleanPatch.name;
       if (cleanPatch.slotOpen !== undefined) blob.slotOpen = cleanPatch.slotOpen;
-      blob.profileUpdatedAt = at;
+      if (cleanPatch.lang !== undefined) {
+        blob.member = blob.member || {};
+        blob.member.lang = cleanPatch.lang;
+        blob.member.langUpdatedAt = at;
+      }
+      if (cleanPatch.name !== undefined || cleanPatch.slotOpen !== undefined) blob.profileUpdatedAt = at;
       const res = await sbFetch('/rest/v1/user_state?on_conflict=user_id', {
         method: 'POST',
         headers: sbHeaders({ Prefer: 'resolution=merge-duplicates,return=representation' }),
@@ -13876,6 +13958,7 @@
       });
       const rows = await res.json().catch(() => []);
       applyMemberProfile(memberId, blob);
+      sb2OrigSaveMemberStates();
       const meta = sb2Meta();
       meta[memberId] = Object.assign({}, meta[memberId], {
         hash: sb2Hash(JSON.stringify(sb2BuildBlob(memberId))),
@@ -13887,8 +13970,8 @@
       return true;
     } catch (err) {
       console.warn('이름/슬롯 공유 저장 실패', err);
-      applyMemberProfile(memberId, cleanPatch); // 이 폰에는 반영, 서버는 재시도로
-      sb2EnqueueProfile(memberId, cleanPatch, at);
+      applyMemberProfile(memberId, Object.assign({}, cleanPatch, { langUpdatedAt: at })); // 이 폰에는 반영, 서버는 재시도로
+      sb2EnqueueProfile(memberId, cleanPatch, at, !!opts.adoptOnly);
       try { sb2OrigSaveExhibitionState(); } catch (e) {}
       return false;
     }
@@ -13923,6 +14006,7 @@
         ? `${m.slotOpen ? '열림' : '닫힘'} · ${ptsText}` : ptsText;
     });
     try { sb2OrigSaveExhibitionState(); } catch (e) {}
+    if (loginUserId) applyMemberLanguage(loginUserId);
     if (document.getElementById('loginOverlay').classList.contains('open') &&
         typeof renderLoginNames === 'function') renderLoginNames();
     return true;
@@ -13971,7 +14055,7 @@
       if (job.type === 'userState') await sb2PushMember(job.key, { localNewer: true, quiet: true });
       else if (job.type === 'gift') await sb2PushGift(job.memberId, job.kind, job.itemId);
       else if (job.type === 'guestbook') await sb2PushGuestbook(job.entry);
-      else if (job.type === 'memberProfile') await sb2MergeMemberProfile(job.key, job.patch, { at: job.at, fromQueue: true });
+      else if (job.type === 'memberProfile') await sb2MergeMemberProfile(job.key, job.patch, { at: job.at, fromQueue: true, adoptOnly: !!job.adoptOnly });
     }
   }
 
@@ -14023,6 +14107,7 @@
     });
 
     sb2Ready = true;
+    if (loginUserId) applyMemberLanguage(loginUserId);
     sb2RefreshKnownItems();
     sb2OrigSaveExhibitionState();
     if (document.getElementById('loginOverlay').classList.contains('open') &&
@@ -14542,6 +14627,19 @@
     try { localStorage.setItem(LOGIN_KEY, userId); } catch (err) {}
     currentUserId = userId;
     roomOwnerId = userId;
+    // test 8.53: 언어는 사람별 고정. 저장된 언어가 있으면 자동 적용,
+    // 없으면(기존 멤버) 지금 기기 언어를 한 번만 채택해 본인 기록에 저장.
+    // 채택 시각 0 = 서버에 이미 언어가 있으면 그쪽이 이김 (덮어쓰기 방지).
+    if (target.lang === 'ko' || target.lang === 'ja') {
+      applyMemberLanguage(userId);
+    } else {
+      target.lang = currentLang; target._langUpdatedAt = 0;
+      saveMemberStates();
+      if (window.__sb2MergeMemberProfile) {
+        window.__sb2MergeMemberProfile(userId, { lang: currentLang }, { at: 0, adoptOnly: true })
+          .then(() => applyMemberLanguage(userId)).catch(() => {});
+      }
+    }
     hideLogin();
     pendingWelcomeToast = memberDisplayName(userId) + loginT('님, 어서 오세요!','さん、ようこそ！');
     showGuide(); // test 8.29: 안내 화면 먼저, 무거운 렌더/동기화는 뒤에서
@@ -14552,7 +14650,7 @@
       renderAll();
     });
     // 로그인 전에 동기화가 끝났으면 본인 기록을 다시 맞춰 claim (왕관 지급은 동기화 뒤에)
-    const afterSync = () => { const _m = MEMBERS.find(x => x.id === userId); if (_m && _m.tutorialDone === true) grantTutorialCrown(); recordVisitDay(userId); renderAll(); };
+    const afterSync = () => { const _m = MEMBERS.find(x => x.id === userId); if (_m && _m.tutorialDone === true) grantTutorialCrown(); applyMemberLanguage(userId); recordVisitDay(userId); renderAll(); };
     if (typeof sb2SyncFromServer === 'function') sb2SyncFromServer().then(afterSync).catch(err => { console.warn('로그인 후 동기화 실패', err); afterSync(); });
     else afterSync();
   }
@@ -14652,6 +14750,7 @@
     if (id === 'pending') { member.slotOpen = keepSlotOpen; member.disabled = !keepSlotOpen; }
     member.points = 1000; // test 8.44: 개별 초기화 후 시작 포인트 1000
     member.pointLog = {}; member.visitDays = []; member.visitClaimed = []; member.tutorialDone = false; // 다음 입장 때 튜토리얼 다시
+    member.lang = undefined; member._langUpdatedAt = 0; // 언어 선택도 초기화 (튜토리얼 끝에서 다시 선택)
     member.inventory = [];
     member.equipped = { head: null, body: null, legs: null, shoes: null, acc: null, effect: null };
     member.ownedRooms = [...DEFAULT_OWNED_ROOM_ITEMS];
