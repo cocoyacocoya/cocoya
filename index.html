@@ -4,7 +4,7 @@
 
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>test 8.59 - 우리들의 하루 전시회</title>
+  <title>test 8.60 - 우리들의 하루 전시회</title>
   <link rel="manifest" href="manifest.webmanifest" />
   <script>
     // test 8.44: 홈 화면 추가(설치) 프롬프트를 일찍 잡아둠. 웹앱은 위젯을 만들 수 없어 홈 아이콘이 정식 경로.
@@ -2308,7 +2308,7 @@
   </main>
 
   <footer class="bottom-bar">
-    <div id="versionBadge" title="테스트">test 8.59</div>
+    <div id="versionBadge" title="테스트">test 8.60</div>
     <button class="upload-btn" id="openUploadBtn">+ 오늘의 작품 출품하기</button>
     <div class="bottom-hint" id="bottomHintText">'인수'님, 작품을 눌러 크게 감상하고, 내 캐릭터는 한줄평, 친구 캐릭터는 방 놀러 가기예요.</div>
   </footer>
@@ -2590,7 +2590,7 @@
       <div class="admin-header-row">
         <span class="admin-badge">ADMIN</span>
         <div>
-          <h3 class="modal-title">전시회 관리자 설정 <span style="font-size:11px; color:#71717a; font-weight:500;">test 8.59</span></h3>
+          <h3 class="modal-title">전시회 관리자 설정 <span style="font-size:11px; color:#71717a; font-weight:500;">test 8.60</span></h3>
           <div class="modal-sub">프레임·핀조명·글꼴·BGM은 <span id="adminModalDateText" style="text-decoration:underline;"></span> 당일에만 적용됩니다</div>
         </div>
       </div>
@@ -10842,7 +10842,7 @@
     try {
       const data = {};
       BACKUP_KEYS().forEach(k => { data[k] = localStorage.getItem(k); });
-      const payload = { app: '우리들의 하루 전시회', version: 'test 8.59', exportedAt: new Date().toISOString(), data };
+      const payload = { app: '우리들의 하루 전시회', version: 'test 8.60', exportedAt: new Date().toISOString(), data };
       const blob = new Blob([JSON.stringify(payload)], { type: 'application/json' });
       const a = document.createElement('a');
       a.href = URL.createObjectURL(blob);
@@ -13174,7 +13174,7 @@
   }
   function applyLanguage() {
     document.documentElement.lang = currentLang === 'ja' ? 'ja' : 'ko';
-    document.title = currentLang === 'ja' ? 'test 8.59 - 私たちの一日展覧会' : 'test 8.59 - 우리들의 하루 전시회';
+    document.title = currentLang === 'ja' ? 'test 8.60 - 私たちの一日展覧会' : 'test 8.60 - 우리들의 하루 전시회';
     document.getElementById('langModalTitle').textContent = currentLang === 'ja' ? '言語選択' : '언어 선택';
     document.getElementById('langKoBtn').classList.toggle('selected', currentLang === 'ko');
     document.getElementById('langJaBtn').classList.toggle('selected', currentLang === 'ja');
@@ -15341,25 +15341,12 @@
   setInterval(showNextNotification, 1200);
   window.__showNextNotification = showNextNotification;
 
-  /* PIN 스킨: 이미지 숫자 위치(%)에 투명 버튼 정렬. 새 디자인 추가 시 좌표만 측정해 넣으면 cover 매핑으로 자동 맞춤(8.58). */
-  const PIN_SKINS = [
-    { id: 'egypt', coin: 19.4, ar: 0.96, dots: 36.6, dotXs: [37.7, 45.7, 54.1, 62.1], rows: [51.0, 63.7, 76.4, 89.1], xs: [26.9, 50, 73.1] },
-    { id: 'maya', coin: 18.9, ar: 0.94, dots: 36.7, dotXs: [38.0, 46.0, 54.0, 62.0], rows: [51.3, 63.6, 75.9, 88.1], xs: [27.4, 50.1, 72.7] },
-    { id: 'gallery', coin: 17.5, ar: 0.85, dots: 27.8, dotXs: [38.3, 46.1, 53.9, 61.7], rows: [42.6, 56.9, 71.2, 85.3], xs: [28.1, 50.1, 72.1] },
-    { id: 'map', coin: 18.0, ar: 0.95, dots: 27.3, dotXs: [36.8, 45.6, 54.4, 63.2], rows: [44.4, 57.7, 70.0, 86.8], xs: [29.5, 50.9, 70.0],
-      keys: { '1':[29.6,44.4,19.5],'2':[51.2,42.8,20.3],'3':[69.9,44.6,16.6],'4':[27.9,57.2,16.7],'5':[50.9,57.7,21.8],'6':[71.7,57.2,16.5],'7':[30.0,69.7,16.6],'8':[49.9,71.7,18.2],'9':[70.5,69.8,16.6],'0':[50.5,86.8,20.0] } },
-    { id: 'steam', coin: 21.2, ar: 0.97, dots: 29.1, dotXs: [36.9, 45.6, 54.3, 63.1], rows: [43.8, 57.9, 72.1, 86.1], xs: [24.2, 50, 75.6] },
-    { id: 'pixel', coin: 22.0, ar: 1.03, radius: '16%', dots: 29, dotXs: [35.2, 45.1, 54.9, 64.9], rows: [44.5, 59.0, 73.0, 87.2], xs: [23.0, 50, 77.0] },
-    { id: 'star', coin: 16.1, ar: 0.84, dots: 28.0, dotXs: [38.0, 46.1, 54.0, 61.9], rows: [42.7, 56.7, 70.8, 85.2], xs: [26.8, 49.9, 73.2] },
-    { id: 'sky', coin: 20.0, ar: 0.89, dots: 38.8, dotXs: [36.5, 45.0, 54.0, 62.5], rows: [48.3, 61.2, 74.2, 87.1], xs: [25.0, 50.0, 75.0] },
-    { id: 'anpan', coin: 20.0, ar: 1.0, dots: 8.0, dotXs: [38.0, 45.5, 53.0, 60.5], rows: [50.0, 61.0, 72.5, 84.0], xs: [25.0, 50.0, 75.0] },
-    { id: 'comet', coin: 19.0, ar: 1.0, dots: 38.5, dotXs: [38.0, 46.0, 54.0, 62.0], rows: [51.0, 63.0, 75.5, 87.5], xs: [25.0, 50.0, 75.0] },
-    { id: 'wisteria', coin: 20.0, ar: 1.0, dots: 15.0, dotXs: [37.5, 45.5, 53.5, 61.5], rows: [52.0, 64.5, 76.5, 89.5], xs: [25.0, 50.0, 75.0] },
-    { id: 'cherry', coin: 17.5, ar: 1.0, dots: 44.5, dotXs: [36.0, 45.5, 55.0, 64.5], rows: [54.0, 65.5, 76.5, 88.5], xs: [26.0, 50.0, 74.0] },
-    { id: 'bath', coin: 16.0, ar: 1.0, dots: 38.5, dotXs: [34.0, 45.0, 56.0, 67.0], rows: [60.5, 71.0, 81.5, 91.0], xs: [30.0, 50.0, 70.0] },
-    { id: 'totoro', coin: 17.0, ar: 1.0, dots: 48.0, dotXs: [32.0, 44.0, 56.0, 68.0], rows: [58.0, 69.0, 80.0, 90.0], xs: [26.0, 50.0, 74.0] },
-    { id: 'ice', coin: 23.0, ar: 1.7, radius: '18%', dots: 14.0, dotXs: [33.5, 45.0, 56.5, 68.0], rows: [61.0, 71.0, 81.0, 90.5], xs: [25.0, 50.0, 75.0] }
-  ];
+  /* PIN 스킨 고정 좌표 합성 (test 8.60): 15장 전부 이미지 자체를 affine 워프해
+     숫자 격자를 x=27/50/73%, y=42.5/56.5/70.5/84.5%, 점 y=28.5% x=38/46/54/62%로 통일.
+     새 디자인 추가 시 이미지를 같은 격자로 워프해서 pin-skins.js에 넣으면 좌표 수정 없이 자동 맞춤. */
+  const PIN_FIXED = { coin: 17.5, dots: 28.5, dotXs: [38, 46, 54, 62], rows: [42.5, 56.5, 70.5, 84.5], xs: [27, 50, 73] };
+  const PIN_SKINS = ['egypt','maya','gallery','map','steam','pixel','star','sky','anpan','comet','wisteria','cherry','bath','totoro','ice']
+    .map(id => Object.assign({ id, ar: id === 'ice' ? 1.7 : 1, radius: (id === 'ice' || id === 'pixel') ? '18%' : '50%' }, PIN_FIXED));
   let pinSkin = null;
   /* cover 표시 영역 계산: 이미지 % 좌표 -> 화면 px (긴 폰에서도 점/코인 정확히 겹침) */
   function layoutPinSkin() {
@@ -15381,7 +15368,7 @@
     document.querySelectorAll('#loginPad button').forEach(b => {
       const k = b.dataset.pinKey;
       if (pos[k]) {
-        const kk = (pinSkin.keys && pinSkin.keys[k]) || [pinSkin.xs[pos[k][0]], pinSkin.rows[pos[k][1]], pinSkin.coin];
+        const kk = [pinSkin.xs[pos[k][0]], pinSkin.rows[pos[k][1]], pinSkin.coin];
         const bw = kk[2] / 100 * w;
         b.style.left = X(kk[0]) + 'px'; b.style.top = Y(kk[1]) + 'px';
         b.style.width = bw + 'px'; b.style.height = (bw / (pinSkin.ar || 1)) + 'px';
