@@ -4,7 +4,7 @@
 
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>test 8.53 - 우리들의 하루 전시회</title>
+  <title>test 8.54 - 우리들의 하루 전시회</title>
   <link rel="manifest" href="manifest.webmanifest" />
   <script>
     // test 8.44: 홈 화면 추가(설치) 프롬프트를 일찍 잡아둠. 웹앱은 위젯을 만들 수 없어 홈 아이콘이 정식 경로.
@@ -2292,7 +2292,7 @@
   </main>
 
   <footer class="bottom-bar">
-    <div id="versionBadge" title="테스트">test 8.53</div>
+    <div id="versionBadge" title="테스트">test 8.54</div>
     <button class="upload-btn" id="openUploadBtn">+ 오늘의 작품 출품하기</button>
     <div class="bottom-hint" id="bottomHintText">'인수'님, 작품을 눌러 크게 감상하고, 내 캐릭터는 한줄평, 친구 캐릭터는 방 놀러 가기예요.</div>
   </footer>
@@ -2574,7 +2574,7 @@
       <div class="admin-header-row">
         <span class="admin-badge">ADMIN</span>
         <div>
-          <h3 class="modal-title">전시회 관리자 설정 <span style="font-size:11px; color:#71717a; font-weight:500;">test 8.53</span></h3>
+          <h3 class="modal-title">전시회 관리자 설정 <span style="font-size:11px; color:#71717a; font-weight:500;">test 8.54</span></h3>
           <div class="modal-sub">프레임·핀조명·글꼴·BGM은 <span id="adminModalDateText" style="text-decoration:underline;"></span> 당일에만 적용됩니다</div>
         </div>
       </div>
@@ -4143,6 +4143,13 @@
     return { width: innerW + padBorder, height: innerH + padBorder };
   }
 
+  /* test 8.54: 핀조명 전환 호흡 — 슬라이딩 위치에 비례해 빛이 꺼지고,
+     다음 작품 중앙에 닿으면 다시 켜짐 (도착 뒤 꺼졌다 켜지던 순서 수정) */
+  const PIN_BREATH_KEY = 'daily_exhibition_pin_breath';
+  let pinBreathOn = (() => { try { const v = localStorage.getItem(PIN_BREATH_KEY); return v === null ? true : v !== '0'; } catch (err) { return true; } })();
+  let pinBreathScrollDim = false; // 작품 사이에서 빛이 꺼진 상태 — 테마 재적용이 덮어쓰지 않게
+  let pinBreathRestoreTimer = null;
+
   function applyThemeAndLighting(override = {}) {
     const ex = getCurEx();
     let wallId = override.wall || ex.wall;
@@ -4179,7 +4186,7 @@
       frameglow: { tone: [255, 220, 150], strength: 0.5,  vigK: 0.5 }
     };
     const L = LIGHTS[spotlightId];
-    if (spotlightId === 'off' || !L) { backLight.style.opacity = '0'; foreLight.style.opacity = '0'; return; }
+    if (spotlightId === 'off' || !L) { pinBreathScrollDim = false; backLight.style.opacity = '0'; foreLight.style.opacity = '0'; return; }
     const warmShift = (wall.warm || 0) * 10;
     let [tr, tg, tb] = L.tone;
     tr = Math.max(0, Math.min(255, tr + warmShift));
@@ -4204,7 +4211,7 @@
       foreLight.style.background =
         `radial-gradient(ellipse 66% 54% at 50% 28%, rgba(255,252,244,${(beam*0.34).toFixed(3)}) 0%, rgba(${mr},${mg},${mb},${(beam*0.14).toFixed(3)}) 55%, rgba(${mr},${mg},${mb},0) 100%)`;
     }
-    if (!(typeof pinBreathTimer !== 'undefined' && pinBreathTimer)) { backLight.style.opacity = '1'; foreLight.style.opacity = '1'; }
+    if (!pinBreathScrollDim) { backLight.style.opacity = '1'; foreLight.style.opacity = '1'; }
   }
 
   function applyFocusSpotlight(spotlightId) {
@@ -4248,6 +4255,7 @@
 
   const viewport = document.getElementById('galleryViewport');
   let dragMovedDistance = 0, slideStepW = 340, scrollToastTimer = null, suppressScrollSync = false;
+  let _galleryPointerDown = false; // test 8.54: 손가락으로 작품 사이를 잡고 있는 동안 핀조명을 다시 켜지 않음
   let __preserveScrollLeft = null; // test 8.51: 폴링 갱신 시 갤러리 위치 그대로 유지
   let slideOffsets = [], slideWidths = [];
   function slideIndexAtScrollLeft(x) {
@@ -4471,6 +4479,63 @@
         frame.parentElement.style.zIndex = z;
       }
     }
+    updatePinBreathFromScroll(vp); // test 8.54: 스크롤 위치에 비례해 핀조명 호흡
+  }
+
+  // test 8.54: 작품 중앙=켜짐(1), 작품과 작품 중간=꺼짐(≈0). 양방향·프로그램 이동 모두 스크롤 위치만으로 결정돼 깜빡임 없음
+  function pinBreathSpotlightId() {
+    try { const ex = getCurEx(); return SPOT_MIGRATE[ex.spotlight] || ex.spotlight; } catch (err) { return ''; }
+  }
+  function setPinBreathOpacity(backOp, foreOp, transition) {
+    const back = document.getElementById('spotlightLayer'), fore = document.getElementById('foregroundSpotlight');
+    if (!back || !fore) return;
+    back.style.transition = transition; fore.style.transition = transition;
+    back.style.opacity = String(backOp); fore.style.opacity = String(foreOp);
+  }
+  function updatePinBreathFromScroll(vp) {
+    if (!pinBreathOn || document.body.classList.contains('wall-hall')) return;
+    const sid = pinBreathSpotlightId();
+    if (!sid || sid === 'off') return; // 핀조명 끄기 설정 존중
+    if (!slideOffsets.length) return;
+    const x = vp.scrollLeft;
+    let t = 0; // 0=작품 중앙, 1=작품 사이 중간
+    if (slideOffsets.length > 1) {
+      if (x <= slideOffsets[0]) {
+        const gap = Math.max(1, slideOffsets[1] - slideOffsets[0]);
+        t = Math.min(1, (slideOffsets[0] - x) / (gap / 2));
+      } else if (x >= slideOffsets[slideOffsets.length - 1]) {
+        const gap = Math.max(1, slideOffsets[slideOffsets.length - 1] - slideOffsets[slideOffsets.length - 2]);
+        t = Math.min(1, (x - slideOffsets[slideOffsets.length - 1]) / (gap / 2));
+      } else {
+        for (let i = 0; i < slideOffsets.length - 1; i++) {
+          if (x >= slideOffsets[i] && x <= slideOffsets[i + 1]) {
+            const gap = Math.max(1, slideOffsets[i + 1] - slideOffsets[i]);
+            const prog = (x - slideOffsets[i]) / gap;
+            t = Math.min(prog, 1 - prog) * 2;
+            break;
+          }
+        }
+      }
+    }
+    const e = t * t * (3 - 2 * t); // smoothstep — 출발/도착에서 부드럽게
+    pinBreathScrollDim = e > 0.02;
+    if (pinBreathRestoreTimer) { clearTimeout(pinBreathRestoreTimer); pinBreathRestoreTimer = null; }
+    // CSS transition 없이 스크롤에 그대로 붙음 (0.35s 전환이 늦게 따라와 이상해 보이던 원인 제거)
+    setPinBreathOpacity((1 - 0.94 * e).toFixed(3), (1 - 0.96 * e).toFixed(3), 'none');
+  }
+  function restorePinBreath() {
+    // 작품에 멈춰 선 뒤: 혹시 중앙에서 살짝 벗어나 있어도 부드럽게 완전히 켜짐
+    pinBreathScrollDim = false;
+    if (!pinBreathOn || document.body.classList.contains('wall-hall')) return;
+    const sid = pinBreathSpotlightId();
+    if (!sid || sid === 'off') return;
+    if (pinBreathRestoreTimer) clearTimeout(pinBreathRestoreTimer);
+    setPinBreathOpacity(1, 1, 'opacity .55s cubic-bezier(.42,0,.28,1), background .55s ease');
+    pinBreathRestoreTimer = setTimeout(() => {
+      pinBreathRestoreTimer = null;
+      const back = document.getElementById('spotlightLayer'), fore = document.getElementById('foregroundSpotlight');
+      if (back) back.style.transition = ''; if (fore) fore.style.transition = '';
+    }, 620);
   }
   function scheduleGallerySlideScale() {
     if (_slideScaleRaf) return;
@@ -4489,8 +4554,8 @@
       currentSlideIdx = nextIdx;
       updateCaptionAndDots();
       renderVisitors();
-      triggerPinBreath();
     }
+    if (!_galleryPointerDown) restorePinBreath(); // test 8.54: 도착하면 켜짐 (잡고 있는 동안은 꺼진 채 유지)
     if (scrollToastTimer) clearTimeout(scrollToastTimer);
     scrollToastTimer = setTimeout(() => {
       const item = getSlideItems()[currentSlideIdx];
@@ -4515,10 +4580,13 @@
   }, { passive: true });
 
   let isMouseDown = false, dragStartX = 0, dragStartScrollLeft = 0;
-  viewport.addEventListener('touchstart', () => { dragMovedDistance = 0; }, { passive: true });
-  viewport.addEventListener('mousedown', e => { isMouseDown = true; viewport.style.scrollSnapType = 'none'; viewport.style.scrollBehavior = 'auto'; dragStartX = e.clientX; dragStartScrollLeft = viewport.scrollLeft; dragMovedDistance = 0; });
+  viewport.addEventListener('touchstart', () => { dragMovedDistance = 0; _galleryPointerDown = true; }, { passive: true });
+  const _pinTouchEnd = () => { _galleryPointerDown = false; if (_scrollSettleTimer) clearTimeout(_scrollSettleTimer); _scrollSettleTimer = setTimeout(settleSlideIndex, 160); };
+  viewport.addEventListener('touchend', _pinTouchEnd, { passive: true });
+  viewport.addEventListener('touchcancel', _pinTouchEnd, { passive: true });
+  viewport.addEventListener('mousedown', e => { isMouseDown = true; _galleryPointerDown = true; viewport.style.scrollSnapType = 'none'; viewport.style.scrollBehavior = 'auto'; dragStartX = e.clientX; dragStartScrollLeft = viewport.scrollLeft; dragMovedDistance = 0; });
   window.addEventListener('mousemove', e => { if (!isMouseDown) return; const dx = e.clientX - dragStartX; dragMovedDistance = Math.max(dragMovedDistance, Math.abs(dx)); viewport.scrollLeft = dragStartScrollLeft - dx; scheduleGallerySlideScale(); });
-  window.addEventListener('mouseup', () => { if (!isMouseDown) return; isMouseDown = false; viewport.style.scrollSnapType = ''; viewport.style.scrollBehavior = ''; const items = getSlideItems(); if (items.length === 0) return; scrollToSlide(Math.max(0, Math.min(items.length - 1, slideIndexAtScrollLeft(viewport.scrollLeft))), true); });
+  window.addEventListener('mouseup', () => { if (!isMouseDown) return; isMouseDown = false; _galleryPointerDown = false; viewport.style.scrollSnapType = ''; viewport.style.scrollBehavior = ''; const items = getSlideItems(); if (items.length === 0) return; scrollToSlide(Math.max(0, Math.min(items.length - 1, slideIndexAtScrollLeft(viewport.scrollLeft))), true); });
 
   const focusOverlay = document.getElementById('focusOverlay');
   const focusFrame = document.getElementById('focusFrame');
@@ -10672,40 +10740,20 @@
   document.getElementById('closeMyRoomBtn').onclick = closeRoomAndReturnMy;
   myRoomOverlay.addEventListener('click', e => { if (e.target === myRoomOverlay) closeRoomAndReturnMy(); });
 
-  const PIN_BREATH_KEY = 'daily_exhibition_pin_breath';
-  let pinBreathOn = (() => { try { const v = localStorage.getItem(PIN_BREATH_KEY); return v === null ? true : v !== '0'; } catch (err) { return true; } })();
-  let pinBreathTimer = null, pinBreathRestoreTimer = null;
+  // test 8.54: 상태(PIN_BREATH_KEY/pinBreathOn)는 applyThemeAndLighting 앞에 선언됨.
+  // 호흡 자체는 updatePinBreathFromScroll(위치 비례) + restorePinBreath(도착 시 켜짐)가 담당.
   function setPinBreath(on) {
     pinBreathOn = !!on;
     try { localStorage.setItem(PIN_BREATH_KEY, pinBreathOn ? '1' : '0'); } catch (err) {}
-  }
-  function triggerPinBreath() {
-    if (!pinBreathOn) return;
-    if (document.body.classList.contains('wall-hall')) return;
-    let sid = '';
-    try { const ex = getCurEx(); sid = SPOT_MIGRATE[ex.spotlight] || ex.spotlight; } catch (err) {}
-    if (!sid || sid === 'off') return;
-    const back = document.getElementById('spotlightLayer'), fore = document.getElementById('foregroundSpotlight');
-    if (!back || !fore) return;
-    if (pinBreathTimer) clearTimeout(pinBreathTimer);
-    if (pinBreathRestoreTimer) clearTimeout(pinBreathRestoreTimer);
-
-    back.style.transition = 'opacity .38s cubic-bezier(.4,0,.6,1), background .38s ease';
-    fore.style.transition = 'opacity .38s cubic-bezier(.4,0,.6,1), background .38s ease';
-    back.style.opacity = '0.26';
-    fore.style.opacity = '0.18';
-
-    pinBreathTimer = setTimeout(() => {
-      pinBreathTimer = null;
-      back.style.transition = 'opacity 1.35s cubic-bezier(.42,0,.28,1), background 1.35s ease';
-      fore.style.transition = 'opacity 1.35s cubic-bezier(.42,0,.28,1), background 1.35s ease';
-      back.style.opacity = '1';
-      fore.style.opacity = '1';
-      pinBreathRestoreTimer = setTimeout(() => {
-        pinBreathRestoreTimer = null;
-        back.style.transition = ''; fore.style.transition = '';
-      }, 1420);
-    }, 220);
+    if (!pinBreathOn) {
+      pinBreathScrollDim = false;
+      const sid = pinBreathSpotlightId();
+      if (sid && sid !== 'off' && !document.body.classList.contains('wall-hall')) {
+        setPinBreathOpacity(1, 1, 'opacity .35s ease, background .35s ease');
+      }
+    } else {
+      scheduleGallerySlideScale(); // 현재 위치 기준으로 즉시 반영
+    }
   }
   function stepGallerySlide(delta) {
     const items = getSlideItems();
@@ -10713,10 +10761,9 @@
     const next = Math.max(0, Math.min(items.length - 1, currentSlideIdx + delta));
     if (next === currentSlideIdx) return;
     currentSlideIdx = next;
-    scrollToSlide(next, true);
+    scrollToSlide(next, true); // test 8.54: 이동 중 스크롤 위치에 따라 꺼졌다가 도착하며 켜짐
     updateCaptionAndDots();
     renderVisitors();
-    triggerPinBreath();
   }
   function updateGalleryNavButtons() {
     const items = getSlideItems();
@@ -10772,7 +10819,7 @@
     try {
       const data = {};
       BACKUP_KEYS().forEach(k => { data[k] = localStorage.getItem(k); });
-      const payload = { app: '우리들의 하루 전시회', version: 'test 8.53', exportedAt: new Date().toISOString(), data };
+      const payload = { app: '우리들의 하루 전시회', version: 'test 8.54', exportedAt: new Date().toISOString(), data };
       const blob = new Blob([JSON.stringify(payload)], { type: 'application/json' });
       const a = document.createElement('a');
       a.href = URL.createObjectURL(blob);
@@ -13100,7 +13147,7 @@
   }
   function applyLanguage() {
     document.documentElement.lang = currentLang === 'ja' ? 'ja' : 'ko';
-    document.title = currentLang === 'ja' ? 'test 8.53 - 私たちの一日展覧会' : 'test 8.53 - 우리들의 하루 전시회';
+    document.title = currentLang === 'ja' ? 'test 8.54 - 私たちの一日展覧会' : 'test 8.54 - 우리들의 하루 전시회';
     document.getElementById('langModalTitle').textContent = currentLang === 'ja' ? '言語選択' : '언어 선택';
     document.getElementById('langKoBtn').classList.toggle('selected', currentLang === 'ko');
     document.getElementById('langJaBtn').classList.toggle('selected', currentLang === 'ja');
