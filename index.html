@@ -4,7 +4,7 @@
 
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>test 8.44 - 우리들의 하루 전시회</title>
+  <title>test 8.45 - 우리들의 하루 전시회</title>
   <link rel="manifest" href="manifest.webmanifest" />
   <script>
     // test 8.44: 홈 화면 추가(설치) 프롬프트를 일찍 잡아둠. 웹앱은 위젯을 만들 수 없어 홈 아이콘이 정식 경로.
@@ -1172,14 +1172,13 @@
     .room-controls-row { width: 100%; max-width: 368px; margin-top: 10px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
     .room-hint { color: #b5c4be; font-size: 10px; font-weight: 500; line-height: 1.3; flex: 1; }
     .room-btn-group { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
-    .room-dice-btn{position:relative;width:46px;height:34px;border:none;background:transparent;cursor:pointer;padding:0;-webkit-tap-highlight-color:transparent}
-.room-dice-btn img{width:34px;height:34px;object-fit:contain;display:block;margin:0 auto;filter:drop-shadow(0 3px 6px rgba(0,0,0,.45))}
-.room-dice-btn.is-done img{opacity:.55;filter:grayscale(.35) drop-shadow(0 2px 4px rgba(0,0,0,.4))}
-.room-dice-btn.rolling img{animation:roomDiceSpin 2.5s cubic-bezier(.05,.75,.1,1)}
-/* test 8.44: 튕기지 않고 제자리에서 그 자체가 뱅글뱅글 돌다 천천히 멈춤 (이동·확대 없음) */
-@keyframes roomDiceSpin{0%{transform:rotate(0deg)}100%{transform:rotate(2160deg)}}
-#roomDiceResult{position:absolute;right:-4px;top:-7px;background:linear-gradient(135deg,#f6d58c,#d9a441);color:#3a2703;font-size:10px;font-weight:900;border-radius:999px;padding:1px 6px;display:none;box-shadow:0 2px 8px rgba(0,0,0,.35)}
-#roomDiceResult.show{display:block}
+    /* test 8.45: 귀여운 룰렛 — 점수 칸이 그려진 바퀴는 고정, 화살표만 돌다 천천히 멈춤 */
+    .room-dice-btn{position:relative;width:62px;height:62px;flex-shrink:0;border:none;background:transparent;cursor:pointer;padding:0;-webkit-tap-highlight-color:transparent}
+    .room-dice-btn svg{width:62px;height:62px;display:block;filter:drop-shadow(0 3px 6px rgba(0,0,0,.45))}
+    .room-dice-btn.is-done svg{opacity:.55;filter:grayscale(.35) drop-shadow(0 2px 4px rgba(0,0,0,.4))}
+    #rouletteArrow{transform:rotate(25.7deg);transform-origin:50px 50px;transition:transform 3.2s cubic-bezier(.08,.72,.08,1)}
+    #roomDiceResult{position:absolute;right:-6px;top:-7px;background:linear-gradient(135deg,#f6d58c,#d9a441);color:#3a2703;font-size:10px;font-weight:900;border-radius:999px;padding:1px 6px;display:none;box-shadow:0 2px 8px rgba(0,0,0,.35);z-index:2}
+    #roomDiceResult.show{display:block}
 .room-rotate-btn { background: rgba(250, 204, 21, 0.18); color: #fde047; border: 1px solid rgba(250, 204, 21, 0.45); border-radius: 999px; padding: 5px 11px; font-family: var(--sans-font); font-size: 10.5px; font-weight: 700; cursor: pointer; }
     .room-rotate-btn:active { transform: scale(0.95); }
     .room-reset-btn { flex-shrink: 0; background: rgba(255, 255, 255, 0.1); color: #f4f4f5; border: 1px solid rgba(255, 255, 255, 0.16); border-radius: 999px; padding: 5px 11px; font-family: var(--sans-font); font-size: 10.5px; font-weight: 700; cursor: pointer; }
@@ -2351,7 +2350,7 @@
   </main>
 
   <footer class="bottom-bar">
-    <div id="versionBadge" title="테스트">test 8.44</div>
+    <div id="versionBadge" title="테스트">test 8.45</div>
     <button class="upload-btn" id="openUploadBtn">+ 오늘의 작품 출품하기</button>
     <div class="bottom-hint" id="bottomHintText">'인수'님, 작품을 눌러 크게 감상하고, 내 캐릭터는 한줄평, 친구 캐릭터는 방 놀러 가기예요.</div>
   </footer>
@@ -2580,7 +2579,7 @@
       <div class="room-controls-row">
         <div class="room-hint">가구를 선택·드래그하고 회전 버튼으로 방향을 바꿔보세요.</div>
         <div class="room-btn-group">
-          <button type="button" class="room-dice-btn" id="roomDiceBtn" aria-label="오늘의 주사위"><img id="roomDiceImg" alt=""><span id="roomDiceResult"></span></button>
+          <button type="button" class="room-dice-btn" id="roomDiceBtn" aria-label="오늘의 룰렛"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48.5" fill="#fff7ed" stroke="#e8b4c8" stroke-width="2"/><path d="M50 50 L50.0 3.0 A47 47 0 0 1 86.7 20.7 Z" fill="#ffd6e0" stroke="#ffffff" stroke-width="1.6"/><text x="63.9" y="21.2" font-size="10.5" font-weight="900" fill="#7c4a2d" text-anchor="middle" dominant-baseline="middle" transform="rotate(25.7 63.9 21.2)">30</text><path d="M50 50 L86.7 20.7 A47 47 0 0 1 95.8 60.5 Z" fill="#ffe9b8" stroke="#ffffff" stroke-width="1.6"/><text x="81.2" y="42.9" font-size="10.5" font-weight="900" fill="#7c4a2d" text-anchor="middle" dominant-baseline="middle" transform="rotate(77.1 81.2 42.9)">50</text><path d="M50 50 L95.8 60.5 A47 47 0 0 1 70.4 92.3 Z" fill="#d8f3c5" stroke="#ffffff" stroke-width="1.6"/><text x="75.0" y="70.0" font-size="10.5" font-weight="900" fill="#7c4a2d" text-anchor="middle" dominant-baseline="middle" transform="rotate(-51.4 75.0 70.0)">70</text><path d="M50 50 L70.4 92.3 A47 47 0 0 1 29.6 92.3 Z" fill="#c5e8ff" stroke="#ffffff" stroke-width="1.6"/><text x="50.0" y="82.0" font-size="10.5" font-weight="900" fill="#7c4a2d" text-anchor="middle" dominant-baseline="middle" transform="rotate(0 50.0 82.0)">100</text><path d="M50 50 L29.6 92.3 A47 47 0 0 1 4.2 60.5 Z" fill="#e3d7ff" stroke="#ffffff" stroke-width="1.6"/><text x="25.0" y="70.0" font-size="10.5" font-weight="900" fill="#7c4a2d" text-anchor="middle" dominant-baseline="middle" transform="rotate(51.4 25.0 70.0)">150</text><path d="M50 50 L4.2 60.5 A47 47 0 0 1 13.3 20.7 Z" fill="#ffc9a8" stroke="#ffffff" stroke-width="1.6"/><text x="18.8" y="42.9" font-size="10.5" font-weight="900" fill="#7c4a2d" text-anchor="middle" dominant-baseline="middle" transform="rotate(282.9 18.8 42.9)">200</text><path d="M50 50 L13.3 20.7 A47 47 0 0 1 50.0 3.0 Z" fill="#fff3a6" stroke="#ffffff" stroke-width="1.6"/><text x="36.1" y="21.2" font-size="10" font-weight="900" fill="#7c4a2d" text-anchor="middle" dominant-baseline="middle" transform="rotate(334.3 36.1 21.2)">500</text><circle cx="94.5" cy="50.0" r="1.7" fill="#ffffff" opacity=".9"/><circle cx="90.1" cy="69.3" r="1.7" fill="#ffffff" opacity=".9"/><circle cx="77.7" cy="84.8" r="1.7" fill="#ffffff" opacity=".9"/><circle cx="59.9" cy="93.4" r="1.7" fill="#ffffff" opacity=".9"/><circle cx="40.1" cy="93.4" r="1.7" fill="#ffffff" opacity=".9"/><circle cx="22.3" cy="84.8" r="1.7" fill="#ffffff" opacity=".9"/><circle cx="9.9" cy="69.3" r="1.7" fill="#ffffff" opacity=".9"/><circle cx="5.5" cy="50.0" r="1.7" fill="#ffffff" opacity=".9"/><circle cx="9.9" cy="30.7" r="1.7" fill="#ffffff" opacity=".9"/><circle cx="22.3" cy="15.2" r="1.7" fill="#ffffff" opacity=".9"/><circle cx="40.1" cy="6.6" r="1.7" fill="#ffffff" opacity=".9"/><circle cx="59.9" cy="6.6" r="1.7" fill="#ffffff" opacity=".9"/><circle cx="77.7" cy="15.2" r="1.7" fill="#ffffff" opacity=".9"/><circle cx="90.1" cy="30.7" r="1.7" fill="#ffffff" opacity=".9"/><g id="rouletteArrow"><path d="M50 50 L44.5 22 Q50 12 55.5 22 Z" fill="#ff5d8f" stroke="#ffffff" stroke-width="1.6" stroke-linejoin="round"/><circle cx="50" cy="17" r="3.2" fill="#ffd166" stroke="#ffffff" stroke-width="1.2"/></g><circle cx="50" cy="50" r="10.5" fill="#ffffff" stroke="#f2a7c3" stroke-width="2"/><text x="50" y="50.5" font-size="10" text-anchor="middle" dominant-baseline="middle">♥</text></svg><span id="roomDiceResult"></span></button>
           <button type="button" class="room-rotate-btn" id="rotateRoomBtn">↻ 회전</button>
           <button type="button" class="room-reset-btn" id="resetRoomBtn">배치 초기화</button>
         </div>
@@ -2631,7 +2630,7 @@
       <div class="admin-header-row">
         <span class="admin-badge">ADMIN</span>
         <div>
-          <h3 class="modal-title">전시회 관리자 설정 <span style="font-size:11px; color:#71717a; font-weight:500;">test 8.44</span></h3>
+          <h3 class="modal-title">전시회 관리자 설정 <span style="font-size:11px; color:#71717a; font-weight:500;">test 8.45</span></h3>
           <div class="modal-sub">프레임·핀조명·글꼴·BGM은 <span id="adminModalDateText" style="text-decoration:underline;"></span> 당일에만 적용됩니다</div>
         </div>
       </div>
@@ -2822,7 +2821,6 @@
 <script src="assets/orbital.js"></script>
 <script src="assets/frames.js"></script>
 <script src="assets/pin-skins.js"></script>
-<script src="assets/room-dice.js"></script>
 <script>
   const ANIMAL_POOL = [
     { id: 'rat', label: '쥐' }, { id: 'ox', label: '소' }, { id: 'tiger', label: '호랑이' },
@@ -10808,7 +10806,7 @@
     try {
       const data = {};
       BACKUP_KEYS().forEach(k => { data[k] = localStorage.getItem(k); });
-      const payload = { app: '우리들의 하루 전시회', version: 'test 8.44', exportedAt: new Date().toISOString(), data };
+      const payload = { app: '우리들의 하루 전시회', version: 'test 8.45', exportedAt: new Date().toISOString(), data };
       const blob = new Blob([JSON.stringify(payload)], { type: 'application/json' });
       const a = document.createElement('a');
       a.href = URL.createObjectURL(blob);
@@ -11488,20 +11486,22 @@
   };
   let wkxData = null, wkxSelected = 0, wkxTemplateImg = null, wkxToastTimer = null;
 
-  /* test 8.44: 내 방 회전 버튼 왼쪽 주사위. 팝업 없이 제자리에서 그 자체가 뱅글뱅글 돌다 천천히 멈춤.
-     디자인은 10종 중 굴릴 때마다 랜덤, 값 30/50/70/100/150/200/500P.
-     확률 34/27/18/11/6/3.5/0.5%, 하루 2회(관리자 무제한), 기록은 멤버 diceRolls 배열로 서버 동기화. */
+  /* test 8.45: 내 방 회전 버튼 왼쪽 룰렛. 점수 칸 바퀴는 고정, 화살표만 돌다 천천히 멈춰 당첨 칸을 가리킴.
+     값 30/50/70/100/150/200/500P, 확률 34/27/18/11/6/3.5/0.5%, 하루 2회(관리자 무제한), 기록은 멤버 diceRolls 배열로 서버 동기화. */
   function diceTodayKey() { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; }
-  let roomDiceDesignIdx = Math.floor(Math.random() * 10);
-  function roomDiceDesignIndex() { return roomDiceDesignIdx; }
-  function rollRoomDiceDesign() {
-    const designs = window.__ROOM_DICE || [];
-    if (!designs.length) return;
-    let next = Math.floor(Math.random() * designs.length);
-    if (designs.length > 1 && next === roomDiceDesignIdx) next = (next + 1) % designs.length;
-    roomDiceDesignIdx = next;
-    const img = document.getElementById('roomDiceImg');
-    if (img) img.src = designs[roomDiceDesignIdx];
+  const ROULETTE_VALUES = [30, 50, 70, 100, 150, 200, 500];
+  let rouletteArrowAngle = 360 / 14;
+  function spinRouletteArrow(outcome) {
+    const idx = Math.max(0, ROULETTE_VALUES.indexOf(outcome));
+    const seg = 360 / ROULETTE_VALUES.length;
+    const targetMod = idx * seg + seg / 2 + (Math.random() * seg * 0.5 - seg * 0.25);
+    const curMod = ((rouletteArrowAngle % 360) + 360) % 360;
+    let delta = targetMod - curMod; if (delta < 0) delta += 360;
+    rouletteArrowAngle += 360 * 5 + delta;
+    const arrow = document.getElementById('rouletteArrow');
+    if (arrow) arrow.style.transform = `rotate(${rouletteArrowAngle}deg)`;
+    window.__rouletteArrowAngle = rouletteArrowAngle;
+    window.__rouletteTargetIdx = idx;
   }
   function diceRollList(raw) {
     if (Array.isArray(raw)) return raw.filter(v => Number.isFinite(v));
@@ -11519,16 +11519,13 @@
   let roomDiceRolling = false;
   function updateRoomDice() {
     const btn = document.getElementById('roomDiceBtn'); if (!btn) return;
-    const img = document.getElementById('roomDiceImg');
-    const designs = window.__ROOM_DICE || [];
-    if (img && designs.length) img.src = designs[roomDiceDesignIndex() % designs.length];
     const me = MEMBERS.find(m => m.id === (loginUserId || currentUserId));
     const list = diceRollList(me && me.diceRolls ? me.diceRolls[diceTodayKey()] : null);
     const done = list.length >= 2 && !(me && me.isAdmin);
     btn.classList.toggle('is-done', !!done);
     const res = document.getElementById('roomDiceResult');
     if (res) { const last = list[list.length - 1]; res.textContent = last != null ? '+' + last + 'P' : ''; res.classList.toggle('show', last != null); }
-    btn.setAttribute('aria-label', currentLang === 'ja' ? '今日のサイコロ（1日2回）' : '오늘의 주사위 (하루 두 번)');
+    btn.setAttribute('aria-label', currentLang === 'ja' ? '今日のルーレット（1日2回）' : '오늘의 룰렛 (하루 두 번)');
     btn.title = me && me.isAdmin ? '' : (currentLang === 'ja' ? `今日あと${Math.max(0, 2 - list.length)}回` : `오늘 ${Math.max(0, 2 - list.length)}번 남았어요`);
   }
   function rollRoomDice() {
@@ -11540,16 +11537,15 @@
     if (!me.diceRolls) me.diceRolls = {};
     const list = diceRollList(me.diceRolls[today]);
     if (!practice && list.length >= 2 && !me.isAdmin) {
-      showToast(currentLang === 'ja' ? '今日のサイコロは2回とも振りました' : '오늘 주사위는 두 번 다 굴렸어요');
+      showToast(currentLang === 'ja' ? '今日のルーレットは2回とも回しました' : '오늘 룰렛은 두 번 다 돌렸어요');
       return;
     }
     const btn = document.getElementById('roomDiceBtn');
-    rollRoomDiceDesign(); // test 8.44: 굴릴 때마다 디자인 랜덤
     roomDiceRolling = true;
-    if (btn) { btn.classList.remove('rolling'); void btn.offsetWidth; btn.classList.add('rolling'); }
     const table = [[30,.34],[50,.27],[70,.18],[100,.11],[150,.06],[200,.035],[500,.005]];
     let r = Math.random(), outcome = 30;
     for (const [v,w] of table) { if (r < w) { outcome = v; break; } r -= w; }
+    spinRouletteArrow(outcome); // test 8.45: 화살표가 돌다 천천히 멈춰 당첨 점수 칸을 가리킴
     setTimeout(() => {
       roomDiceRolling = false;
       if (btn) btn.classList.remove('rolling');
@@ -11558,7 +11554,7 @@
         window.__tutDiceDone = true;
         const res = document.getElementById('roomDiceResult');
         if (res) { res.textContent = '+' + outcome + 'P'; res.classList.add('show'); }
-        showToast(currentLang === 'ja' ? `練習サイコロ +${outcome}P（ポイントは1日2回まで）` : `연습 주사위 +${outcome}P (포인트는 하루 두 번까지)`);
+        showToast(currentLang === 'ja' ? `練習ルーレット +${outcome}P（ポイントは1日2回まで）` : `연습 룰렛 +${outcome}P (포인트는 하루 두 번까지)`);
         return;
       }
       list.push(outcome);
@@ -11566,10 +11562,10 @@
       if (!me.isAdmin) me.points = (Number.isFinite(me.points) ? me.points : 1000) + outcome;
       saveMemberStates(); updateRoomDice(); updateTodayChecklist();
       const left = me.isAdmin ? '' : (list.length < 2
-        ? (currentLang === 'ja' ? '・あと1回振れます' : ' · 한 번 더 굴릴 수 있어요')
+        ? (currentLang === 'ja' ? '・あと1回回せます' : ' · 한 번 더 돌릴 수 있어요')
         : (currentLang === 'ja' ? '・今日はここまで' : ' · 오늘은 여기까지'));
-      showToast((currentLang === 'ja' ? 'サイコロ +' : '주사위 +') + outcome + 'P' + left);
-    }, 2550);
+      showToast((currentLang === 'ja' ? 'ルーレット +' : '룰렛 +') + outcome + 'P' + left);
+    }, 3250);
   }
   document.getElementById('roomDiceBtn').addEventListener('click', rollRoomDice);
   window.__rollRoomDice = rollRoomDice; window.__updateRoomDice = updateRoomDice;
@@ -12053,7 +12049,7 @@
     'AI 버튼 눌러보세요': 'AIボタンを押してみてください',
     '길게 눌러보세요': '長押ししてみてください',
     '여기서 AI랑 대화할 수 있습니다': 'ここでAIと会話できます',
-    '주사위 굴려보세요. 하루에 두 번입니다.': 'サイコロを振ってみてください。1日2回です。'
+    '룰렛을 돌려보세요. 하루에 두 번입니다.': 'ルーレットを回してみてください。1日2回です。'
   };
   function grantTutorialCrown() {
     const m = MEMBERS.find(x => x.id === loginUserId);
@@ -12124,7 +12120,7 @@
         done: () => { if (isOpen('cocoChatOverlay')) aiChatSeen = true; return aiChatSeen && !isOpen('cocoChatOverlay'); } },
       { text: 'MY, 이곳을 눌러보세요', target: () => $q('#myBtn'), done: () => isOpen('myModal') },
       { text: () => { if (window.__tutDiceDone) diceTutDone = true;
-          return !seenRoom ? '‘내 방’을 눌러보세요' : (!roomOk ? '가구들을 이리저리 드래그해서 배치해보세요' : (!diceTutDone ? '주사위 굴려보세요. 하루에 두 번입니다.' : '‘돌아가기’를 눌러주세요')); },
+          return !seenRoom ? '‘내 방’을 눌러보세요' : (!roomOk ? '가구들을 이리저리 드래그해서 배치해보세요' : (!diceTutDone ? '룰렛을 돌려보세요. 하루에 두 번입니다.' : '‘돌아가기’를 눌러주세요')); },
         ok: () => seenRoom && !roomOk, onOk: () => { roomOk = true; window.__tutDicePractice = true; },
         target: () => { if (window.__tutDiceDone) diceTutDone = true;
           return !seenRoom ? $q('#openMyRoomBtn') : (!roomOk ? $q('#pixelRoomCanvas') : (!diceTutDone ? $q('#roomDiceBtn') : $q('#closeMyRoomBtn'))); },
@@ -12552,7 +12548,7 @@
       { id:'baby', key:cocoT('아기','赤ちゃん'), text:cocoT('회의실 아기 캐릭터를 눌러보세요. 말풍선이 바뀌어요!','会議室の赤ちゃんキャラクターを押してみてください。吹き出しが変わります！') },
       { id:'dog', key:cocoT('닥스훈트','ダックスフンド'), text:cocoT('회의실 닥스훈트를 눌러보세요. 꼬리 흔들며 인사해요!','会議室のダックスフンドを押してみてください。しっぽを振って挨拶します！') },
       { id:'font', key:cocoT('글꼴','フォント'), text:cocoT('설정 글꼴을 바꾸면 제목 글씨가 달라져요. 구경해보세요!','設定のフォントを変えるとタイトルの文字が変わります。見てみてください！') },
-      { id:'dice', key:cocoT('주사위','サイコロ'), text:cocoT('MY 내 방에서 주사위를 굴려보세요. 하루 두 번 포인트를 받아요!','MYの自分の部屋でサイコロを振ってみてください。1日2回ポイントがもらえます！') }
+      { id:'dice', key:cocoT('룰렛','ルーレット'), text:cocoT('MY 내 방에서 룰렛을 돌려보세요. 하루 두 번 포인트를 받아요!','MYの自分の部屋でルーレットを回してみてください。1日2回ポイントがもらえます！') }
     ];
     const fresh = extras.filter(x => !recentIds.includes(x.id));
     const pool = fresh.length ? fresh : extras;
@@ -13097,7 +13093,7 @@
   }
   function applyLanguage() {
     document.documentElement.lang = currentLang === 'ja' ? 'ja' : 'ko';
-    document.title = currentLang === 'ja' ? 'test 8.44 - 私たちの一日展覧会' : 'test 8.44 - 우리들의 하루 전시회';
+    document.title = currentLang === 'ja' ? 'test 8.45 - 私たちの一日展覧会' : 'test 8.45 - 우리들의 하루 전시회';
     document.getElementById('langModalTitle').textContent = currentLang === 'ja' ? '言語選択' : '언어 선택';
     document.getElementById('langKoBtn').classList.toggle('selected', currentLang === 'ko');
     document.getElementById('langJaBtn').classList.toggle('selected', currentLang === 'ja');
