@@ -4,7 +4,7 @@
 
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>test 8.48 - 우리들의 하루 전시회</title>
+  <title>test 8.49 - 우리들의 하루 전시회</title>
   <link rel="manifest" href="manifest.webmanifest" />
   <script>
     // test 8.44: 홈 화면 추가(설치) 프롬프트를 일찍 잡아둠. 웹앱은 위젯을 만들 수 없어 홈 아이콘이 정식 경로.
@@ -1173,7 +1173,7 @@
     .room-controls-row { width: 100%; max-width: 368px; margin-top: 10px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
     .room-hint { color: #b5c4be; font-size: 10px; font-weight: 500; line-height: 1.3; flex: 1; }
     .room-btn-group { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
-    /* test 8.48: 귀여운 룰렛 — 점수 칸이 그려진 바퀴는 고정, 화살표만 돌다 천천히 멈춤 */
+    /* test 8.49: 귀여운 룰렛 — 점수 칸이 그려진 바퀴는 고정, 화살표만 돌다 천천히 멈춤 */
     .room-dice-btn{position:relative;width:48px;height:48px;flex-shrink:0;border:none;background:transparent;cursor:pointer;padding:0;-webkit-tap-highlight-color:transparent}
     .room-dice-btn svg{width:48px;height:48px;display:block;filter:drop-shadow(0 3px 6px rgba(0,0,0,.45))}
     .room-dice-btn.is-done svg{opacity:.55;filter:grayscale(.35) drop-shadow(0 2px 4px rgba(0,0,0,.4))}
@@ -1955,7 +1955,7 @@
     #loginOverlay.pin-skin-mode .login-pin-dot.filled{background:#ffd97a;border-color:#ffd97a;box-shadow:0 0 14px #ffd97a}
     #loginOverlay.pin-skin-mode .login-pad{position:absolute;inset:0;margin:0;display:block}
     #loginOverlay.pin-skin-mode .login-pad button{position:absolute;width:17.5%;height:auto;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;border:none;background:transparent;color:transparent;font-size:0;cursor:pointer;-webkit-tap-highlight-color:transparent;overflow:hidden}
-    /* test 8.48: 누르면 코인 안에 은은한 빛이 번졌다가 천천히 사라짐 */
+    /* test 8.49: 누르면 코인 안에 은은한 빛이 번졌다가 천천히 사라짐 */
     #loginOverlay.pin-skin-mode .login-pad button:not(.login-pad-util)::after{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .65s ease-out;background:radial-gradient(circle at center,rgba(255,246,214,.55) 0%,rgba(255,226,160,.34) 45%,rgba(255,210,120,.14) 72%,rgba(255,205,110,0) 100%)}
     #loginOverlay.pin-skin-mode .login-pad button.pin-press:not(.login-pad-util)::after{opacity:1;transition:opacity .09s ease-out}
     #loginOverlay.pin-skin-mode .login-pad button.login-pad-util{width:auto;aspect-ratio:auto;height:auto;padding:7px 14px;border-radius:999px;background:rgba(0,0,0,.5);color:#fff;font-size:12.5px;font-weight:700;backdrop-filter:blur(3px)}
@@ -2150,98 +2150,7 @@
     #recommendPanel .recommend-desc small { display:block; font-size:10.5px; font-weight:800; color:#b45309; margin-bottom:2px; }
 
 
-  
-    text-align:right; padding:7px 13px 8px; min-width:118px; border-radius:16px;
-    background: linear-gradient(180deg, rgba(244,212,138,.16), rgba(244,212,138,.035));
-    border:1px solid rgba(244,212,138,.30);
-    box-shadow: 0 8px 26px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.12);
-  }
-  @keyframes cd-bump{ 0%{transform:scale(1)} 35%{transform:scale(1.10)} 100%{transform:scale(1)} }
-
-  
-    display:inline-flex; align-items:center; gap:7px; padding:4px 11px 4px 5px; border-radius:999px;
-    font-size:10.5px; font-weight:700; letter-spacing:.14em; color:#b8c2e4;
-    background: rgba(255,255,255,.045); border:1px solid rgba(255,255,255,.10);
-  }
-    font-style:normal; padding:2px 8px; border-radius:999px; letter-spacing:.04em;
-    background: linear-gradient(180deg,#f7dd9b,#c99a41); color:#231705; font-weight:800; font-size:10.5px;
-  }
-    margin:7px 0 0; font-size:21px; font-weight:800; letter-spacing:-.01em; line-height:1.22;
-    background: linear-gradient(92deg,#ffffff 0%, #ffe6b3 34%, #c8dcff 68%, #ffffff 100%);
-    -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; color:transparent;
-  }
-
-  
-    position:absolute; left:50%; top:50%; width:74%; aspect-ratio:1; transform:translate(-50%,-50%);
-    border-radius:50%; pointer-events:none; filter:blur(34px); opacity:.85;
-    transition: background .5s ease, opacity .4s ease;
-    background: radial-gradient(circle, rgba(150,180,255,.5) 0%, transparent 68%);
-  }
-    position:absolute; left:50%; top:48%; width:46%; aspect-ratio:1; border-radius:50%;
-    border:2px solid rgba(255,236,190,.85); transform:translate(-50%,-50%) scale(.4);
-    opacity:0; pointer-events:none;
-  }
-  @keyframes cd-ringOut{ 0%{opacity:.95; transform:translate(-50%,-50%) scale(.35)} 100%{opacity:0; transform:translate(-50%,-50%) scale(1.55)} }
-    position:absolute; left:50%; top:15%; transform:translate(-50%,-50%);
-    font-size:34px; font-weight:900; letter-spacing:-.01em; color:#fff0c0; white-space:nowrap;
-    text-shadow: 0 0 22px rgba(255,205,90,.85), 0 0 60px rgba(255,170,80,.45), 0 3px 0 rgba(70,40,0,.45);
-    animation: cd-gainUp 1.65s cubic-bezier(.2,.85,.25,1) forwards;
-  }
-  @keyframes cd-gainUp{
-    0%{ opacity:0; transform:translate(-50%,-10%) scale(.5); }
-    16%{ opacity:1; transform:translate(-50%,-50%) scale(1.16); }
-    30%{ transform:translate(-50%,-60%) scale(1); }
-    72%{ opacity:1; }
-    100%{ opacity:0; transform:translate(-50%,-200%) scale(.96); }
-  }
-    position:absolute; transform:translate(-50%,-50%); opacity:0; pointer-events:none; line-height:1; font-style:normal;
-    animation: cd-sparkFly var(--d,.9s) cubic-bezier(.15,.6,.3,1) forwards;
-  }
-  @keyframes cd-sparkFly{
-    0%{ opacity:0; transform:translate(-50%,-50%) scale(.3) rotate(0deg); }
-    18%{ opacity:1; }
-    100%{ opacity:0; transform: translate(calc(-50% + var(--dx,0px)), calc(-50% + var(--dy,0px))) scale(1.15) rotate(var(--rot,0deg)); }
-  }
-
-    position:absolute; left:50%; top:46%; transform:translate(-50%,-50%) scale(.88);
-    min-width:228px; max-width:86%; text-align:center; padding:14px 20px 13px; border-radius:18px;
-    background: linear-gradient(180deg, rgba(30,26,44,.94), rgba(12,12,24,.94));
-    border:1.5px solid rgba(255,214,130,.75);
-    box-shadow: 0 18px 50px rgba(0,0,0,.65), 0 0 40px rgba(255,190,90,.25), inset 0 1px 0 rgba(255,255,255,.12);
-    opacity:0; pointer-events:none; transition: opacity .18s ease, transform .18s cubic-bezier(.2,1.4,.4,1);
-    z-index:5;
-  }
-  @keyframes cd-toastPop{ 0%{transform:translate(-50%,-50%) scale(.8)} 60%{transform:translate(-50%,-50%) scale(1.05)} 100%{transform:translate(-50%,-50%) scale(1)} }
-
-    position:absolute; left:50%; bottom:2px; transform:translateX(-50%);
-    display:inline-flex; align-items:center; gap:7px; padding:6px 13px; border-radius:999px;
-    font-size:11.5px; font-weight:700; letter-spacing:.08em; color:#dfe6ff; white-space:nowrap;
-    background: rgba(20,26,52,.6); border:1px solid rgba(160,190,255,.25);
-    backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); pointer-events:none;
-    transition: opacity .25s, transform .25s;
-    animation: cd-hintFloat 2.4s ease-in-out infinite;
-  }
-  @keyframes cd-hintFloat{ 0%,100%{ margin-bottom:0; } 50%{ margin-bottom:5px; } }
-  @keyframes cd-dotPulse{ 0%{ box-shadow:0 0 0 0 rgba(255,220,150,.65);} 100%{ box-shadow:0 0 0 10px rgba(255,220,150,0);} }
-
-  
-    display:inline-flex; align-items:center; gap:7px; padding:6px 14px; border-radius:999px;
-    font-size:12px; font-weight:800; letter-spacing:.02em;
-    background: rgba(255,255,255,.055); border:1px solid rgba(255,255,255,.12); color:#dfe6fa;
-    transition: background .3s, border-color .3s, color .3s;
-  }
-  @keyframes cd-chipShake{ 0%,100%{transform:translateX(0)} 20%{transform:translateX(-5px)} 40%{transform:translateX(5px)} 60%{transform:translateX(-3px)} 80%{transform:translateX(3px)} }
-
-  
-
-  
-    flex:none; margin-top:10px; padding:9px 10px 10px; border-radius:16px;
-    background: rgba(10,13,26,.72); border:1px dashed rgba(140,160,220,.28);
-    display:flex; flex-direction:column; gap:7px;
-  }
-
-  @media (max-height: 740px){
-  }
+    /* test 8.49: 주사위(cd-*) 깨진 CSS 흔적 제거 */
     /* test 8.44 */
     #previewToast { white-space:normal; max-width:min(92vw,360px); width:max-content; text-align:center; line-height:1.45; word-break:keep-all; overflow-wrap:anywhere; border-radius:18px; }
     .coco-bubble { word-break:break-word; overflow-wrap:anywhere; white-space:pre-wrap; }
@@ -2249,9 +2158,6 @@
     .visitors-row .visitor-avatar { width:min(40px,100%); }
     .visitor-unit { max-width:46px; }
     #todayChecklist { display:flex; flex-direction:column; align-items:flex-end; gap:3px; z-index:60; }
-      background: radial-gradient(110% 60% at 50% 30%, rgba(44,60,120,.55) 0%, rgba(16,20,42,.55) 42%, rgba(5,6,13,0) 72%), radial-gradient(150% 80% at 50% 115%, #0d1126 0%, #05060c 58%), #05060c;
-      border:1px solid rgba(244,212,138,.35); box-shadow:0 24px 60px rgba(0,0,0,.6); }
-    #diceClose { position:absolute; top:10px; right:10px; z-index:6; width:34px; height:34px; border-radius:50%; border:1px solid rgba(244,212,138,.5); background:rgba(10,10,22,.7); color:#ffe9b3; font-size:17px; cursor:pointer; }
     .gift-confirm-card { background:#fffdf8; color:#18181b; border-radius:22px; padding:22px 20px; width:100%; max-width:340px; text-align:center; box-shadow:0 24px 48px rgba(0,0,0,.45); }
     .gift-confirm-rows { margin:14px 0 4px; font-size:14px; line-height:1.9; font-weight:700; color:#44403c; }
     .gift-confirm-rows b { color:#b8860b; }
@@ -2268,11 +2174,38 @@
     #loginOverlay.pin-skin-mode .login-title { top:3.2%; font-size:15px; padding:5px 16px; }
     #loginOverlay.pin-skin-mode .login-back-btn { bottom:1.6%; font-size:11.5px; padding:6px 14px; line-height:1.35; }
     #loginOverlay.pin-skin-mode .login-msg { bottom:7.2%; width:82%; font-size:11.5px; }
+
+    /* test 8.49: 모바일 높이/제스처 + 회의실 줄바꿈 + 미니 달력 */
+    #app { padding-bottom: env(safe-area-inset-bottom); }
+    .modal-sheet, .room-shell, .coco-chat-sheet { max-height: calc(100svh - env(safe-area-inset-top) - env(safe-area-inset-bottom)); }
+    #pixelRoomCanvas, .pixel-room-canvas { touch-action: none; }
+    #myPhotosOverlay .my-photos-track, .my-photos-scroll { touch-action: pan-x pan-y; overscroll-behavior: contain; }
+    .gallery-viewport { touch-action: pan-x pan-y; overscroll-behavior-x: contain; }
+    #meetingRoomOverlay .meeting-hint, #meetingRoomOverlay .mc-bubble, #meetingRoomOverlay .opinion-note,
+    #meetingRoomOverlay .room-title, #meetingRoomOverlay .meeting-dash span { word-break: keep-all; overflow-wrap: break-word; line-break: strict; }
+    .date-pill { cursor:pointer; -webkit-tap-highlight-color:transparent; }
+    #miniCalOverlay { position:fixed; inset:0; z-index:12600; display:none; align-items:center; justify-content:center; background:rgba(16,14,12,.6); padding:18px; }
+    #miniCalOverlay.open { display:flex; }
+    .mini-cal-card { width:100%; max-width:340px; background:#fffdf8; border-radius:22px; padding:18px 16px 14px; box-shadow:0 24px 48px rgba(0,0,0,.45); font-family:var(--sans-font); }
+    .mini-cal-head { display:flex; align-items:center; justify-content:space-between; margin-bottom:10px; }
+    .mini-cal-title { font-size:16px; font-weight:900; color:#27272a; }
+    .mini-cal-nav { width:34px; height:34px; border-radius:50%; border:1px solid #e7ddcb; background:#fff; font-size:17px; cursor:pointer; }
+    .mini-cal-nav:disabled { opacity:.3; }
+    .mini-cal-grid { display:grid; grid-template-columns:repeat(7,1fr); gap:4px; }
+    .mini-cal-dow { text-align:center; font-size:11px; font-weight:800; color:#a39a8a; padding:2px 0; }
+    .mini-cal-day { position:relative; aspect-ratio:1; border:none; border-radius:12px; background:#faf6ec; font-size:13px; font-weight:700; color:#44403c; cursor:pointer; font-family:var(--sans-font); }
+    .mini-cal-day:disabled { opacity:.25; cursor:default; }
+    .mini-cal-day.is-today { outline:2px solid #d4a017; }
+    .mini-cal-day.is-current { background:#18181b; color:#fff; }
+    .mini-cal-day .cal-stamp { position:absolute; right:2px; top:1px; font-size:10px; }
+    .mini-cal-legend { margin-top:10px; font-size:11.5px; font-weight:700; color:#78716c; text-align:center; word-break:keep-all; }
   </style>
 </head>
 <body class="intro-lock">
 
 <div id="previewToast"></div>
+<div id="miniCalOverlay" role="dialog" aria-modal="true"><div class="mini-cal-card"><div class="mini-cal-head"><button type="button" class="mini-cal-nav" id="miniCalPrev">‹</button><div class="mini-cal-title" id="miniCalTitle"></div><button type="button" class="mini-cal-nav" id="miniCalNext">›</button></div><div class="mini-cal-grid" id="miniCalGrid"></div><div class="mini-cal-legend" id="miniCalLegend"></div></div></div>
+
 <div id="tutLayer"><div id="tutHole"></div><button type="button" id="tutSkip">Skip</button><div class="tut-arrow" id="tutLeft">‹</div><div class="tut-arrow" id="tutRight">›</div><div class="tut-finger" id="tutFinger"></div><div id="tutTip"><div id="tutText"></div><div id="tutJa"></div><button type="button" id="tutOk">확인</button></div></div>
 <div id="pickAnchorPopup"></div>
 
@@ -2356,7 +2289,7 @@
   </main>
 
   <footer class="bottom-bar">
-    <div id="versionBadge" title="테스트">test 8.48</div>
+    <div id="versionBadge" title="테스트">test 8.49</div>
     <button class="upload-btn" id="openUploadBtn">+ 오늘의 작품 출품하기</button>
     <div class="bottom-hint" id="bottomHintText">'인수'님, 작품을 눌러 크게 감상하고, 내 캐릭터는 한줄평, 친구 캐릭터는 방 놀러 가기예요.</div>
   </footer>
@@ -2638,7 +2571,7 @@
       <div class="admin-header-row">
         <span class="admin-badge">ADMIN</span>
         <div>
-          <h3 class="modal-title">전시회 관리자 설정 <span style="font-size:11px; color:#71717a; font-weight:500;">test 8.48</span></h3>
+          <h3 class="modal-title">전시회 관리자 설정 <span style="font-size:11px; color:#71717a; font-weight:500;">test 8.49</span></h3>
           <div class="modal-sub">프레임·핀조명·글꼴·BGM은 <span id="adminModalDateText" style="text-decoration:underline;"></span> 당일에만 적용됩니다</div>
         </div>
       </div>
@@ -3363,7 +3296,7 @@
     const m = MEMBERS.find(x => x.id === memberId);
     if (!m || !profile || typeof profile !== 'object') return;
     const n = cleanMemberName(profile.name);
-    if (n && !OLD_DEFAULT_NAMES.includes(n)) m.name = n; // test 8.48: 관리자도 이름 변경 가능 (기본 인수)
+    if (n && !OLD_DEFAULT_NAMES.includes(n)) m.name = n; // test 8.49: 관리자도 이름 변경 가능 (기본 인수)
     if (m.id === 'pending' && typeof profile.slotOpen === 'boolean') {
       m.slotOpen = profile.slotOpen;
       m.disabled = !profile.slotOpen;
@@ -4857,7 +4790,7 @@
     document.getElementById('myProfileBadge').style.display = curUser.isAdmin ? 'inline-block' : 'none';
     const nameInput = document.getElementById('myNameInput');
     const nameSaveBtn = document.getElementById('saveMyNameBtn');
-    nameInput.disabled = false; // test 8.48: 관리자도 이름 변경 가능
+    nameInput.disabled = false; // test 8.49: 관리자도 이름 변경 가능
     nameInput.placeholder = '새 이름 입력 (최대 6글자)';
     if (nameSaveBtn) nameSaveBtn.disabled = false;
     nameInput.value = curUser.name;
@@ -4894,7 +4827,7 @@
       renderAll();
     } else showToast('이름이 변경되었습니다.');
   }
-  document.getElementById('saveMyNameBtn').onclick = () => saveMyName(false);
+  document.getElementById('saveMyNameBtn').onclick = () => { document.getElementById('myNameInput').blur(); saveMyName(true); }; // test 8.49: 저장해도 MY에 머무름
   document.getElementById('myNameInput').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); e.target.blur(); saveMyName(true); } }); // 확인/이동: 키보드 내리고 MY에 머무름
   document.getElementById('myNameInput').addEventListener('input', e => { const v = [...e.target.value]; if (v.length > 6) { e.target.value = v.slice(0, 6).join(''); showToast('이름은 최대 6글자까지예요.'); } document.getElementById('myNameCounter').textContent = `${[...e.target.value].length} / 6`; });
 
@@ -10409,10 +10342,10 @@
     try { localStorage.setItem(TINKERBELL_KEY, TODAY_DATE); } catch (err) {}
     const me = MEMBERS.find(m => m.id === currentUserId);
     if (me) {
-      me.points = (Number.isFinite(me.points) ? me.points : 1000) + 5;
+      me.points = (Number.isFinite(me.points) ? me.points : 1000) + 10; // test 8.49: 팅커벨 10P
       saveMemberStates();
     }
-    showToast('🧚 팅커벨 포인트 +5 획득!');
+    showToast('🧚 팅커벨 포인트 +10 획득!');
     setTimeout(stopTinkerbell, 480);
   });
   window.__spawnTinkerbell = () => maybeSpawnTinkerbell(true);
@@ -10802,7 +10735,7 @@
     try {
       const data = {};
       BACKUP_KEYS().forEach(k => { data[k] = localStorage.getItem(k); });
-      const payload = { app: '우리들의 하루 전시회', version: 'test 8.48', exportedAt: new Date().toISOString(), data };
+      const payload = { app: '우리들의 하루 전시회', version: 'test 8.49', exportedAt: new Date().toISOString(), data };
       const blob = new Blob([JSON.stringify(payload)], { type: 'application/json' });
       const a = document.createElement('a');
       a.href = URL.createObjectURL(blob);
@@ -11482,7 +11415,7 @@
   };
   let wkxData = null, wkxSelected = 0, wkxTemplateImg = null, wkxToastTimer = null;
 
-  /* test 8.48: 내 방 회전 버튼 왼쪽 룰렛. 점수 칸 바퀴는 고정, 화살표만 돌다 천천히 멈춰 당첨 칸을 가리킴.
+  /* test 8.49: 내 방 회전 버튼 왼쪽 룰렛. 점수 칸 바퀴는 고정, 화살표만 돌다 천천히 멈춰 당첨 칸을 가리킴.
      값 30/50/70/100/150/200/500P, 확률 34/27/18/11/6/3.5/0.5%, 하루 2회(관리자 무제한), 기록은 멤버 diceRolls 배열로 서버 동기화. */
   function diceTodayKey() { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; }
   const ROULETTE_VALUES = [30, 50, 70, 100, 150, 200, 500];
@@ -13096,7 +13029,7 @@
   }
   function applyLanguage() {
     document.documentElement.lang = currentLang === 'ja' ? 'ja' : 'ko';
-    document.title = currentLang === 'ja' ? 'test 8.48 - 私たちの一日展覧会' : 'test 8.48 - 우리들의 하루 전시회';
+    document.title = currentLang === 'ja' ? 'test 8.49 - 私たちの一日展覧会' : 'test 8.49 - 우리들의 하루 전시회';
     document.getElementById('langModalTitle').textContent = currentLang === 'ja' ? '言語選択' : '언어 선택';
     document.getElementById('langKoBtn').classList.toggle('selected', currentLang === 'ko');
     document.getElementById('langJaBtn').classList.toggle('selected', currentLang === 'ja');
@@ -13592,6 +13525,37 @@
     }
   }
 
+
+  /* test 8.49: user_state 병합 — 서버가 더 새로우면 버리지 않고 항목별로 합쳐 다시 올림 */
+  function sb2MergeBlobs(local, server){
+    if(!server || server.giftOnly) return local;
+    const out=JSON.parse(JSON.stringify(server));
+    const lm=local.member||{}, sm=out.member||(out.member={});
+    const union=(a,b)=>[...new Set([...(a||[]),...(b||[])])];
+    sm.inventory=union(sm.inventory,lm.inventory);
+    sm.inventoryUids=union(sm.inventoryUids,lm.inventoryUids);
+    sm.ownedRooms=union(sm.ownedRooms,lm.ownedRooms);
+    sm.ownedRoomUids=union(sm.ownedRoomUids,lm.ownedRoomUids);
+    sm.visitDays=union(sm.visitDays,lm.visitDays);
+    sm.visitClaimed=union(sm.visitClaimed,lm.visitClaimed);
+    sm.claimedGiftIds=union(sm.claimedGiftIds,lm.claimedGiftIds);
+    sm.notifications=mergeNotifs(lm.notifications,sm.notifications);
+    sm.pendingGifts=mergePendingGifts(lm.pendingGifts,sm.pendingGifts,sm.claimedGiftIds);
+    sm.diceRolls=mergeDiceRolls(sm.diceRolls,lm.diceRolls);
+    // 포인트: 양쪽 동시 변경 시 큰 값 채택 (차감 부활 가능성은 한계로 남음), 로그는 날짜별 합집합
+    if(Number.isFinite(lm.points)&&Number.isFinite(sm.points)) sm.points=Math.max(lm.points,sm.points);
+    sm.pointLog=Object.assign({},sm.pointLog||{},lm.pointLog||{});
+    if(lm.tutorialDone===true) sm.tutorialDone=true;
+    // 장착/배치: 이 기기 최신 조작 우선, 서버에만 있는 키는 보존
+    sm.equipped=Object.assign({},sm.equipped||{},lm.equipped||{});
+    sm.roomEquipped=Object.assign({},sm.roomEquipped||{},lm.roomEquipped||{});
+    sm.specialDecor=Object.assign({},sm.specialDecor||{},lm.specialDecor||{});
+    out.layouts=Object.assign({},out.layouts||{},local.layouts||{});
+    if(local.name) out.name=local.name;
+    if(Number.isFinite(local.profileUpdatedAt)) out.profileUpdatedAt=Math.max(local.profileUpdatedAt,out.profileUpdatedAt||0);
+    return out;
+  }
+  window.__sb2MergeBlobs=sb2MergeBlobs;
   async function sb2FetchRow(memberId) {
     const res = await sbFetch('/rest/v1/user_state?select=*&user_id=eq.' + encodeURIComponent(memberId), { headers: sbHeaders() });
     const rows = await res.json();
@@ -13612,8 +13576,7 @@
       // (이름 변경 자체는 sb2MergeMemberProfile 병합 저장으로만 서버에 반영)
       if (server && server.state && typeof server.state === 'object') {
         const serverName = cleanMemberName(server.state.name);
-        if (memberId === 'insu') blob.name = '인수';
-        else if (serverName && !OLD_DEFAULT_NAMES.includes(serverName)) blob.name = serverName;
+        if (serverName && !OLD_DEFAULT_NAMES.includes(serverName)) blob.name = serverName;
         if (memberId === 'pending' && typeof server.state.slotOpen === 'boolean') blob.slotOpen = server.state.slotOpen;
         if (Number.isFinite(server.state.profileUpdatedAt)) blob.profileUpdatedAt = server.state.profileUpdatedAt;
         if (server.state.member) {
@@ -13634,15 +13597,13 @@
         sb2Dequeue('userState', memberId); return true;
       }
       if (server && !server.state?.giftOnly && meta[memberId]?.serverUpdatedAt &&
-          server.updated_at > meta[memberId].serverUpdatedAt && !opts.localNewer) {
-        sb2ApplyBlob(memberId, server.state);
+          server.updated_at > meta[memberId].serverUpdatedAt && !opts.localNewer && !opts._merged) {
+        // test 8.49: 덮어쓰기 대신 병합해서 다시 올림 (충돌 시 1회 재시도)
+        const merged = sb2MergeBlobs(blob, server.state);
+        sb2ApplyBlob(memberId, merged);
         sb2ReapplyQueuedProfiles();
-        meta[memberId] = { hash: sb2Hash(JSON.stringify(sb2BuildBlob(memberId))), serverUpdatedAt: server.updated_at };
-        sb2MetaSave(meta);
-        sb2Dequeue('userState', memberId);
-        showToast('다른 기기 기록을 불러왔어요.');
         if (typeof renderAll === 'function') renderAll();
-        return true;
+        return sb2PushMember(memberId, Object.assign({}, opts, { localNewer:true, _merged:true, force:true }));
       }
       const res = await sbFetch('/rest/v1/user_state?on_conflict=user_id', {
         method: 'POST',
@@ -14384,7 +14345,7 @@
       if (k === 'clear' || k === 'back') b.className = 'login-pad-util';
       b.dataset.pinKey = k;
       b.addEventListener('pointerdown', () => b.classList.add('pin-press'));
-      ['pointerup','pointerleave','pointercancel'].forEach(ev => b.addEventListener(ev, () => b.classList.remove('pin-press'))); // test 8.48: 떼면 CSS로 0.65초 서서히 사라짐
+      ['pointerup','pointerleave','pointercancel'].forEach(ev => b.addEventListener(ev, () => b.classList.remove('pin-press'))); // test 8.49: 떼면 CSS로 0.65초 서서히 사라짐
       b.onclick = () => pinPress(k);
       pad.appendChild(b);
     });
@@ -15054,6 +15015,77 @@
   // 들어갈 때마다 로그인: 새로고침해도 이름+PIN부터. PIN 초기화 여부는 이름 선택 때 확인됨.
   showLogin('');
 
+
+  /* ===== test 8.49: 미니 달력 (날짜 알약 탭) ===== */
+  (function(){
+    let calCursor=null;
+    const ov=document.getElementById('miniCalOverlay');
+    function isJa(){ return document.documentElement.lang==='ja'; }
+    function renderCal(){
+      const grid=document.getElementById('miniCalGrid'); if(!grid) return;
+      const y=calCursor.getFullYear(), mo=calCursor.getMonth();
+      document.getElementById('miniCalTitle').textContent=isJa()?`${y}年${mo+1}月`:`${y}년 ${mo+1}월`;
+      document.getElementById('miniCalLegend').textContent=isJa()?'🎨 作品が出品された日です':'🎨 작품이 출품된 날이에요';
+      const dows=isJa()?['日','月','火','水','木','金','土']:['일','월','화','수','목','금','토'];
+      let html=dows.map(d=>`<div class="mini-cal-dow">${d}</div>`).join('');
+      const first=new Date(y,mo,1), startDow=first.getDay(), days=new Date(y,mo+1,0).getDate();
+      const todayIso=sbIsoDate(TODAY_DATE), startIso=sbIsoDate(DATES[0]);
+      const curIso=sbIsoDate(DATES[currentDateIdx]||TODAY_DATE);
+      for(let i=0;i<startDow;i++) html+='<div></div>';
+      for(let d=1;d<=days;d++){
+        const iso=`${y}-${String(mo+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+        const disp=sbDisplayDate(iso);
+        const has=exhibitions[disp] && exhibitions[disp].artworks.some(a=>!sbIsSeedArt(a));
+        const dis=iso<startIso||iso>todayIso;
+        html+=`<button type="button" class="mini-cal-day${iso===todayIso?' is-today':''}${iso===curIso?' is-current':''}" data-iso="${iso}" ${dis?'disabled':''}>${d}${has?'<span class="cal-stamp">🎨</span>':''}</button>`;
+      }
+      grid.innerHTML=html;
+      grid.querySelectorAll('.mini-cal-day:not(:disabled)').forEach(b=>b.onclick=()=>{
+        const idx=DATES.indexOf(sbDisplayDate(b.dataset.iso));
+        if(idx>=0){ currentDateIdx=idx; renderAll(); }
+        ov.classList.remove('open');
+      });
+      const minD=new Date(startIso+'T00:00:00'), maxD=new Date(todayIso+'T00:00:00');
+      document.getElementById('miniCalPrev').disabled=(y===minD.getFullYear()&&mo===minD.getMonth());
+      document.getElementById('miniCalNext').disabled=(y===maxD.getFullYear()&&mo===maxD.getMonth());
+    }
+    window.__openMiniCal=function(){
+      const cur=new Date(sbIsoDate(DATES[currentDateIdx]||TODAY_DATE)+'T00:00:00');
+      calCursor=new Date(cur.getFullYear(),cur.getMonth(),1);
+      renderCal(); ov.classList.add('open');
+    };
+    const pill=document.querySelector('.date-pill');
+    if(pill) pill.addEventListener('click',()=>window.__openMiniCal());
+    document.getElementById('miniCalPrev').onclick=()=>{ calCursor.setMonth(calCursor.getMonth()-1); renderCal(); };
+    document.getElementById('miniCalNext').onclick=()=>{ calCursor.setMonth(calCursor.getMonth()+1); renderCal(); };
+    ov.addEventListener('click',e=>{ if(e.target===ov) ov.classList.remove('open'); });
+  })();
+
+  /* ===== test 8.49: 폴링 동기화 (15초, 화면 보일 때만) =====
+     Supabase Realtime 웹소켓 대신 폴링: RLS/채널 설정 없이 publishable key로 동작.
+     입력 중/튜토리얼 중에는 건너뛰어 방해하지 않음. */
+  let __pollBusy=false, __pollTimer=null;
+  async function __pollSync(reason){
+    if(__pollBusy || document.hidden || !loginUserId) return;
+    const ae=document.activeElement;
+    if(ae && (ae.tagName==='INPUT'||ae.tagName==='TEXTAREA') && ae.value) return;
+    const tut=document.getElementById('tutLayer');
+    if(tut && tut.classList.contains('open')) return;
+    __pollBusy=true;
+    try{ await sbSyncFromServer(); await sb2SyncFromServer(); }
+    catch(e){ console.warn('폴링 동기화 실패',reason,e); }
+    finally{ __pollBusy=false; }
+  }
+  window.__pollSyncNow=__pollSync;
+  __pollTimer=setInterval(()=>__pollSync('interval'),15000);
+  document.addEventListener('visibilitychange',()=>{ if(!document.hidden) __pollSync('visible'); });
+  window.addEventListener('focus',()=>__pollSync('focus'));
+
+  /* test 8.49: 키보드 뷰포트 (iOS Safari) — visualViewport 높이 변수 */
+  (function(){
+    function upd(){ if(window.visualViewport) document.documentElement.style.setProperty('--vvh', window.visualViewport.height+'px'); }
+    if(window.visualViewport){ window.visualViewport.addEventListener('resize',upd); upd(); }
+  })();
 </script>
 </body>
 </html>
