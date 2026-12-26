@@ -4,7 +4,7 @@
 
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>test 8.60 - 우리들의 하루 전시회</title>
+  <title>test 8.61 - 우리들의 하루 전시회</title>
   <link rel="manifest" href="manifest.webmanifest" />
   <script>
     // test 8.44: 홈 화면 추가(설치) 프롬프트를 일찍 잡아둠. 웹앱은 위젯을 만들 수 없어 홈 아이콘이 정식 경로.
@@ -2308,7 +2308,7 @@
   </main>
 
   <footer class="bottom-bar">
-    <div id="versionBadge" title="테스트">test 8.60</div>
+    <div id="versionBadge" title="테스트">test 8.61</div>
     <button class="upload-btn" id="openUploadBtn">+ 오늘의 작품 출품하기</button>
     <div class="bottom-hint" id="bottomHintText">'인수'님, 작품을 눌러 크게 감상하고, 내 캐릭터는 한줄평, 친구 캐릭터는 방 놀러 가기예요.</div>
   </footer>
@@ -2590,7 +2590,7 @@
       <div class="admin-header-row">
         <span class="admin-badge">ADMIN</span>
         <div>
-          <h3 class="modal-title">전시회 관리자 설정 <span style="font-size:11px; color:#71717a; font-weight:500;">test 8.60</span></h3>
+          <h3 class="modal-title">전시회 관리자 설정 <span style="font-size:11px; color:#71717a; font-weight:500;">test 8.61</span></h3>
           <div class="modal-sub">프레임·핀조명·글꼴·BGM은 <span id="adminModalDateText" style="text-decoration:underline;"></span> 당일에만 적용됩니다</div>
         </div>
       </div>
@@ -10842,7 +10842,7 @@
     try {
       const data = {};
       BACKUP_KEYS().forEach(k => { data[k] = localStorage.getItem(k); });
-      const payload = { app: '우리들의 하루 전시회', version: 'test 8.60', exportedAt: new Date().toISOString(), data };
+      const payload = { app: '우리들의 하루 전시회', version: 'test 8.61', exportedAt: new Date().toISOString(), data };
       const blob = new Blob([JSON.stringify(payload)], { type: 'application/json' });
       const a = document.createElement('a');
       a.href = URL.createObjectURL(blob);
@@ -13174,7 +13174,7 @@
   }
   function applyLanguage() {
     document.documentElement.lang = currentLang === 'ja' ? 'ja' : 'ko';
-    document.title = currentLang === 'ja' ? 'test 8.60 - 私たちの一日展覧会' : 'test 8.60 - 우리들의 하루 전시회';
+    document.title = currentLang === 'ja' ? 'test 8.61 - 私たちの一日展覧会' : 'test 8.61 - 우리들의 하루 전시회';
     document.getElementById('langModalTitle').textContent = currentLang === 'ja' ? '言語選択' : '언어 선택';
     document.getElementById('langKoBtn').classList.toggle('selected', currentLang === 'ko');
     document.getElementById('langJaBtn').classList.toggle('selected', currentLang === 'ja');
@@ -15341,12 +15341,12 @@
   setInterval(showNextNotification, 1200);
   window.__showNextNotification = showNextNotification;
 
-  /* PIN 스킨 고정 좌표 합성 (test 8.60): 15장 전부 이미지 자체를 affine 워프해
-     숫자 격자를 x=27/50/73%, y=42.5/56.5/70.5/84.5%, 점 y=28.5% x=38/46/54/62%로 통일.
-     새 디자인 추가 시 이미지를 같은 격자로 워프해서 pin-skins.js에 넣으면 좌표 수정 없이 자동 맞춤. */
+  /* PIN 스킨 시트 패널 (test 8.61): 5x3 시트에서 패널 302x537을 그대로 추출(라벨 제외)해 540x960으로 업스케일.
+     고정 좌표: 점 y=28.5% x=38/46/54/62%, 숫자 x=27/50/73% y=42.5/56.5/70.5/84.5% 가로폭 17.5% (15장 동일).
+     새 디자인 추가 시 같은 격자로 만든 이미지를 pin-skins.js에 넣으면 좌표 수정 없이 자동 맞춤. */
   const PIN_FIXED = { coin: 17.5, dots: 28.5, dotXs: [38, 46, 54, 62], rows: [42.5, 56.5, 70.5, 84.5], xs: [27, 50, 73] };
-  const PIN_SKINS = ['egypt','maya','gallery','map','steam','pixel','star','sky','anpan','comet','wisteria','cherry','bath','totoro','ice']
-    .map(id => Object.assign({ id, ar: id === 'ice' ? 1.7 : 1, radius: (id === 'ice' || id === 'pixel') ? '18%' : '50%' }, PIN_FIXED));
+  const PIN_SKINS = ['himeji','yourname','castle','frozen','kimetsu','totoro','chihiro','anpanman','maya','dark','cozy','compass','observatory','steampunk','pyramid']
+    .map(id => Object.assign({ id, ar: id === 'frozen' ? 1.35 : 1, radius: (id === 'frozen' || id === 'cozy') ? '18%' : '50%' }, PIN_FIXED));
   let pinSkin = null;
   /* cover 표시 영역 계산: 이미지 % 좌표 -> 화면 px (긴 폰에서도 점/코인 정확히 겹침) */
   function layoutPinSkin() {
