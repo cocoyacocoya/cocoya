@@ -4,7 +4,7 @@
 
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>test 8.49 - 우리들의 하루 전시회</title>
+  <title>test 8.50 - 우리들의 하루 전시회</title>
   <link rel="manifest" href="manifest.webmanifest" />
   <script>
     // test 8.44: 홈 화면 추가(설치) 프롬프트를 일찍 잡아둠. 웹앱은 위젯을 만들 수 없어 홈 아이콘이 정식 경로.
@@ -2289,7 +2289,7 @@
   </main>
 
   <footer class="bottom-bar">
-    <div id="versionBadge" title="테스트">test 8.49</div>
+    <div id="versionBadge" title="테스트">test 8.50</div>
     <button class="upload-btn" id="openUploadBtn">+ 오늘의 작품 출품하기</button>
     <div class="bottom-hint" id="bottomHintText">'인수'님, 작품을 눌러 크게 감상하고, 내 캐릭터는 한줄평, 친구 캐릭터는 방 놀러 가기예요.</div>
   </footer>
@@ -2571,7 +2571,7 @@
       <div class="admin-header-row">
         <span class="admin-badge">ADMIN</span>
         <div>
-          <h3 class="modal-title">전시회 관리자 설정 <span style="font-size:11px; color:#71717a; font-weight:500;">test 8.49</span></h3>
+          <h3 class="modal-title">전시회 관리자 설정 <span style="font-size:11px; color:#71717a; font-weight:500;">test 8.50</span></h3>
           <div class="modal-sub">프레임·핀조명·글꼴·BGM은 <span id="adminModalDateText" style="text-decoration:underline;"></span> 당일에만 적용됩니다</div>
         </div>
       </div>
@@ -4220,6 +4220,7 @@
 
   const viewport = document.getElementById('galleryViewport');
   let dragMovedDistance = 0, slideStepW = 340, scrollToastTimer = null, suppressScrollSync = false;
+  let __preserveScrollLeft = null; // test 8.50: 폴링 갱신 시 갤러리 위치 그대로 유지
   let slideOffsets = [], slideWidths = [];
   function slideIndexAtScrollLeft(x) {
     let best = 0, bd = Infinity;
@@ -4343,11 +4344,12 @@
     });
 
     currentSlideIdx = Math.max(0, Math.min(items.length - 1, keepIdx));
-    scrollToSlide(currentSlideIdx, false);
+    if (__preserveScrollLeft != null) viewport.scrollLeft = __preserveScrollLeft; else scrollToSlide(currentSlideIdx, false);
     updateMasterpieceBadges();
     updateCaptionAndDots();
     requestAnimationFrame(() => requestAnimationFrame(() => {
-      scrollToSlide(currentSlideIdx, false);
+      if (__preserveScrollLeft != null) { viewport.scrollLeft = __preserveScrollLeft; __preserveScrollLeft = null; }
+      else scrollToSlide(currentSlideIdx, false);
       suppressScrollSync = false;
       viewport.style.scrollSnapType = '';
       viewport.style.scrollBehavior = '';
@@ -10735,7 +10737,7 @@
     try {
       const data = {};
       BACKUP_KEYS().forEach(k => { data[k] = localStorage.getItem(k); });
-      const payload = { app: '우리들의 하루 전시회', version: 'test 8.49', exportedAt: new Date().toISOString(), data };
+      const payload = { app: '우리들의 하루 전시회', version: 'test 8.50', exportedAt: new Date().toISOString(), data };
       const blob = new Blob([JSON.stringify(payload)], { type: 'application/json' });
       const a = document.createElement('a');
       a.href = URL.createObjectURL(blob);
@@ -12011,6 +12013,25 @@
     const hadCrown = hasCrown();
     let startSlide = currentSlideIdx, seenSettings = false, seenRoom = false, roomOk = false, okPressed = false, swipeBack = false;
     let aiBubbleSeen = false, aiChatSeen = false, diceTutDone = false, aiBubbleBaseline = '';
+    // test 8.50: 슬라이딩 단계는 손을 떼지 않아도/휙휙 넘겨도 이동 거리로 바로 인정.
+    // currentSlideIdx는 스크롤이 멈춘 뒤에야 바뀌어 빠른 flick·손가락 유지 시 놓쳤음.
+    const swipeG = { startX: null, dx: 0, minDx: 0, maxDx: 0, scrollBase: 0, minScroll: 0, maxScroll: 0, phaseAt: 0 };
+    const swipeReset = () => { const vp = $q('#galleryViewport'); const sl = vp ? vp.scrollLeft : 0;
+      swipeG.minDx = swipeG.maxDx = swipeG.dx; swipeG.scrollBase = swipeG.minScroll = swipeG.maxScroll = sl; swipeG.phaseAt = Date.now(); };
+    const swipeMove = x => { if (swipeG.startX == null) return; swipeG.dx = x - swipeG.startX;
+      swipeG.minDx = Math.min(swipeG.minDx, swipeG.dx); swipeG.maxDx = Math.max(swipeG.maxDx, swipeG.dx); };
+    const swipeStart = x => { swipeG.startX = x; swipeG.dx = 0; swipeG.minDx = 0; swipeG.maxDx = 0; swipeReset(); swipeG.minDx = 0; swipeG.maxDx = 0; };
+    const swipeScroll = () => { const vp = $q('#galleryViewport'); if (!vp) return; const sl = vp.scrollLeft;
+      swipeG.minScroll = Math.min(swipeG.minScroll, sl); swipeG.maxScroll = Math.max(swipeG.maxScroll, sl); };
+    const _gv = $q('#galleryViewport');
+    const _swHandlers = [
+      ['pointerdown', e => swipeStart(e.clientX)], ['pointermove', e => swipeMove(e.clientX)],
+      ['touchstart', e => { if (e.touches[0]) swipeStart(e.touches[0].clientX); }],
+      ['touchmove', e => { if (e.touches[0]) swipeMove(e.touches[0].clientX); }],
+      ['scroll', swipeScroll]
+    ];
+    if (_gv) _swHandlers.forEach(([t, f]) => _gv.addEventListener(t, f, { passive: true }));
+    window.__tutSwipeCleanup = () => { if (_gv) _swHandlers.forEach(([t, f]) => _gv.removeEventListener(t, f)); };
     window.__tutDiceDone = false; window.__tutDicePractice = false;
     const upPhase = () => !isOpen('uploadModal') ? 'open' : !document.getElementById('uploadPreviewImg').getAttribute('src') ? 'pick' : 'submit';
     const steps = [
@@ -12019,9 +12040,15 @@
         target: () => $q('#galleryViewport .slide-item:nth-child(' + (currentSlideIdx + 1) + ') .artwork-frame'),
         allow: () => [$q('#galleryViewport')], noClick: true,
         done: () => {
-          if (!swipeBack) { if (currentSlideIdx > startSlide) { swipeBack = true; startSlide = currentSlideIdx; } return false; }
+          swipeScroll();
+          if (!swipeBack) {
+            const movedLeft = currentSlideIdx > startSlide || swipeG.minDx <= -36 || (swipeG.maxScroll - swipeG.scrollBase) >= 36;
+            if (movedLeft) { swipeBack = true; startSlide = Math.max(startSlide, currentSlideIdx); swipeReset(); }
+            return false;
+          }
           startSlide = Math.max(startSlide, currentSlideIdx);
-          return currentSlideIdx < startSlide;
+          if (Date.now() - swipeG.phaseAt < 200) return false; // 같은 flick의 관성으로 양쪽 다 통과 방지
+          return currentSlideIdx < startSlide || (swipeG.dx - swipeG.minDx) >= 36; // 스크롤 관성 되돌림은 제외, 손가락 방향 전환/인덱스 변화만
         } },
       { skip: () => !!getMyArtworkToday(),
         text: () => ({ open: '사진을 출품해보세요', pick: '‘사진 선택하기’를 눌러주세요', submit: '‘전시관에 걸기’를 눌러주세요' })[upPhase()],
@@ -12104,6 +12131,7 @@
   function endTutorial() {
     if (!tut) return;
     clearInterval(tut.timer); tut = null;
+    if (window.__tutSwipeCleanup) { window.__tutSwipeCleanup(); window.__tutSwipeCleanup = null; }
     window.__tutDicePractice = false;
     document.getElementById('tutLayer').classList.remove('on');
     const _me2 = MEMBERS.find(m => m.id === loginUserId);
@@ -12230,7 +12258,9 @@
     }, { capture: true, passive: false });
   });
 
+  let __syncRenderDeferred = false; // test 8.50: 폴링 중 렌더 보류 (변경 없으면 아예 안 그림)
   function renderAll() {
+    if (__syncRenderDeferred) return;
     const curUser = MEMBERS.find(m => m.id === currentUserId);
     const todayFlag = isToday();
 
@@ -13029,7 +13059,7 @@
   }
   function applyLanguage() {
     document.documentElement.lang = currentLang === 'ja' ? 'ja' : 'ko';
-    document.title = currentLang === 'ja' ? 'test 8.49 - 私たちの一日展覧会' : 'test 8.49 - 우리들의 하루 전시회';
+    document.title = currentLang === 'ja' ? 'test 8.50 - 私たちの一日展覧会' : 'test 8.50 - 우리들의 하루 전시회';
     document.getElementById('langModalTitle').textContent = currentLang === 'ja' ? '言語選択' : '언어 선택';
     document.getElementById('langKoBtn').classList.toggle('selected', currentLang === 'ko');
     document.getElementById('langJaBtn').classList.toggle('selected', currentLang === 'ja');
@@ -15061,22 +15091,57 @@
     ov.addEventListener('click',e=>{ if(e.target===ov) ov.classList.remove('open'); });
   })();
 
-  /* ===== test 8.49: 폴링 동기화 (15초, 화면 보일 때만) =====
-     Supabase Realtime 웹소켓 대신 폴링: RLS/채널 설정 없이 publishable key로 동작.
-     입력 중/튜토리얼 중에는 건너뛰어 방해하지 않음. */
-  let __pollBusy=false, __pollTimer=null;
+  /* ===== test 8.50: 폴링 동기화 (15초, 화면 보일 때만) =====
+     변경이 없으면 렌더를 아예 하지 않아 15초마다 화면이 퉁퉁 튀지 않음.
+     동기화 중 renderAll은 보류하고, 상태 해시가 바뀐 경우에만 한 번 그림.
+     터치/스크롤/모달/입력/튜토리얼 중이면 그리기를 미루고, 갤러리 위치는 보존. */
+  let __pollBusy=false, __pollTimer=null, __pollPendingRender=false, __pollPointerDown=false, __pollLastInteractAt=0;
+  ['pointerdown','touchstart'].forEach(t=>document.addEventListener(t,()=>{__pollPointerDown=true;__pollLastInteractAt=Date.now();},{capture:true,passive:true}));
+  ['pointerup','pointercancel','touchend','touchcancel'].forEach(t=>document.addEventListener(t,()=>{__pollPointerDown=false;__pollLastInteractAt=Date.now();},{capture:true,passive:true}));
+  document.addEventListener('scroll',()=>{__pollLastInteractAt=Date.now();},{capture:true,passive:true});
+  function __pollInteracting(){
+    if(__pollPointerDown || Date.now()-__pollLastInteractAt<700) return true;
+    const ae=document.activeElement;
+    if(ae && (ae.tagName==='INPUT'||ae.tagName==='TEXTAREA'||ae.isContentEditable)) return true;
+    const tutEl=document.getElementById('tutLayer');
+    if(tutEl && tutEl.classList.contains('on')) return true;
+    return !!document.querySelector('.modal-backdrop.open, [id$="Overlay"].open');
+  }
+  function __pollStateHash(){
+    try{
+      const stable=v=>{ if(typeof v==='string') return v.length>240 ? v.length+':'+v.slice(0,80)+':'+v.slice(-80) : v;
+        if(Array.isArray(v)) return v.length ? v.map(x=>stable(x)===undefined?null:stable(x)) : undefined; // 빈 배열/객체는 없음과 동일 취급(picks [] 흔들림 방지)
+        if(v && typeof v==='object'){ const o={}; Object.keys(v).sort().forEach(k=>{ const sv=stable(v[k]); if(sv!==undefined) o[k]=sv; }); return Object.keys(o).length?o:undefined; }
+        return v; }; // 키 순서가 동기화 때마다 달라져도 같은 내용이면 같은 해시
+      const json=JSON.stringify(stable({ex:exhibitions,m:MEMBERS,gb:roomGuestbooks,t:commonTitle,s:commonSub,pv:pickVisibility}));
+      let h=5381; for(let i=0;i<json.length;i++) h=((h<<5)+h+json.charCodeAt(i))|0;
+      return json.length+':'+h;
+    }catch(e){ return 'err'+Date.now(); }
+  }
+  function __pollFlushRender(){
+    if(!__pollPendingRender || __pollInteracting()) return;
+    __pollPendingRender=false;
+    const vp=document.getElementById('galleryViewport');
+    __preserveScrollLeft = vp ? vp.scrollLeft : null;
+    renderAll();
+    if(vp && __preserveScrollLeft!=null) vp.scrollLeft=__preserveScrollLeft;
+  }
+  setInterval(__pollFlushRender,800);
   async function __pollSync(reason){
     if(__pollBusy || document.hidden || !loginUserId) return;
-    const ae=document.activeElement;
-    if(ae && (ae.tagName==='INPUT'||ae.tagName==='TEXTAREA') && ae.value) return;
-    const tut=document.getElementById('tutLayer');
-    if(tut && tut.classList.contains('open')) return;
+    if(__pollInteracting()) return; // 조작 중이면 이번 회차 건너뜀 (다음 15초/포커스 때)
     __pollBusy=true;
+    const before=__pollStateHash();
+    __syncRenderDeferred=true;
     try{ await sbSyncFromServer(); await sb2SyncFromServer(); }
     catch(e){ console.warn('폴링 동기화 실패',reason,e); }
-    finally{ __pollBusy=false; }
+    finally{
+      __syncRenderDeferred=false; __pollBusy=false;
+      window.__pollLast={before,after:__pollStateHash()}; if(window.__pollLast.after!==before){ __pollPendingRender=true; __pollFlushRender(); }
+    }
   }
   window.__pollSyncNow=__pollSync;
+  window.__pollDebug=()=>({pending:__pollPendingRender,interacting:__pollInteracting(),hash:__pollStateHash()});
   __pollTimer=setInterval(()=>__pollSync('interval'),15000);
   document.addEventListener('visibilitychange',()=>{ if(!document.hidden) __pollSync('visible'); });
   window.addEventListener('focus',()=>__pollSync('focus'));
