@@ -4,7 +4,7 @@
 
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>test 8.51 - 우리들의 하루 전시회</title>
+  <title>test 8.52 - 우리들의 하루 전시회</title>
   <link rel="manifest" href="manifest.webmanifest" />
   <script>
     // test 8.44: 홈 화면 추가(설치) 프롬프트를 일찍 잡아둠. 웹앱은 위젯을 만들 수 없어 홈 아이콘이 정식 경로.
@@ -876,6 +876,9 @@
       transition: opacity 0.16s ease;
     }
     .modal-backdrop.open { display: flex; }
+    #activityModal { z-index: 130; }
+    #activityModal .modal-card { height: min(86dvh, 680px); }
+    #activityList { flex: 1 1 auto; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; }
     .modal-backdrop.center-modal { align-items: center; padding: 16px; }
     .modal-backdrop.preview-hidden { opacity: 0 !important; pointer-events: none !important; }
     .modal-backdrop.preview-hidden .modal-card, .modal-backdrop.preview-hidden .modal-sheet { opacity: 0 !important; pointer-events: none !important; }
@@ -2289,7 +2292,7 @@
   </main>
 
   <footer class="bottom-bar">
-    <div id="versionBadge" title="테스트">test 8.51</div>
+    <div id="versionBadge" title="테스트">test 8.52</div>
     <button class="upload-btn" id="openUploadBtn">+ 오늘의 작품 출품하기</button>
     <div class="bottom-hint" id="bottomHintText">'인수'님, 작품을 눌러 크게 감상하고, 내 캐릭터는 한줄평, 친구 캐릭터는 방 놀러 가기예요.</div>
   </footer>
@@ -2571,7 +2574,7 @@
       <div class="admin-header-row">
         <span class="admin-badge">ADMIN</span>
         <div>
-          <h3 class="modal-title">전시회 관리자 설정 <span style="font-size:11px; color:#71717a; font-weight:500;">test 8.51</span></h3>
+          <h3 class="modal-title">전시회 관리자 설정 <span style="font-size:11px; color:#71717a; font-weight:500;">test 8.52</span></h3>
           <div class="modal-sub">프레임·핀조명·글꼴·BGM은 <span id="adminModalDateText" style="text-decoration:underline;"></span> 당일에만 적용됩니다</div>
         </div>
       </div>
@@ -2592,6 +2595,20 @@
     <div class="modal-footer">
       <button class="done-btn" id="adminDoneBtn">설정 완료</button>
     </div>
+  </div>
+</div>
+
+<div class="modal-backdrop center-modal" id="activityModal" role="dialog" aria-modal="true" aria-labelledby="activityModalTitle">
+  <div class="modal-card">
+    <div class="modal-header">
+      <div>
+        <h3 class="modal-title" id="activityModalTitle">활동 기록</h3>
+        <div class="modal-sub" id="activityModalSub">관리자만 보여요</div>
+      </div>
+      <button class="close-btn" id="closeActivityBtn" aria-label="닫기">×</button>
+    </div>
+    <div id="activityChips" style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px;"></div>
+    <div id="activityList" data-act-list="1"></div>
   </div>
 </div>
 
@@ -10744,7 +10761,7 @@
     try {
       const data = {};
       BACKUP_KEYS().forEach(k => { data[k] = localStorage.getItem(k); });
-      const payload = { app: '우리들의 하루 전시회', version: 'test 8.51', exportedAt: new Date().toISOString(), data };
+      const payload = { app: '우리들의 하루 전시회', version: 'test 8.52', exportedAt: new Date().toISOString(), data };
       const blob = new Blob([JSON.stringify(payload)], { type: 'application/json' });
       const a = document.createElement('a');
       a.href = URL.createObjectURL(blob);
@@ -13072,7 +13089,7 @@
   }
   function applyLanguage() {
     document.documentElement.lang = currentLang === 'ja' ? 'ja' : 'ko';
-    document.title = currentLang === 'ja' ? 'test 8.51 - 私たちの一日展覧会' : 'test 8.51 - 우리들의 하루 전시회';
+    document.title = currentLang === 'ja' ? 'test 8.52 - 私たちの一日展覧会' : 'test 8.52 - 우리들의 하루 전시회';
     document.getElementById('langModalTitle').textContent = currentLang === 'ja' ? '言語選択' : '언어 선택';
     document.getElementById('langKoBtn').classList.toggle('selected', currentLang === 'ko');
     document.getElementById('langJaBtn').classList.toggle('selected', currentLang === 'ja');
@@ -13205,44 +13222,73 @@
     } catch (e) { __actRows = null; __actError = true; }
     renderActivityRows(listEl);
   }
+  const actT = (ko, ja) => currentLang === 'ja' ? ja : ko;
   function renderActivityRows(listEl) {
     if (!listEl || !listEl.isConnected) return;
-    if (__actError) { listEl.innerHTML = '<div style="font-size:12px;color:#71717a;text-align:center;padding:12px;">아직 기록 테이블이 없어요. supabase_setup4.sql을 실행하면 기록이 시작돼요.</div>'; return; }
-    if (!__actRows) { listEl.innerHTML = '<div style="font-size:12px;color:#71717a;text-align:center;padding:12px;">불러오는 중…</div>'; return; }
+    if (__actError) { listEl.innerHTML = `<div style="font-size:12px;color:#71717a;text-align:center;padding:12px;">${actT('아직 기록 테이블이 없어요. supabase_setup4.sql을 실행하면 기록이 시작돼요.','まだ記録テーブルがありません。supabase_setup4.sqlを実行すると記録が始まります。')}</div>`; return; }
+    if (!__actRows) { listEl.innerHTML = `<div style="font-size:12px;color:#71717a;text-align:center;padding:12px;">${actT('불러오는 중…','読み込み中…')}</div>`; return; }
     const rows = __actRows.filter(r => __actFilter === 'all' || r.member_id === __actFilter);
-    if (!rows.length) { listEl.innerHTML = '<div style="font-size:12px;color:#71717a;text-align:center;padding:12px;">아직 기록이 없어요.</div>'; return; }
+    if (!rows.length) { listEl.innerHTML = `<div style="font-size:12px;color:#71717a;text-align:center;padding:12px;">${actT('아직 기록이 없어요.','まだ記録がありません。')}</div>`; return; }
     listEl.innerHTML = rows.map(r =>
       `<div style="display:flex;gap:8px;align-items:baseline;padding:6px 2px;border-bottom:1px solid rgba(0,0,0,.06);font-size:12.5px;">` +
       `<span style="color:#a1a1aa;white-space:nowrap;font-size:11px;">${actTimeLabel(r.created_at)}</span>` +
       `<b style="white-space:nowrap;">${escapeHtmlText(r.member_name || r.member_id)}</b>` +
       `<span>${escapeHtmlText(r.action)}${r.detail ? ' · ' + escapeHtmlText(r.detail) : ''}</span></div>`).join('');
   }
-  function renderActivityLogSection(box) {
-    if (loginUserId !== 'insu') return;
-    const sec = document.createElement('div');
-    sec.innerHTML = `<div class="form-label" style="margin-top:14px;">활동 기록 <span style="font-size:11px;color:#a1a1aa;font-weight:500;">관리자만 보여요</span></div>`;
-    const chips = document.createElement('div');
-    chips.style.cssText = 'display:flex;flex-wrap:wrap;gap:6px;margin:6px 0;';
+  function renderActivityChips() {
+    const chips = document.getElementById('activityChips');
+    const list = document.getElementById('activityList');
+    if (!chips || !list) return;
+    chips.innerHTML = '';
     const mkChip = (id, label) => {
       const b = document.createElement('button'); b.type = 'button'; b.textContent = label;
       b.dataset.actFilter = id;
       b.style.cssText = 'border:1px solid rgba(0,0,0,.14);border-radius:999px;padding:4px 11px;font-size:12px;background:' + (__actFilter === id ? '#18181b;color:#fff;' : '#fff;color:#3f3f46;');
-      b.onclick = () => { __actFilter = id; renderAdminTabContent(); };
+      b.onclick = () => { __actFilter = id; renderActivityChips(); renderActivityRows(list); };
       chips.appendChild(b);
     };
-    mkChip('all', '전체');
+    mkChip('all', actT('전체', '全体'));
     MEMBERS.forEach(m => mkChip(m.id, m.name));
-    const refresh = document.createElement('button'); refresh.type = 'button'; refresh.textContent = '↻ 새로고침';
+    const refresh = document.createElement('button'); refresh.type = 'button'; refresh.textContent = actT('↻ 새로고침', '↻ 更新');
     refresh.dataset.actRefresh = '1';
     refresh.style.cssText = 'border:1px solid rgba(0,0,0,.14);border-radius:999px;padding:4px 11px;font-size:12px;background:#fff;color:#3f3f46;';
+    refresh.onclick = () => { __actRows = null; __actError = false; renderActivityRows(list); loadActivityLog(list); };
     chips.appendChild(refresh);
-    const list = document.createElement('div'); list.dataset.actList = '1';
-    list.style.cssText = 'max-height:340px;overflow-y:auto;';
-    refresh.onclick = () => { __actRows = null; renderActivityRows(list); loadActivityLog(list); };
-    sec.append(chips, list);
-    box.appendChild(sec);
-    if (__actRows || __actError) renderActivityRows(list);
+  }
+  function openActivityModal() {
+    if (loginUserId !== 'insu') return;
+    const modal = document.getElementById('activityModal');
+    const list = document.getElementById('activityList');
+    if (!modal || !list) return;
+    document.getElementById('activityModalTitle').textContent = actT('활동 기록', '活動記録');
+    document.getElementById('activityModalSub').textContent = actT('관리자만 보여요', '管理者だけに見えます');
+    document.getElementById('closeActivityBtn').setAttribute('aria-label', actT('닫기', '閉じる'));
+    renderActivityChips();
+    modal.classList.add('open');
+    __actRows = null; __actError = false;
+    renderActivityRows(list);
     loadActivityLog(list);
+  }
+  function closeActivityModal() {
+    const modal = document.getElementById('activityModal');
+    if (modal) modal.classList.remove('open');
+  }
+  document.getElementById('closeActivityBtn').addEventListener('click', closeActivityModal);
+  document.getElementById('activityModal').addEventListener('click', e => {
+    if (e.target === e.currentTarget) closeActivityModal();
+  });
+  function renderActivityLogSection(box) {
+    if (loginUserId !== 'insu') return;
+    const sec = document.createElement('div');
+    sec.innerHTML = `<div class="form-label" style="margin-top:14px;">${actT('활동 기록', '活動記録')} <span style="font-size:11px;color:#a1a1aa;font-weight:500;">${actT('관리자만 보여요', '管理者だけに見えます')}</span></div>`;
+    const openBtn = document.createElement('button');
+    openBtn.type = 'button';
+    openBtn.dataset.actOpen = '1';
+    openBtn.textContent = actT('활동 기록 보기', '活動記録を見る');
+    openBtn.style.cssText = 'width:100%;border:1px solid rgba(0,0,0,.14);border-radius:12px;padding:10px 12px;font-size:13px;font-weight:700;background:#fff;color:#18181b;cursor:pointer;';
+    openBtn.onclick = openActivityModal;
+    sec.appendChild(openBtn);
+    box.appendChild(sec);
   }
   function sbIsoDate(displayDate) { return displayDate.replace(/\. /g, '-').replace(/\.$/, ''); }
   function sbDisplayDate(iso) { const p = String(iso).slice(0, 10).split('-'); return p.length === 3 ? `${p[0]}. ${p[1]}. ${p[2]}` : String(iso); }
