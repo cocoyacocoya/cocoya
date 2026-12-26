@@ -4,7 +4,7 @@
 
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>test 8.50 - 우리들의 하루 전시회</title>
+  <title>test 8.51 - 우리들의 하루 전시회</title>
   <link rel="manifest" href="manifest.webmanifest" />
   <script>
     // test 8.44: 홈 화면 추가(설치) 프롬프트를 일찍 잡아둠. 웹앱은 위젯을 만들 수 없어 홈 아이콘이 정식 경로.
@@ -2289,7 +2289,7 @@
   </main>
 
   <footer class="bottom-bar">
-    <div id="versionBadge" title="테스트">test 8.50</div>
+    <div id="versionBadge" title="테스트">test 8.51</div>
     <button class="upload-btn" id="openUploadBtn">+ 오늘의 작품 출품하기</button>
     <div class="bottom-hint" id="bottomHintText">'인수'님, 작품을 눌러 크게 감상하고, 내 캐릭터는 한줄평, 친구 캐릭터는 방 놀러 가기예요.</div>
   </footer>
@@ -2571,7 +2571,7 @@
       <div class="admin-header-row">
         <span class="admin-badge">ADMIN</span>
         <div>
-          <h3 class="modal-title">전시회 관리자 설정 <span style="font-size:11px; color:#71717a; font-weight:500;">test 8.50</span></h3>
+          <h3 class="modal-title">전시회 관리자 설정 <span style="font-size:11px; color:#71717a; font-weight:500;">test 8.51</span></h3>
           <div class="modal-sub">프레임·핀조명·글꼴·BGM은 <span id="adminModalDateText" style="text-decoration:underline;"></span> 당일에만 적용됩니다</div>
         </div>
       </div>
@@ -4016,7 +4016,7 @@
       if (log && !log.pick) { log.pick = true; setTimeout(() => awardPoints(currentUserId, POINT_RULES.pick, '오늘의 픽'), 350); }
     }
     showAnchoredPickPopup(anchorEl, '오늘의 픽으로 선택했습니다! ♥');
-    sbPushPick(TODAY_DATE, artworkId, currentUserId, true).then(ok => { if (!ok) showToast('공유 저장 실패 — 픽은 이 폰에만 반영됐어요.'); });
+    logActivity('픽', (MEMBERS.find(m=>m.id===targetArt.authorId)||{}).name ? (MEMBERS.find(m=>m.id===targetArt.authorId).name + ' 작품') : ''); sbPushPick(TODAY_DATE, artworkId, currentUserId, true).then(ok => { if (!ok) showToast('공유 저장 실패 — 픽은 이 폰에만 반영됐어요.'); });
     saveExhibitionState();
     updateMasterpieceBadges();
     updatePickButtons();
@@ -4220,7 +4220,7 @@
 
   const viewport = document.getElementById('galleryViewport');
   let dragMovedDistance = 0, slideStepW = 340, scrollToastTimer = null, suppressScrollSync = false;
-  let __preserveScrollLeft = null; // test 8.50: 폴링 갱신 시 갤러리 위치 그대로 유지
+  let __preserveScrollLeft = null; // test 8.51: 폴링 갱신 시 갤러리 위치 그대로 유지
   let slideOffsets = [], slideWidths = [];
   function slideIndexAtScrollLeft(x) {
     let best = 0, bd = Infinity;
@@ -4825,6 +4825,7 @@
     // 관리자 이름 편집과 같은 서버 필드(user_state.name)를 병합 저장 — 마지막 저장이 이김
     if (window.__sb2MergeMemberProfile) {
       const ok = await window.__sb2MergeMemberProfile(curUser.id, { name: newName });
+      if (ok) logActivity('이름 변경', '');
       showToast(ok ? '이름이 변경되었습니다.' : '이름 저장에 실패했어요. 연결되면 자동으로 다시 시도해요.');
       renderAll();
     } else showToast('이름이 변경되었습니다.');
@@ -5228,6 +5229,7 @@
         if (!Array.isArray(m.pendingGifts)) m.pendingGifts = [];
         m.pendingGifts.push(_gift);
         saveMemberStates();
+        logActivity('선물 보냄', m.name + ' · ' + _gift.itemName);
         if (window.__sbSendPendingGift) window.__sbSendPendingGift(m.id, _gift);
         document.getElementById('giftModal').classList.remove('open');
         showToast(`${m.name}님에게 '${pendingGift.item.name}'을(를) 선물했어요 🎁 감사 메시지를 보내면 수령돼요.`);
@@ -5335,6 +5337,7 @@
           if (!spendPoints(curUser, item.price)) return;
           curUser.inventory.push(item.id);
           saveMemberStates();
+          logActivity('상점 구매', item.name);
           showToast(`'${item.name}' 구매 완료! MY → 캐릭터에서 장착하세요.`);
           renderShopTabContent();
           refreshMyModal();
@@ -5443,6 +5446,7 @@
           if (isSpecialRoomCategory(item.category)) curUser.specialDecor = {};
           saveMemberStates();
           applyActiveRoomTheme();
+          logActivity(item.category === 'expand' ? '방 확장' : '상점 구매', item.name);
           showToast(`'${item.name}' 구매 및 적용 완료!`);
           renderShopTabContent();
           if (item.category === 'expand' || isSpecialRoomCategory(item.category)) setTimeout(() => openRoomPreviewModal(), 380);
@@ -5457,6 +5461,7 @@
           if (isSpecialRoomCategory(item.category)) curUser.specialDecor = {};
           saveMemberStates();
           applyActiveRoomTheme();
+          logActivity('방 적용', item.name);
           showToast(`내 방에 '${item.name}'이(가) 적용되었습니다.`);
           renderShopTabContent();
           if (item.category === 'expand' || isSpecialRoomCategory(item.category)) setTimeout(() => openRoomPreviewModal(), 380);
@@ -5554,6 +5559,7 @@
         if (!spendPoints(curUser, item.price)) return;
         curUser.inventory.push(item.id);
         saveMemberStates();
+        logActivity('상점 구매', item.name);
         showToast(`'${item.name}' 구매 완료! MY → 캐릭터 장비에서 장착하세요.`);
         renderShopTabContent();
       };
@@ -10260,6 +10266,7 @@
     if (window.__sbNotify) window.__sbNotify(owner.id, { id:'gb_'+Date.now().toString(36)+Math.random().toString(36).slice(2,8), type:'guestbook', from:currentUserId, fromName:(MEMBERS.find(x=>x.id===currentUserId)||{}).name||'', text, at:Date.now() });
     input.value = '';
     renderGuestbook();
+    logActivity('방명록', owner.name + ' 방');
     showToast(`${owner.name}님 방에 방명록을 남겼어요.`);
   };
   document.getElementById('guestbookInput').addEventListener('keydown', e => {
@@ -10737,7 +10744,7 @@
     try {
       const data = {};
       BACKUP_KEYS().forEach(k => { data[k] = localStorage.getItem(k); });
-      const payload = { app: '우리들의 하루 전시회', version: 'test 8.50', exportedAt: new Date().toISOString(), data };
+      const payload = { app: '우리들의 하루 전시회', version: 'test 8.51', exportedAt: new Date().toISOString(), data };
       const blob = new Blob([JSON.stringify(payload)], { type: 'application/json' });
       const a = document.createElement('a');
       a.href = URL.createObjectURL(blob);
@@ -10793,6 +10800,7 @@
       backupBox.innerHTML = `<div class="form-label" style="margin-top:14px;">백업</div><div style="font-size:11.5px;color:#71717a;line-height:1.5;">전시 기록·포인트·방 꾸미기를 파일 하나로 저장해요. 가져오면 현재 기록을 덮어써요.</div><div class="backup-row"><button type="button" class="secondary-btn" id="backupExportBtn">⬇ 백업 내보내기</button><button type="button" class="secondary-btn" id="backupImportBtn">⬆ 백업 가져오기</button></div><input type="file" id="backupFileInput" accept=".json,application/json" style="display:none;" />`;
       box.appendChild(backupBox);
       if (typeof renderPinResetSection === 'function') renderPinResetSection(box);
+      if (typeof renderActivityLogSection === 'function') renderActivityLogSection(box);
       document.getElementById('backupExportBtn').onclick = exportBackup;
       const backupInput = document.getElementById('backupFileInput');
       document.getElementById('backupImportBtn').onclick = () => backupInput.click();
@@ -10869,7 +10877,7 @@
           const log = me && pointLogFor(me, TODAY_DATE);
           if (log && !log.comments.includes(art.id)) { log.comments.push(art.id); setTimeout(() => awardPoints(currentUserId, POINT_RULES.comment, '관람평 작성'), 350); }
         }
-        art.comments[currentUserId] = val; saveExhibitionState(); commentModal.classList.remove('open'); renderVisitors(); sbPushComment(TODAY_DATE, art, currentUserId, val).then(ok => showToast(ok ? '한줄평이 등록되었습니다.' : '공유 저장 실패 — 한줄평은 이 폰에만 저장됐어요.')); }
+        art.comments[currentUserId] = val; saveExhibitionState(); commentModal.classList.remove('open'); renderVisitors(); logActivity('한줄평', (MEMBERS.find(m=>m.id===art.authorId)||{}).name ? (MEMBERS.find(m=>m.id===art.authorId).name + ' 작품') : ''); sbPushComment(TODAY_DATE, art, currentUserId, val).then(ok => showToast(ok ? '한줄평이 등록되었습니다.' : '공유 저장 실패 — 한줄평은 이 폰에만 저장됐어요.')); }
   };
 
   // Upload bottom sheet with framed preview + rotation
@@ -10976,6 +10984,7 @@
       }
       const savedArt = ex.artworks.find(a => a.authorId === currentUserId);
       const wasEdit = existingIdx >= 0;
+      logActivity('작품 출품', savedArt && savedArt.title ? savedArt.title : '');
       sbPushArtwork(TODAY_DATE, savedArt).then(ok => {
         showToast(ok ? (wasEdit ? '작품이 수정되었습니다. (오늘 수정 완료 1/1)' : '오늘의 작품이 전시관에 걸렸습니다. (수정 1회 가능)')
                      : '공유 저장 실패 — 작품은 이 폰에만 저장됐어요. 연결되면 자동으로 다시 올려요.');
@@ -11495,6 +11504,7 @@
         showToast(currentLang === 'ja' ? `練習ルーレット +${outcome}P（ポイントは1日2回まで）` : `연습 룰렛 +${outcome}P (포인트는 하루 두 번까지)`);
         return;
       }
+      logActivity('룰렛', '+' + outcome + 'P');
       list.push(outcome);
       me.diceRolls[today] = list;
       if (!me.isAdmin) me.points = (Number.isFinite(me.points) ? me.points : 1000) + outcome;
@@ -12013,7 +12023,7 @@
     const hadCrown = hasCrown();
     let startSlide = currentSlideIdx, seenSettings = false, seenRoom = false, roomOk = false, okPressed = false, swipeBack = false;
     let aiBubbleSeen = false, aiChatSeen = false, diceTutDone = false, aiBubbleBaseline = '';
-    // test 8.50: 슬라이딩 단계는 손을 떼지 않아도/휙휙 넘겨도 이동 거리로 바로 인정.
+    // test 8.51: 슬라이딩 단계는 손을 떼지 않아도/휙휙 넘겨도 이동 거리로 바로 인정.
     // currentSlideIdx는 스크롤이 멈춘 뒤에야 바뀌어 빠른 flick·손가락 유지 시 놓쳤음.
     const swipeG = { startX: null, dx: 0, minDx: 0, maxDx: 0, scrollBase: 0, minScroll: 0, maxScroll: 0, phaseAt: 0 };
     const swipeReset = () => { const vp = $q('#galleryViewport'); const sl = vp ? vp.scrollLeft : 0;
@@ -12136,6 +12146,7 @@
     document.getElementById('tutLayer').classList.remove('on');
     const _me2 = MEMBERS.find(m => m.id === loginUserId);
     if (_me2) _me2.tutorialDone = true;
+    logActivity('튜토리얼 완료', '');
     try { localStorage.setItem(TUT_KEY, '1'); } catch (err) {}
     saveMemberStates(); // 멤버 기록으로 서버 동기화
     if (grantTutorialCrown()) showToast('미니 왕관을 받았어요! MY → 캐릭터에서 장착하세요.');
@@ -12258,7 +12269,7 @@
     }, { capture: true, passive: false });
   });
 
-  let __syncRenderDeferred = false; // test 8.50: 폴링 중 렌더 보류 (변경 없으면 아예 안 그림)
+  let __syncRenderDeferred = false; // test 8.51: 폴링 중 렌더 보류 (변경 없으면 아예 안 그림)
   function renderAll() {
     if (__syncRenderDeferred) return;
     const curUser = MEMBERS.find(m => m.id === currentUserId);
@@ -12784,6 +12795,7 @@
     const me = MEMBERS.find(m => m.id === meId);
     let reply = '';
     try {
+      logActivity('AI 대화', '');
       const data = await cocoCall({
         type:'chat', lang: currentLang === 'ja' ? 'ja' : 'ko',
         name: me ? me.name : '', message: msg,
@@ -12951,6 +12963,7 @@
     try {
       const img = await cocoDownscalePreview();
       const me = MEMBERS.find(m => m.id === (loginUserId || currentUserId));
+      logActivity('AI 사진 추천', '');
       const data = await cocoCall({
         type: 'photo', lang: currentLang === 'ja' ? 'ja' : 'ko',
         imageBase64: img.imageBase64, mimeType: img.mimeType,
@@ -13059,7 +13072,7 @@
   }
   function applyLanguage() {
     document.documentElement.lang = currentLang === 'ja' ? 'ja' : 'ko';
-    document.title = currentLang === 'ja' ? 'test 8.50 - 私たちの一日展覧会' : 'test 8.50 - 우리들의 하루 전시회';
+    document.title = currentLang === 'ja' ? 'test 8.51 - 私たちの一日展覧会' : 'test 8.51 - 우리들의 하루 전시회';
     document.getElementById('langModalTitle').textContent = currentLang === 'ja' ? '言語選択' : '언어 선택';
     document.getElementById('langKoBtn').classList.toggle('selected', currentLang === 'ko');
     document.getElementById('langJaBtn').classList.toggle('selected', currentLang === 'ja');
@@ -13149,6 +13162,87 @@
     const res = await fetch(SB_URL + path, opts || {});
     if (!res.ok) { const t = await res.text().catch(() => ''); throw new Error('HTTP ' + res.status + ' ' + t.slice(0, 160)); }
     return res;
+  }
+  /* ===== 활동 기록 (test 8.51, 관리자만 조회) =====
+     setup4.sql 실행 전이면 조용히 실패하고 앱은 그대로 동작.
+     PIN/AI 대화 내용/의견 내용은 절대 기록하지 않음. */
+  let __actLeaveSentAt = 0;
+  function logActivity(action, detail, memberId) {
+    try {
+      const id = memberId || loginUserId || currentUserId;
+      if (!id || !action) return;
+      const m = MEMBERS.find(x => x.id === id);
+      fetch(SB_URL + '/rest/v1/activity_log', {
+        method: 'POST', headers: sbHeaders({ Prefer: 'return=minimal' }), keepalive: true,
+        body: JSON.stringify({ member_id: id, member_name: (m && m.name) || id, action: String(action), detail: String(detail || '').slice(0, 80) })
+      }).catch(() => {});
+    } catch (e) {}
+  }
+  window.__logActivity = logActivity;
+  function logLeave() {
+    if (!loginUserId) return;
+    const now = Date.now();
+    if (now - __actLeaveSentAt < 5000) return;
+    __actLeaveSentAt = now;
+    logActivity('나감', '');
+  }
+  window.addEventListener('pagehide', logLeave);
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'hidden') logLeave();
+    else __actLeaveSentAt = 0;
+  });
+  let __actFilter = 'all', __actRows = null, __actError = false;
+  function actTimeLabel(iso) {
+    const d = new Date(iso); if (isNaN(d)) return '';
+    const k = new Date(d.getTime() + 9 * 3600000); // KST
+    const p2 = n => String(n).padStart(2, '0');
+    return `${k.getUTCMonth() + 1}/${k.getUTCDate()} ${p2(k.getUTCHours())}:${p2(k.getUTCMinutes())}`;
+  }
+  async function loadActivityLog(listEl) {
+    try {
+      const res = await sbFetch('/rest/v1/activity_log?select=member_id,member_name,action,detail,created_at&order=created_at.desc&limit=200', { headers: sbHeaders() });
+      __actRows = await res.json(); __actError = false;
+    } catch (e) { __actRows = null; __actError = true; }
+    renderActivityRows(listEl);
+  }
+  function renderActivityRows(listEl) {
+    if (!listEl || !listEl.isConnected) return;
+    if (__actError) { listEl.innerHTML = '<div style="font-size:12px;color:#71717a;text-align:center;padding:12px;">아직 기록 테이블이 없어요. supabase_setup4.sql을 실행하면 기록이 시작돼요.</div>'; return; }
+    if (!__actRows) { listEl.innerHTML = '<div style="font-size:12px;color:#71717a;text-align:center;padding:12px;">불러오는 중…</div>'; return; }
+    const rows = __actRows.filter(r => __actFilter === 'all' || r.member_id === __actFilter);
+    if (!rows.length) { listEl.innerHTML = '<div style="font-size:12px;color:#71717a;text-align:center;padding:12px;">아직 기록이 없어요.</div>'; return; }
+    listEl.innerHTML = rows.map(r =>
+      `<div style="display:flex;gap:8px;align-items:baseline;padding:6px 2px;border-bottom:1px solid rgba(0,0,0,.06);font-size:12.5px;">` +
+      `<span style="color:#a1a1aa;white-space:nowrap;font-size:11px;">${actTimeLabel(r.created_at)}</span>` +
+      `<b style="white-space:nowrap;">${escapeHtmlText(r.member_name || r.member_id)}</b>` +
+      `<span>${escapeHtmlText(r.action)}${r.detail ? ' · ' + escapeHtmlText(r.detail) : ''}</span></div>`).join('');
+  }
+  function renderActivityLogSection(box) {
+    if (loginUserId !== 'insu') return;
+    const sec = document.createElement('div');
+    sec.innerHTML = `<div class="form-label" style="margin-top:14px;">활동 기록 <span style="font-size:11px;color:#a1a1aa;font-weight:500;">관리자만 보여요</span></div>`;
+    const chips = document.createElement('div');
+    chips.style.cssText = 'display:flex;flex-wrap:wrap;gap:6px;margin:6px 0;';
+    const mkChip = (id, label) => {
+      const b = document.createElement('button'); b.type = 'button'; b.textContent = label;
+      b.dataset.actFilter = id;
+      b.style.cssText = 'border:1px solid rgba(0,0,0,.14);border-radius:999px;padding:4px 11px;font-size:12px;background:' + (__actFilter === id ? '#18181b;color:#fff;' : '#fff;color:#3f3f46;');
+      b.onclick = () => { __actFilter = id; renderAdminTabContent(); };
+      chips.appendChild(b);
+    };
+    mkChip('all', '전체');
+    MEMBERS.forEach(m => mkChip(m.id, m.name));
+    const refresh = document.createElement('button'); refresh.type = 'button'; refresh.textContent = '↻ 새로고침';
+    refresh.dataset.actRefresh = '1';
+    refresh.style.cssText = 'border:1px solid rgba(0,0,0,.14);border-radius:999px;padding:4px 11px;font-size:12px;background:#fff;color:#3f3f46;';
+    chips.appendChild(refresh);
+    const list = document.createElement('div'); list.dataset.actList = '1';
+    list.style.cssText = 'max-height:340px;overflow-y:auto;';
+    refresh.onclick = () => { __actRows = null; renderActivityRows(list); loadActivityLog(list); };
+    sec.append(chips, list);
+    box.appendChild(sec);
+    if (__actRows || __actError) renderActivityRows(list);
+    loadActivityLog(list);
   }
   function sbIsoDate(displayDate) { return displayDate.replace(/\. /g, '-').replace(/\.$/, ''); }
   function sbDisplayDate(iso) { const p = String(iso).slice(0, 10).split('-'); return p.length === 3 ? `${p[0]}. ${p[1]}. ${p[2]}` : String(iso); }
@@ -13983,7 +14077,7 @@
       catch (e) { failed.push(t); console.warn('초기화 실패', t, e); }
     }
     // 의견/PIN 테이블은 setup3 실행 전이면 없을 수 있어 실패해도 초기화는 진행
-    for (const [t, col] of [['opinions','id'],['member_pins','user_id']]) {
+    for (const [t, col] of [['opinions','id'],['member_pins','user_id'],['activity_log','id']]) {
       try { await sbFetch(`/rest/v1/${t}?${col}=not.is.null`, { method: 'DELETE', headers: sbHeaders() }); }
       catch (e) { console.warn('초기화 건너뜀 (테이블 없음?)', t, e); }
     }
@@ -14388,6 +14482,7 @@
   });
   document.getElementById('loginBackBtn').onclick = () => showLogin('');
   document.getElementById('switchUserBtn').onclick = () => {
+    logActivity('로그아웃', '');
     loginUserId = null;
     document.getElementById('myModal').classList.remove('open');
     showLogin('');
@@ -14396,6 +14491,7 @@
     const target = MEMBERS.find(m => m.id === userId);
     if (!target || target.disabled) { showLogin(loginT('아직 열리지 않은 자리예요.','まだ開いていない席です。')); return; }
     loginUserId = userId;
+    logActivity('로그인', '', userId);
     lastLoginUserId = userId;
     try { localStorage.setItem(LOGIN_KEY, userId); } catch (err) {}
     currentUserId = userId;
@@ -14475,6 +14571,7 @@
     await sbFetch('/rest/v1/guestbook?from_id=eq.' + encodeURIComponent(id), { method: 'DELETE', headers: sbHeaders() });
     await sbFetch('/rest/v1/user_state?user_id=eq.' + encodeURIComponent(id), { method: 'DELETE', headers: sbHeaders() });
     await sbFetch('/rest/v1/member_pins?user_id=eq.' + encodeURIComponent(id), { method: 'DELETE', headers: sbHeaders() });
+    try { await sbFetch('/rest/v1/activity_log?member_id=eq.' + encodeURIComponent(id), { method: 'DELETE', headers: sbHeaders() }); } catch (e) {}
     if (storagePaths.length) {
       await sbFetch('/storage/v1/object/artworks', {
         method: 'DELETE', headers: sbHeaders(), body: JSON.stringify({ prefixes: storagePaths })
@@ -14617,6 +14714,7 @@
         if (!newName) { showToast(loginT('이름을 입력해주세요.','名前を入力してください。')); nameInput.focus(); return; }
         nameSaveBtn.disabled = true;
         const ok = await sb2MergeMemberProfile(m.id, { name: newName });
+        if (ok) logActivity('이름 변경', m.name + ' → ' + newName);
         showToast(ok
           ? loginT(`이름을 '${newName}'(으)로 바꿨어요.`,`名前を「${newName}」に変えました。`)
           : loginT('이름 저장에 실패했어요. 연결되면 자동으로 다시 시도해요.','名前の保存に失敗しました。接続できたら自動で再試行します。'));
@@ -14810,6 +14908,7 @@
       });
       const rows = await res.json().catch(() => []);
       const saved = rows[0] || { id: 'local_' + Date.now(), text: text, created_at: new Date().toISOString() };
+      logActivity('의견 작성', '');
       opinionsCache = [saved].concat(opinionsCache || []);
       input.value = '';
       document.getElementById('opinionCounter').textContent = '0 / 200';
@@ -14938,6 +15037,7 @@
           n.read = true; markNotifyRead(n.id); notifyShowing = null;
           document.getElementById('notifyOverlay').classList.remove('open');
           saveMemberStates(); renderAll();
+          logActivity('선물 거절', gift.itemName || '');
           showToast(notifyT('선물을 거절했어요', 'プレゼントを辞退しました'));
           setTimeout(showNextNotification, 400);
         });
@@ -14954,6 +15054,7 @@
         n.read = true; markNotifyRead(n.id); notifyShowing = null;
         document.getElementById('notifyOverlay').classList.remove('open');
         saveMemberStates(); renderAll();
+        logActivity('선물 수령', gift ? (gift.itemName || '') : '');
         showToast(notifyT('선물을 받았어요 🎁', 'プレゼントを受け取りました 🎁'));
         setTimeout(showNextNotification, 400);
       };
@@ -15091,7 +15192,7 @@
     ov.addEventListener('click',e=>{ if(e.target===ov) ov.classList.remove('open'); });
   })();
 
-  /* ===== test 8.50: 폴링 동기화 (15초, 화면 보일 때만) =====
+  /* ===== test 8.51: 폴링 동기화 (15초, 화면 보일 때만) =====
      변경이 없으면 렌더를 아예 하지 않아 15초마다 화면이 퉁퉁 튀지 않음.
      동기화 중 renderAll은 보류하고, 상태 해시가 바뀐 경우에만 한 번 그림.
      터치/스크롤/모달/입력/튜토리얼 중이면 그리기를 미루고, 갤러리 위치는 보존. */
