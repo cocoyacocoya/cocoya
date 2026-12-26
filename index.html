@@ -4,7 +4,7 @@
 
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>test 8.47 - 우리들의 하루 전시회</title>
+  <title>test 8.48 - 우리들의 하루 전시회</title>
   <link rel="manifest" href="manifest.webmanifest" />
   <script>
     // test 8.44: 홈 화면 추가(설치) 프롬프트를 일찍 잡아둠. 웹앱은 위젯을 만들 수 없어 홈 아이콘이 정식 경로.
@@ -1173,7 +1173,7 @@
     .room-controls-row { width: 100%; max-width: 368px; margin-top: 10px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
     .room-hint { color: #b5c4be; font-size: 10px; font-weight: 500; line-height: 1.3; flex: 1; }
     .room-btn-group { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
-    /* test 8.47: 귀여운 룰렛 — 점수 칸이 그려진 바퀴는 고정, 화살표만 돌다 천천히 멈춤 */
+    /* test 8.48: 귀여운 룰렛 — 점수 칸이 그려진 바퀴는 고정, 화살표만 돌다 천천히 멈춤 */
     .room-dice-btn{position:relative;width:48px;height:48px;flex-shrink:0;border:none;background:transparent;cursor:pointer;padding:0;-webkit-tap-highlight-color:transparent}
     .room-dice-btn svg{width:48px;height:48px;display:block;filter:drop-shadow(0 3px 6px rgba(0,0,0,.45))}
     .room-dice-btn.is-done svg{opacity:.55;filter:grayscale(.35) drop-shadow(0 2px 4px rgba(0,0,0,.4))}
@@ -1954,9 +1954,10 @@
     #loginOverlay.pin-skin-mode .login-pin-dot{width:15px;height:15px;border:2px solid rgba(255,255,255,.85);background:rgba(0,0,0,.25);box-shadow:0 0 8px rgba(0,0,0,.5)}
     #loginOverlay.pin-skin-mode .login-pin-dot.filled{background:#ffd97a;border-color:#ffd97a;box-shadow:0 0 14px #ffd97a}
     #loginOverlay.pin-skin-mode .login-pad{position:absolute;inset:0;margin:0;display:block}
-    #loginOverlay.pin-skin-mode .login-pad button{position:absolute;width:17.5%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;border:none;background:transparent;color:transparent;font-size:0;cursor:pointer;-webkit-tap-highlight-color:transparent;overflow:hidden}
-    /* test 8.47: 빛은 스킨별 숫자 코인 지름(applyPinSkin에서 width 지정) 원 안에만 radial로 채움 */
-    #loginOverlay.pin-skin-mode .login-pad button:active,#loginOverlay.pin-skin-mode .login-pad button.pin-press{background:radial-gradient(circle at center,rgba(255,238,190,.80) 0%,rgba(255,218,130,.58) 52%,rgba(255,202,95,.34) 80%,rgba(255,192,85,.16) 100%);box-shadow:inset 0 0 0 2px rgba(255,232,170,.45),inset 0 0 22px rgba(255,210,110,.65)}
+    #loginOverlay.pin-skin-mode .login-pad button{position:absolute;width:17.5%;height:auto;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;border:none;background:transparent;color:transparent;font-size:0;cursor:pointer;-webkit-tap-highlight-color:transparent;overflow:hidden}
+    /* test 8.48: 누르면 코인 안에 은은한 빛이 번졌다가 천천히 사라짐 */
+    #loginOverlay.pin-skin-mode .login-pad button:not(.login-pad-util)::after{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .65s ease-out;background:radial-gradient(circle at center,rgba(255,246,214,.55) 0%,rgba(255,226,160,.34) 45%,rgba(255,210,120,.14) 72%,rgba(255,205,110,0) 100%)}
+    #loginOverlay.pin-skin-mode .login-pad button.pin-press:not(.login-pad-util)::after{opacity:1;transition:opacity .09s ease-out}
     #loginOverlay.pin-skin-mode .login-pad button.login-pad-util{width:auto;aspect-ratio:auto;height:auto;padding:7px 14px;border-radius:999px;background:rgba(0,0,0,.5);color:#fff;font-size:12.5px;font-weight:700;backdrop-filter:blur(3px)}
     #loginOverlay.pin-skin-mode .login-msg{position:absolute;bottom:9%;left:50%;transform:translateX(-50%);width:88%;background:rgba(0,0,0,.55);color:#fff;border-radius:12px;padding:6px 10px;font-size:12.5px}
     #loginOverlay.pin-skin-mode .login-msg:empty{display:none}
@@ -2355,7 +2356,7 @@
   </main>
 
   <footer class="bottom-bar">
-    <div id="versionBadge" title="테스트">test 8.47</div>
+    <div id="versionBadge" title="테스트">test 8.48</div>
     <button class="upload-btn" id="openUploadBtn">+ 오늘의 작품 출품하기</button>
     <div class="bottom-hint" id="bottomHintText">'인수'님, 작품을 눌러 크게 감상하고, 내 캐릭터는 한줄평, 친구 캐릭터는 방 놀러 가기예요.</div>
   </footer>
@@ -2637,7 +2638,7 @@
       <div class="admin-header-row">
         <span class="admin-badge">ADMIN</span>
         <div>
-          <h3 class="modal-title">전시회 관리자 설정 <span style="font-size:11px; color:#71717a; font-weight:500;">test 8.47</span></h3>
+          <h3 class="modal-title">전시회 관리자 설정 <span style="font-size:11px; color:#71717a; font-weight:500;">test 8.48</span></h3>
           <div class="modal-sub">프레임·핀조명·글꼴·BGM은 <span id="adminModalDateText" style="text-decoration:underline;"></span> 당일에만 적용됩니다</div>
         </div>
       </div>
@@ -3362,7 +3363,7 @@
     const m = MEMBERS.find(x => x.id === memberId);
     if (!m || !profile || typeof profile !== 'object') return;
     const n = cleanMemberName(profile.name);
-    if (n && !OLD_DEFAULT_NAMES.includes(n)) m.name = n; // test 8.47: 관리자도 이름 변경 가능 (기본 인수)
+    if (n && !OLD_DEFAULT_NAMES.includes(n)) m.name = n; // test 8.48: 관리자도 이름 변경 가능 (기본 인수)
     if (m.id === 'pending' && typeof profile.slotOpen === 'boolean') {
       m.slotOpen = profile.slotOpen;
       m.disabled = !profile.slotOpen;
@@ -4856,7 +4857,7 @@
     document.getElementById('myProfileBadge').style.display = curUser.isAdmin ? 'inline-block' : 'none';
     const nameInput = document.getElementById('myNameInput');
     const nameSaveBtn = document.getElementById('saveMyNameBtn');
-    nameInput.disabled = false; // test 8.47: 관리자도 이름 변경 가능
+    nameInput.disabled = false; // test 8.48: 관리자도 이름 변경 가능
     nameInput.placeholder = '새 이름 입력 (최대 6글자)';
     if (nameSaveBtn) nameSaveBtn.disabled = false;
     nameInput.value = curUser.name;
@@ -10801,7 +10802,7 @@
     try {
       const data = {};
       BACKUP_KEYS().forEach(k => { data[k] = localStorage.getItem(k); });
-      const payload = { app: '우리들의 하루 전시회', version: 'test 8.47', exportedAt: new Date().toISOString(), data };
+      const payload = { app: '우리들의 하루 전시회', version: 'test 8.48', exportedAt: new Date().toISOString(), data };
       const blob = new Blob([JSON.stringify(payload)], { type: 'application/json' });
       const a = document.createElement('a');
       a.href = URL.createObjectURL(blob);
@@ -11481,7 +11482,7 @@
   };
   let wkxData = null, wkxSelected = 0, wkxTemplateImg = null, wkxToastTimer = null;
 
-  /* test 8.47: 내 방 회전 버튼 왼쪽 룰렛. 점수 칸 바퀴는 고정, 화살표만 돌다 천천히 멈춰 당첨 칸을 가리킴.
+  /* test 8.48: 내 방 회전 버튼 왼쪽 룰렛. 점수 칸 바퀴는 고정, 화살표만 돌다 천천히 멈춰 당첨 칸을 가리킴.
      값 30/50/70/100/150/200/500P, 확률 34/27/18/11/6/3.5/0.5%, 하루 2회(관리자 무제한), 기록은 멤버 diceRolls 배열로 서버 동기화. */
   function diceTodayKey() { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; }
   const ROULETTE_VALUES = [30, 50, 70, 100, 150, 200, 500];
@@ -13095,7 +13096,7 @@
   }
   function applyLanguage() {
     document.documentElement.lang = currentLang === 'ja' ? 'ja' : 'ko';
-    document.title = currentLang === 'ja' ? 'test 8.47 - 私たちの一日展覧会' : 'test 8.47 - 우리들의 하루 전시회';
+    document.title = currentLang === 'ja' ? 'test 8.48 - 私たちの一日展覧会' : 'test 8.48 - 우리들의 하루 전시회';
     document.getElementById('langModalTitle').textContent = currentLang === 'ja' ? '言語選択' : '언어 선택';
     document.getElementById('langKoBtn').classList.toggle('selected', currentLang === 'ko');
     document.getElementById('langJaBtn').classList.toggle('selected', currentLang === 'ja');
@@ -14383,7 +14384,7 @@
       if (k === 'clear' || k === 'back') b.className = 'login-pad-util';
       b.dataset.pinKey = k;
       b.addEventListener('pointerdown', () => b.classList.add('pin-press'));
-      ['pointerup','pointerleave','pointercancel'].forEach(ev => b.addEventListener(ev, () => setTimeout(() => b.classList.remove('pin-press'), 160)));
+      ['pointerup','pointerleave','pointercancel'].forEach(ev => b.addEventListener(ev, () => b.classList.remove('pin-press'))); // test 8.48: 떼면 CSS로 0.65초 서서히 사라짐
       b.onclick = () => pinPress(k);
       pad.appendChild(b);
     });
@@ -15006,13 +15007,14 @@
 
   /* PIN 스킨: 이미지 숫자 위치(%)에 투명 버튼 정렬 */
   const PIN_SKINS = [
-    { id: 'egypt', coin: 19.6, dots: 36.6, dotXs: [37.7, 45.7, 54.1, 62.1], rows: [50, 63, 75.5, 88], xs: [27, 50, 73] },
-    { id: 'maya', coin: 19.0, dots: 36.7, dotXs: [38.0, 46.0, 54.0, 62.0], rows: [50, 62.5, 75, 87.5], xs: [27, 50, 73] },
-    { id: 'gallery', coin: 17.3, dots: 27.8, dotXs: [38.3, 46.1, 53.9, 61.7], rows: [41.5, 56, 70.5, 85], xs: [27, 50, 73] },
-    { id: 'map', coin: 21.5, dots: 27.3, dotXs: [36.8, 45.6, 54.4, 63.2], rows: [42.7, 55.8, 69.7, 85.5], xs: [27, 50, 73] },
-    { id: 'steam', coin: 21.0, dots: 29.1, dotXs: [36.9, 45.6, 54.3, 63.1], rows: [42.5, 57, 71.5, 85], xs: [27, 50, 73] },
-    { id: 'pixel', coin: 22.0, radius: '16%', dots: 29, dotXs: [35.2, 45.1, 54.9, 64.9], rows: [44, 58.5, 72.5, 86.5], xs: [27, 50, 73] },
-    { id: 'star', coin: 16.2, dots: 28.0, dotXs: [38.0, 46.1, 54.0, 61.9], rows: [42, 56, 70, 84.5], xs: [26.7, 50, 73.3] }
+    { id: 'egypt', coin: 19.4, ar: 0.96, dots: 36.6, dotXs: [37.7, 45.7, 54.1, 62.1], rows: [51.0, 63.7, 76.4, 89.1], xs: [26.9, 50, 73.1] },
+    { id: 'maya', coin: 18.9, ar: 0.94, dots: 36.7, dotXs: [38.0, 46.0, 54.0, 62.0], rows: [51.3, 63.6, 75.9, 88.1], xs: [27.4, 50.1, 72.7] },
+    { id: 'gallery', coin: 17.5, ar: 0.85, dots: 27.8, dotXs: [38.3, 46.1, 53.9, 61.7], rows: [42.6, 56.9, 71.2, 85.3], xs: [28.1, 50.1, 72.1] },
+    { id: 'map', coin: 18.0, ar: 0.95, dots: 27.3, dotXs: [36.8, 45.6, 54.4, 63.2], rows: [44.4, 57.7, 70.0, 86.8], xs: [29.5, 50.9, 70.0],
+      keys: { '1':[29.6,44.4,19.5],'2':[51.2,42.8,20.3],'3':[69.9,44.6,16.6],'4':[27.9,57.2,16.7],'5':[50.9,57.7,21.8],'6':[71.7,57.2,16.5],'7':[30.0,69.7,16.6],'8':[49.9,71.7,18.2],'9':[70.5,69.8,16.6],'0':[50.5,86.8,20.0] } },
+    { id: 'steam', coin: 21.2, ar: 0.97, dots: 29.1, dotXs: [36.9, 45.6, 54.3, 63.1], rows: [43.8, 57.9, 72.1, 86.1], xs: [24.2, 50, 75.6] },
+    { id: 'pixel', coin: 22.0, ar: 1.03, radius: '16%', dots: 29, dotXs: [35.2, 45.1, 54.9, 64.9], rows: [44.5, 59.0, 73.0, 87.2], xs: [23.0, 50, 77.0] },
+    { id: 'star', coin: 16.1, ar: 0.84, dots: 28.0, dotXs: [38.0, 46.1, 54.0, 61.9], rows: [42.7, 56.7, 70.8, 85.2], xs: [26.8, 49.9, 73.2] }
   ];
   let pinSkin = null;
   function applyPinSkin() {
@@ -15030,7 +15032,7 @@
     const pos = { '1': [0,0],'2':[1,0],'3':[2,0],'4':[0,1],'5':[1,1],'6':[2,1],'7':[0,2],'8':[1,2],'9':[2,2],'0':[1,3] };
     document.querySelectorAll('#loginPad button').forEach(b => {
       const k = b.dataset.pinKey;
-      if (pos[k]) { b.style.left = pinSkin.xs[pos[k][0]] + '%'; b.style.top = pinSkin.rows[pos[k][1]] + '%'; b.style.width = pinSkin.coin + '%'; b.style.borderRadius = pinSkin.radius || '50%'; }
+      if (pos[k]) { const kk = (pinSkin.keys && pinSkin.keys[k]) || [pinSkin.xs[pos[k][0]], pinSkin.rows[pos[k][1]], pinSkin.coin]; b.style.left = kk[0] + '%'; b.style.top = kk[1] + '%'; b.style.width = kk[2] + '%'; b.style.aspectRatio = pinSkin.ar || 1; b.style.borderRadius = pinSkin.radius || '50%'; }
       else if (k === 'clear') { b.style.left = '18%'; b.style.top = pinSkin.rows[3] + '%'; }
       else if (k === 'back') { b.style.left = '82%'; b.style.top = pinSkin.rows[3] + '%'; }
     });
