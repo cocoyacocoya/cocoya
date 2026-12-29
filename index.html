@@ -6,17 +6,17 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; media-src 'self' data: blob: https:; connect-src 'self' https://hnozikhpssyooynqfcrq.supabase.co wss://hnozikhpssyooynqfcrq.supabase.co; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; frame-src 'none'" />
   <meta name="referrer" content="no-referrer" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>test 9.15 - 우리들의 하루 전시회</title>
-  <link rel="manifest" href="manifest.webmanifest?v=915" />
+  <title>test 9.16 - 우리들의 하루 전시회</title>
+  <link rel="manifest" href="manifest.webmanifest?v=916" />
   <script>
     // test 8.44: 홈 화면 추가(설치) 프롬프트를 일찍 잡아둠. 웹앱은 위젯을 만들 수 없어 홈 아이콘이 정식 경로.
     window.__deferredInstallPrompt = null;
     window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); window.__deferredInstallPrompt = e; });
     window.addEventListener('appinstalled', () => { window.__deferredInstallPrompt = null; });
-    if ('serviceWorker' in navigator) { window.addEventListener('load', () => { navigator.serviceWorker.register('sw.js?v=915').catch(() => {}); }); }
+    if ('serviceWorker' in navigator) { window.addEventListener('load', () => { navigator.serviceWorker.register('sw.js?v=916').catch(() => {}); }); }
   </script>
-  <link rel="icon" type="image/svg+xml" href="icon.svg?v=915" />
-  <script src="assets/chunk-loader.js?v=915"></script>
+  <link rel="icon" type="image/svg+xml" href="icon.svg?v=916" />
+  <script src="assets/chunk-loader.js?v=916"></script>
   <script>
     /* test 9.15: 무거운 자산(PIN 25장·벽 풍경·스페셜 방·회의실)은 첫 로딩에서 빼고 필요할 때만 불러옴 */
     (function () {
@@ -31,7 +31,7 @@
       var cache = {};
       window.__lazyAsset = function (name) {
         if (cache[name]) return cache[name];
-        cache[name] = window.__loadChunked(name, counts[name], 'assets/chunks/' + name + '-', '?v=915')
+        cache[name] = window.__loadChunked(name, counts[name], 'assets/chunks/' + name + '-', '?v=916')
           .then(function (ok) {
             if (ok) { try { window.dispatchEvent(new CustomEvent('lazy-asset-loaded', { detail: name })); } catch (e) {} }
             else delete cache[name];
@@ -63,9 +63,7 @@
       window.__loadAllFonts = function () { Object.keys(fontCss).forEach(function (n) { window.__loadFont(n); }); };
     })();
   </script>
-  <script src="assets/chunks/apple-icon-001.js?v=915"></script>
-  <script src="assets/chunks/apple-icon-002.js?v=915"></script>
-  <script>var _ai=document.createElement("link");_ai.rel="apple-touch-icon";_ai.sizes="180x180";_ai.href=__takeChunk("apple-icon");document.head.appendChild(_ai);</script>
+  <script>window.addEventListener('load',function(){setTimeout(function(){var left=2;for(var i=1;i<=2;i++){var sc=document.createElement('script');sc.async=false;sc.src='assets/chunks/apple-icon-00'+i+'.js?v=916';sc.onload=function(){if(--left===0){var _ai=document.createElement("link");_ai.rel="apple-touch-icon";_ai.sizes="180x180";_ai.href=__takeChunk("apple-icon");document.head.appendChild(_ai);}};document.head.appendChild(sc);}},800);});</script>
   <meta name="theme-color" content="#121215" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -73,16 +71,16 @@
   <meta name="apple-mobile-web-app-title" content="하루 전시회" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Nanum+Myeongjo:wght@400;700&family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <script src="assets/chunks/app-css-1-001.js?v=915"></script><script src="assets/chunks/app-css-1-002.js?v=915"></script><script src="assets/chunks/app-css-1-003.js?v=915"></script><script src="assets/chunks/app-css-1-004.js?v=915"></script><script src="assets/chunks/app-css-1-005.js?v=915"></script><script>__execChunk("app-css-1")</script>
-<script src="assets/chunks/app-css-2-001.js?v=915"></script><script src="assets/chunks/app-css-2-002.js?v=915"></script><script>__execChunk("app-css-2")</script>
+  <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Nanum+Myeongjo:wght@400;700&family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <script src="assets/chunks/app-css-1-001.js?v=916"></script><script src="assets/chunks/app-css-1-002.js?v=916"></script><script src="assets/chunks/app-css-1-003.js?v=916"></script><script src="assets/chunks/app-css-1-004.js?v=916"></script><script src="assets/chunks/app-css-1-005.js?v=916"></script><script>__execChunk("app-css-1")</script>
+<script src="assets/chunks/app-css-2-001.js?v=916"></script><script src="assets/chunks/app-css-2-002.js?v=916"></script><script>__execChunk("app-css-2")</script>
 </head>
-<body class="intro-lock"><script src="assets/chunks/index-body-001.js?v=915"></script><script src="assets/chunks/index-body-002.js?v=915"></script><script>document.write(__takeChunk("index-body"))</script>
-<script src="assets/chunks/frames-001.js?v=915"></script><script src="assets/chunks/frames-002.js?v=915"></script><script src="assets/chunks/frames-003.js?v=915"></script><script src="assets/chunks/frames-004.js?v=915"></script><script>__execChunk("frames")</script>
-<script src="assets/chunks/app-1-001.js?v=915"></script><script src="assets/chunks/app-1-002.js?v=915"></script><script src="assets/chunks/app-1-003.js?v=915"></script><script src="assets/chunks/app-1-004.js?v=915"></script><script>__execChunk("app-1")</script>
-<script src="assets/chunks/app-2-001.js?v=915"></script><script src="assets/chunks/app-2-002.js?v=915"></script><script src="assets/chunks/app-2-003.js?v=915"></script><script src="assets/chunks/app-2-004.js?v=915"></script><script src="assets/chunks/app-2-005.js?v=915"></script><script>__execChunk("app-2")</script>
-<script src="assets/chunks/app-3-001.js?v=915"></script><script src="assets/chunks/app-3-002.js?v=915"></script><script src="assets/chunks/app-3-003.js?v=915"></script><script src="assets/chunks/app-3-004.js?v=915"></script><script src="assets/chunks/app-3-005.js?v=915"></script><script>__execChunk("app-3")</script>
-<script src="assets/chunks/app-4-001.js?v=915"></script><script src="assets/chunks/app-4-002.js?v=915"></script><script src="assets/chunks/app-4-003.js?v=915"></script><script src="assets/chunks/app-4-004.js?v=915"></script><script>__execChunk("app-4")</script>
-<script src="assets/chunks/app-5-001.js?v=915"></script><script src="assets/chunks/app-5-002.js?v=915"></script><script src="assets/chunks/app-5-003.js?v=915"></script><script src="assets/chunks/app-5-004.js?v=915"></script><script src="assets/chunks/app-5-005.js?v=915"></script><script>__execChunk("app-5")</script>
+<body class="intro-lock"><script src="assets/chunks/index-body-001.js?v=916"></script><script src="assets/chunks/index-body-002.js?v=916"></script><script>document.write(__takeChunk("index-body"))</script>
+<script src="assets/chunks/frames-001.js?v=916"></script><script src="assets/chunks/frames-002.js?v=916"></script><script src="assets/chunks/frames-003.js?v=916"></script><script src="assets/chunks/frames-004.js?v=916"></script><script>__execChunk("frames")</script>
+<script src="assets/chunks/app-1-001.js?v=916"></script><script src="assets/chunks/app-1-002.js?v=916"></script><script src="assets/chunks/app-1-003.js?v=916"></script><script src="assets/chunks/app-1-004.js?v=916"></script><script>__execChunk("app-1")</script>
+<script src="assets/chunks/app-2-001.js?v=916"></script><script src="assets/chunks/app-2-002.js?v=916"></script><script src="assets/chunks/app-2-003.js?v=916"></script><script src="assets/chunks/app-2-004.js?v=916"></script><script src="assets/chunks/app-2-005.js?v=916"></script><script>__execChunk("app-2")</script>
+<script src="assets/chunks/app-3-001.js?v=916"></script><script src="assets/chunks/app-3-002.js?v=916"></script><script src="assets/chunks/app-3-003.js?v=916"></script><script src="assets/chunks/app-3-004.js?v=916"></script><script src="assets/chunks/app-3-005.js?v=916"></script><script>__execChunk("app-3")</script>
+<script src="assets/chunks/app-4-001.js?v=916"></script><script src="assets/chunks/app-4-002.js?v=916"></script><script src="assets/chunks/app-4-003.js?v=916"></script><script src="assets/chunks/app-4-004.js?v=916"></script><script>__execChunk("app-4")</script>
+<script src="assets/chunks/app-5-001.js?v=916"></script><script src="assets/chunks/app-5-002.js?v=916"></script><script src="assets/chunks/app-5-003.js?v=916"></script><script src="assets/chunks/app-5-004.js?v=916"></script><script src="assets/chunks/app-5-005.js?v=916"></script><script>__execChunk("app-5")</script>
 </body>
 </html>
