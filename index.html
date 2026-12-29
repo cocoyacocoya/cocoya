@@ -6,16 +6,16 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; media-src 'self' data: blob: https:; connect-src 'self' https://hnozikhpssyooynqfcrq.supabase.co wss://hnozikhpssyooynqfcrq.supabase.co; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; frame-src 'none'" />
   <meta name="referrer" content="no-referrer" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>test 9.16 - 우리들의 하루 전시회</title>
-  <link rel="manifest" href="manifest.webmanifest?v=916" />
+  <title>test 9.17 - 우리들의 하루 전시회</title>
+  <link rel="manifest" href="manifest.webmanifest?v=917" />
   <script>
     // test 8.44: 홈 화면 추가(설치) 프롬프트를 일찍 잡아둠. 웹앱은 위젯을 만들 수 없어 홈 아이콘이 정식 경로.
     window.__deferredInstallPrompt = null;
     window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); window.__deferredInstallPrompt = e; });
     window.addEventListener('appinstalled', () => { window.__deferredInstallPrompt = null; });
-    if ('serviceWorker' in navigator) { window.addEventListener('load', () => { navigator.serviceWorker.register('sw.js?v=916').catch(() => {}); }); }
+    if ('serviceWorker' in navigator) { window.addEventListener('load', () => { navigator.serviceWorker.register('sw.js?v=917').catch(() => {}); }); }
   </script>
-  <link rel="icon" type="image/svg+xml" href="icon.svg?v=916" />
+  <link rel="icon" type="image/svg+xml" href="icon.svg?v=917" />
   <script src="assets/chunk-loader.js?v=916"></script>
   <script>
     /* test 9.15: 무거운 자산(PIN 25장·벽 풍경·스페셜 방·회의실)은 첫 로딩에서 빼고 필요할 때만 불러옴 */
@@ -27,7 +27,7 @@
       window.__ATELIER_ASSETS = window.__ATELIER_ASSETS || { thumb: { uri: blank } };
       window.__LOFT_ASSETS = window.__LOFT_ASSETS || { thumb: blank };
       window.__ORBITAL_ASSETS = window.__ORBITAL_ASSETS || { thumb: blank };
-      var counts = { 'pin-skins': 47, 'wall-scenes': 22, 'sunlit': 29, 'meeting-room': 29, 'loft': 31, 'orbital': 32 };
+      var counts = { 'frames': 4, 'pin-skins': 47, 'wall-scenes': 22, 'sunlit': 29, 'meeting-room': 29, 'loft': 31, 'orbital': 32 };
       var cache = {};
       window.__lazyAsset = function (name) {
         if (cache[name]) return cache[name];
@@ -43,6 +43,40 @@
         return Promise.all(['sunlit', 'meeting-room', 'loft', 'orbital'].map(function (n) { return window.__lazyAsset(n); }))
           .then(function (r) { return r.every(Boolean); });
       };
+
+      /* test 9.17: PIN 디자인 25장(2.7MB) 전부 받지 않고, 골라진 1장이 들어있는 청크만 받음.
+         청크 파일은 그대로라 ?v=916 캐시를 재사용함. */
+      var pinRanges = {"himeji": [1, 4], "yourname": [4, 6], "castle": [6, 7], "frozen": [7, 8], "kimetsu": [8, 12], "totoro": [12, 14], "chihiro": [14, 16], "anpanman": [16, 18], "maya": [18, 21], "dark": [21, 21], "cozy": [21, 22], "compass": [22, 25], "observatory": [25, 27], "steampunk": [27, 29], "pyramid": [29, 32], "shinchan": [32, 33], "doraemon": [33, 35], "sakurariver": [35, 37], "pastelcats": [37, 38], "kitty": [38, 40], "usahana": [40, 41], "rilakkuma": [41, 42], "conan": [42, 44], "pikachu": [44, 46], "mario": [46, 47]};
+      var pinCache = {};
+      window.__loadPinSkin = function (id) {
+        if (window.__PIN_SKINS && window.__PIN_SKINS[id]) return Promise.resolve(true);
+        if (pinCache[id]) return pinCache[id];
+        var r = pinRanges[id]; if (!r) return Promise.resolve(false);
+        pinCache[id] = new Promise(function (resolve) {
+          var left = r[1] - r[0] + 1, failed = false;
+          for (var i = r[0]; i <= r[1]; i++) {
+            var sc = document.createElement('script'); sc.async = false;
+            sc.src = 'assets/chunks/pin-skins-' + String(i).padStart(3, '0') + '.js?v=916';
+            sc.onload = function () {
+              if (--left > 0) return;
+              try {
+                var parts = (window.__CHUNKS && window.__CHUNKS['pin-skins']) || [];
+                var text = parts.slice(r[0] - 1, r[1]).join('');
+                var m = text.match(new RegExp('"' + id + '":\\s*"(data:image[^"]+)"'));
+                if (m) { window.__PIN_SKINS = window.__PIN_SKINS || {}; window.__PIN_SKINS[id] = m[1]; resolve(true); }
+                else resolve(false);
+              } catch (e) { resolve(false); }
+            };
+            sc.onerror = function () { if (!failed) { failed = true; resolve(false); } };
+            document.head.appendChild(sc);
+          }
+        });
+        return pinCache[id];
+      };
+      /* 앱 코드가 다 내려오기 전에 PIN 1장을 병렬로 받기 시작 */
+      var pinIds = Object.keys(pinRanges);
+      window.__pinSkinChosenId = pinIds[Math.floor(Math.random() * pinIds.length)];
+      window.__loadPinSkin(window.__pinSkinChosenId);
       var fontCss = {
         'Dongle': 'family=Dongle:wght@400;700',
         'Gaegu': 'family=Gaegu:wght@400;700',
@@ -73,14 +107,12 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Nanum+Myeongjo:wght@400;700&family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
   <script src="assets/chunks/app-css-1-001.js?v=916"></script><script src="assets/chunks/app-css-1-002.js?v=916"></script><script src="assets/chunks/app-css-1-003.js?v=916"></script><script src="assets/chunks/app-css-1-004.js?v=916"></script><script src="assets/chunks/app-css-1-005.js?v=916"></script><script>__execChunk("app-css-1")</script>
-<script src="assets/chunks/app-css-2-001.js?v=916"></script><script src="assets/chunks/app-css-2-002.js?v=916"></script><script>__execChunk("app-css-2")</script>
 </head>
-<body class="intro-lock"><script src="assets/chunks/index-body-001.js?v=916"></script><script src="assets/chunks/index-body-002.js?v=916"></script><script>document.write(__takeChunk("index-body"))</script>
-<script src="assets/chunks/frames-001.js?v=916"></script><script src="assets/chunks/frames-002.js?v=916"></script><script src="assets/chunks/frames-003.js?v=916"></script><script src="assets/chunks/frames-004.js?v=916"></script><script>__execChunk("frames")</script>
+<body class="intro-lock"><div id="bootSplash" style="position:fixed;inset:0;z-index:99999;background:#121215;color:#f5ead2;display:flex;align-items:center;justify-content:center;font-family:serif;font-size:20px;letter-spacing:.08em">우리들의 하루 전시회</div><script>setTimeout(function(){var s=document.getElementById('bootSplash');if(s)s.remove();},10000);</script><script src="assets/chunks/index-body-001.js?v=916"></script><script src="assets/chunks/index-body-002.js?v=916"></script><script>document.write(__takeChunk("index-body"))</script>
 <script src="assets/chunks/app-1-001.js?v=916"></script><script src="assets/chunks/app-1-002.js?v=916"></script><script src="assets/chunks/app-1-003.js?v=916"></script><script src="assets/chunks/app-1-004.js?v=916"></script><script>__execChunk("app-1")</script>
 <script src="assets/chunks/app-2-001.js?v=916"></script><script src="assets/chunks/app-2-002.js?v=916"></script><script src="assets/chunks/app-2-003.js?v=916"></script><script src="assets/chunks/app-2-004.js?v=916"></script><script src="assets/chunks/app-2-005.js?v=916"></script><script>__execChunk("app-2")</script>
 <script src="assets/chunks/app-3-001.js?v=916"></script><script src="assets/chunks/app-3-002.js?v=916"></script><script src="assets/chunks/app-3-003.js?v=916"></script><script src="assets/chunks/app-3-004.js?v=916"></script><script src="assets/chunks/app-3-005.js?v=916"></script><script>__execChunk("app-3")</script>
 <script src="assets/chunks/app-4-001.js?v=916"></script><script src="assets/chunks/app-4-002.js?v=916"></script><script src="assets/chunks/app-4-003.js?v=916"></script><script src="assets/chunks/app-4-004.js?v=916"></script><script>__execChunk("app-4")</script>
-<script src="assets/chunks/app-5-001.js?v=916"></script><script src="assets/chunks/app-5-002.js?v=916"></script><script src="assets/chunks/app-5-003.js?v=916"></script><script src="assets/chunks/app-5-004.js?v=916"></script><script src="assets/chunks/app-5-005.js?v=916"></script><script>__execChunk("app-5")</script>
+<script src="assets/chunks/app-5-001.js?v=917"></script><script src="assets/chunks/app-5-002.js?v=917"></script><script src="assets/chunks/app-5-003.js?v=917"></script><script src="assets/chunks/app-5-004.js?v=917"></script><script src="assets/chunks/app-5-005.js?v=917"></script><script>__execChunk("app-5")</script>
 </body>
 </html>
