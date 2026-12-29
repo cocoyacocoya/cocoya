@@ -1,9 +1,9 @@
 // 우리들의 하루 전시회 서비스워커 — 홈 화면 설치(PWA) 요건 + 오프라인 셸 캐시
 // test 9.17: 버전 쿼리가 붙은 자산은 내용이 바뀌지 않으므로 자산 캐시를 버전과 분리해
 // 앱이 업데이트돼도 이미 받은 청크를 다시 받지 않음. 화면(index)만 네트워크 우선.
-const CACHE = 'haru-exhibition-v921';
+const CACHE = 'haru-exhibition-v922';
 const ASSETS = 'haru-assets-v1';
-const SHELL = ['./', './index.html', './manifest.webmanifest?v=921', './icon.svg?v=921'];
+const SHELL = ['./', './index.html', './manifest.webmanifest?v=922', './icon.svg?v=922'];
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(SHELL)).then(() => self.skipWaiting()));
 });
@@ -33,7 +33,7 @@ self.addEventListener('fetch', event => {
   const isNavigation = req.mode === 'navigate' || url.pathname.endsWith('/') || url.pathname.endsWith('/index.html');
   if (isNavigation) {
     event.respondWith(
-      fetch(req)
+      fetch(req,{cache:'no-store'})
         .then(res => {
           if (res && res.ok) {
             const copy = res.clone();
