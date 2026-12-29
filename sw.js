@@ -1,6 +1,6 @@
 // 우리들의 하루 전시회 서비스워커 — 홈 화면 설치(PWA) 요건 + 오프라인 셸 캐시
-const CACHE = 'haru-exhibition-v906';
-const SHELL = ['./', './index.html', './manifest.webmanifest?v=905', './icon.svg?v=905'];
+const CACHE = 'haru-exhibition-v907';
+const SHELL = ['./', './index.html', './manifest.webmanifest?v=907', './icon.svg?v=907'];
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(SHELL)).then(() => self.skipWaiting()));
 });
