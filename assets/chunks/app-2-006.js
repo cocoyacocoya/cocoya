@@ -1,1 +1,1 @@
-(window.__CHUNKS=window.__CHUNKS||{})["app-2"]=(window.__CHUNKS["app-2"]||[]);window.__CHUNKS["app-2"][5]="ect(mx, my, 1, 1);\n    });\n    if (typeof updateSunlitGardenChips === 'function') updateSunlitGardenChips();\n  }\n\n";
+(window.__CHUNKS=window.__CHUNKS||{})["app-2"]=(window.__CHUNKS["app-2"]||[]);window.__CHUNKS["app-2"][5]=" 0.55 * (0.5 + 0.5 * Math.sin(t * 2.2 + m.phase))).toFixed(2)})`;\n      ctx.fillRect(mx, my, 1, 1);\n    });\n    if (typeof updateSunlitGardenChips === 'function') updateSunlitGardenChips();\n  }\n\n";
