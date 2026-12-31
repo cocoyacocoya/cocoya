@@ -6,14 +6,14 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; media-src 'self' data: blob: https:; connect-src 'self' https://hnozikhpssyooynqfcrq.supabase.co wss://hnozikhpssyooynqfcrq.supabase.co; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; frame-src 'none'" />
   <meta name="referrer" content="no-referrer" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>test 9.46 - 우리들의 하루 전시회</title>
+  <title>test 9.47 - 우리들의 하루 전시회</title>
   <link rel="manifest" href="manifest.webmanifest?v=939" />
   <script>
     // test 8.44: 홈 화면 추가(설치) 프롬프트를 일찍 잡아둠. 웹앱은 위젯을 만들 수 없어 홈 아이콘이 정식 경로.
     window.__deferredInstallPrompt = null;
     window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); window.__deferredInstallPrompt = e; });
     window.addEventListener('appinstalled', () => { window.__deferredInstallPrompt = null; });
-    if ('serviceWorker' in navigator) { window.addEventListener('load', () => { Promise.resolve(navigator.serviceWorker.register('sw.js?v=948',{updateViaCache:'none'})).then(r=>r&&r.update&&r.update()).catch(()=>{});let __swReloaded=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(__swReloaded||sessionStorage.getItem('sw948'))return;__swReloaded=true;sessionStorage.setItem('sw948','1');location.reload();}); }); }
+    if ('serviceWorker' in navigator) { window.addEventListener('load', () => { Promise.resolve(navigator.serviceWorker.register('sw.js?v=949',{updateViaCache:'none'})).then(r=>r&&r.update&&r.update()).catch(()=>{});let __swReloaded=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(__swReloaded||sessionStorage.getItem('sw949'))return;/* test 9.47: 이름 선택이 이미 보인 뒤에는 새로고침 금지(검은 로딩 두 번 방지). 새 SW는 이미 활성화됐고 index는 no-store·청크는 버전 쿼리라 다음 진입부터 그대로 적용된다. */if(!document.getElementById('bootSplash')){sessionStorage.setItem('sw949','deferred');return;}__swReloaded=true;sessionStorage.setItem('sw949','1');location.reload();}); }); }
   </script>
   <link rel="icon" type="image/svg+xml" href="icon.svg?v=939" />
   <script src="assets/chunk-loader.js?v=916"></script>
@@ -123,6 +123,6 @@
 <script src="assets/chunks/app-2-001.js?v=943"></script><script src="assets/chunks/app-2-002.js?v=943"></script><script src="assets/chunks/app-2-003.js?v=943"></script><script src="assets/chunks/app-2-004.js?v=943"></script><script src="assets/chunks/app-2-005.js?v=943"></script><script src="assets/chunks/app-2-006.js?v=943"></script><script>__execChunk("app-2")</script>
 <script src="assets/chunks/app-3-001.js?v=939"></script><script src="assets/chunks/app-3-002.js?v=939"></script><script src="assets/chunks/app-3-003.js?v=939"></script><script src="assets/chunks/app-3-004.js?v=939"></script><script src="assets/chunks/app-3-005.js?v=939"></script><script>__execChunk("app-3")</script>
 <script src="assets/chunks/app-4-001.js?v=948"></script><script src="assets/chunks/app-4-002.js?v=948"></script><script src="assets/chunks/app-4-003.js?v=948"></script><script src="assets/chunks/app-4-004.js?v=948"></script><script>__execChunk("app-4")</script>
-<script src="assets/chunks/app-5-001.js?v=948"></script><script src="assets/chunks/app-5-002.js?v=948"></script><script src="assets/chunks/app-5-003.js?v=948"></script><script src="assets/chunks/app-5-004.js?v=948"></script><script src="assets/chunks/app-5-005.js?v=948"></script><script>__execChunk("app-5")</script>
+<script src="assets/chunks/app-5-001.js?v=949"></script><script src="assets/chunks/app-5-002.js?v=949"></script><script src="assets/chunks/app-5-003.js?v=949"></script><script src="assets/chunks/app-5-004.js?v=949"></script><script src="assets/chunks/app-5-005.js?v=949"></script><script>__execChunk("app-5")</script>
 </body>
 </html>
