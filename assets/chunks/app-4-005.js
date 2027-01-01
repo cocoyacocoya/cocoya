@@ -1,0 +1,1 @@
+(window.__CHUNKS=window.__CHUNKS||{})["app-4"]=(window.__CHUNKS["app-4"]||[]);window.__CHUNKS["app-4"][4]="f (val !== next) node.setAttribute(attr, next);\n    });\n    node.childNodes.forEach(translateNode);\n  }\n";
